@@ -9,6 +9,8 @@ const ROOT=process.env.ROOT||path.join(__dirname,'..');
 const A='http://localhost:8781/index.html',F='http://localhost:8782/index.html';
 const R=[];const rec=(n,ok,x='')=>{R.push([n,ok===null?'Chưa kiểm thử':ok?'Đạt':'Không đạt',String(x)]);console.log(ok===null?'CHƯA THỬ':ok?'Đạt':'KHÔNG ĐẠT','|',n,'|',String(x).slice(0,300))};
 const SHOT=process.env.SHOT||'.';
+// V8: đọc tên bộ nhớ đệm giao diện từ sw.js để kịch bản vẫn đúng khi đổi phiên bản
+const SHELL=(/const SHELL = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT,'sw.js'),'utf8'))||[])[1];
 const HOOK=()=>{window.__au=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const r={src:this.src.split('/assets/audio/')[1]||this.src,ev:[]};window.__au.push(r);this.__r=r;['playing','error','pause'].forEach(t=>this.addEventListener(t,()=>r.ev.push(t)));return P.call(this)};
  window.__tts=0;try{const S=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{window.__tts++;return S(u)}}catch(e){}};
 const COMBOS=[['tv',1,'HV',82],['tv',1,'LTTH',32],['tv',2,'',35],['tv',3,'',34],['toan',1,'',30],['toan',2,'',41],['toan',3,'',38],['tnxh',2,'',22],['tnxh',3,'',27]];
@@ -296,7 +298,7 @@ const doneB={};
  await ctx.setOffline(false);
  const r404=await p.evaluate(async()=>{const r=await fetch('assets/audio/chung/khong-ton-tai.mp3');const t=await r.text();return r.status+' '+(/Bản Làng Số|id="lesson"/i.test(t)?'TRẢ VỀ TRANG ỨNG DỤNG':'không phải trang ứng dụng')});
  rec('Service worker: tệp MP3 không tồn tại trả 404 của máy chủ, không trả trang ứng dụng (index.html)',/^404 không/.test(r404),r404);
- rec('Service worker V7.1: bộ nhớ đệm banlangso-shell-v7-1-2 có đủ tệp JS của bài học',await p.evaluate(async()=>{const c=await caches.open('banlangso-shell-v7-1-2');return !!(await c.match(location.origin+'/js/bai-hoc-v6.js'))&&!!(await c.match(location.origin+'/js/hoc-lieu-v6.js'))&&!!(await c.match(location.origin+'/js/hoc-lieu-v7.js'))}));
+ rec(`Service worker: bộ nhớ đệm ${SHELL} có đủ tệp JS của bài học`,await p.evaluate(async(SHELL)=>{const c=await caches.open(SHELL);return !!(await c.match(location.origin+'/js/bai-hoc-v6.js'))&&!!(await c.match(location.origin+'/js/hoc-lieu-v6.js'))&&!!(await c.match(location.origin+'/js/hoc-lieu-v7.js'))},SHELL));
  await ctx.close();}
 // ===== Nâng cấp từ V5: giữ tiến độ =====
 {const ctx=await b.newContext();const p=await ctx.newPage();await p.goto(A);
@@ -310,7 +312,7 @@ const doneB={};
  await p.evaluate(async()=>{await (await caches.open('banlangso-shell-v5-1')).put('/x',new Response('v5'));await (await caches.open('banlangso-shell-v6-2')).put('/y',new Response('v6'));await (await caches.open('banlangso-shell-v7-1')).put('/z',new Response('v71'));await (await caches.open('banlangso-media-v4')).put('/m',new Response('m'));await (await caches.open('trang-khac')).put('/k',new Response('k'))});
  await p.goto(F);await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForTimeout(1500);
  const k=await p.evaluate(async()=>(await caches.keys()).sort().join(','));const m=await p.evaluate(async()=>!!(await caches.match('/m')));
- rec('Nâng cấp từ V5/V6: service worker V7.1 xóa bộ nhớ giao diện cũ, giữ bộ nhớ âm thanh/ảnh đã tải (media-v4) và bộ nhớ của trang khác',k==='banlangso-media-v4,banlangso-shell-v7-1-2,trang-khac'&&m,k);
+ rec('Nâng cấp từ V5/V6: service worker V7.1 xóa bộ nhớ giao diện cũ, giữ bộ nhớ âm thanh/ảnh đã tải (media-v4) và bộ nhớ của trang khác',k===['banlangso-media-v4',SHELL,'trang-khac'].sort().join()&&m,k);
  await ctx.close()}
 await b.close();
 fs.writeFileSync(`${SHOT}/ket-qua-tu-dong.json`,JSON.stringify(R,null,1));

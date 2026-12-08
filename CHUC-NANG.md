@@ -1,10 +1,19 @@
-# Danh sách chức năng – Bản Làng Số V7.1
+# Danh sách chức năng – Bản Làng Số V8
 
 Quy ước:
 - **Đã hoàn thiện**: chạy được và đã kiểm thử tự động.
 - **Dùng thử – chờ GV duyệt**: chạy được, nội dung theo sách nhưng chưa được giáo viên duyệt.
 - **Sẵn cơ chế, thiếu tệp/nội dung**: mã đã chạy, còn cần tệp hoặc học liệu thật.
 - **Đang phát triển / Chưa triển khai**: chưa có. Giao diện ghi rõ, không có nút giả.
+
+## Mới ở V8 – Dùng thử
+- **Luyện phát âm có chấm điểm** (mục "Phát âm", `#phat-am`):
+  - Nghe mẫu, bấm micro, đọc tiếng/từ/câu của Bài 2–10; máy chấm 0–100 điểm, tô màu từng tiếng.
+  - Chỉ ra lỗi âm đầu, vần, dấu thanh; gợi ý cách đọc thanh.
+  - Nút "Đọc, chấm điểm" trong bài ở bước Đánh vần, Đọc từ, Đọc câu.
+  - Lưu điểm cao nhất trên máy; trang Tiến độ có dòng Luyện phát âm.
+  - Dự phòng: ghi âm, nghe lại, tự so sánh khi trình duyệt không hỗ trợ.
+  - Giới hạn: cần HTTPS + mạng; Chrome/Edge/Safari; không chấm âm/chữ cái đứng riêng; điểm chỉ tham khảo. Xem `ghi-chu-cap-nhat-v8.md`.
 
 ## Đã hoàn thiện
 - **Lộ trình 341 mục bài** (giữ nguyên V5):

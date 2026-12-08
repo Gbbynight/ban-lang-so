@@ -1,6 +1,7 @@
 /* BẢN LÀNG SỐ V6 – TRÌNH HỌC 10 BÀI ĐẦU HỌC VẦN (TIẾNG VIỆT KỲ 1)
    Nội dung lấy từ js/hoc-lieu-v6.js (sinh tự động, bám tài liệu Bộ GDĐT). Tệp này chỉ là phần hiển thị.
-   - Không chấm tự động chữ viết tay, giọng nói. Không khóa bài, không tính giờ.
+   - Không chấm tự động chữ viết tay. V8: nút "Đọc, chấm điểm" (js/phat-am-v8.js) ở bước Đánh vần, Đọc từ, Đọc câu.
+   - Không khóa bài, không tính giờ.
    - Âm, tiếng, từ, câu, đánh vần: chỉ phát tệp MP3 (GV ghi âm/duyệt). Thiếu tệp thì báo rõ, không đọc bằng giọng máy.
    - Tiến độ lưu theo mã bài cũ (S.done, S.started) trên máy, không gửi đi đâu. */
 window.BLS_V6_PLAYER = function (A) {
@@ -22,6 +23,9 @@ window.BLS_V6_PLAYER = function (A) {
   const spk = (a, label, cls) => a ? `<button class="say ${cls || ''}" data-audio="${a}" aria-label="${esc(label || 'Nghe')}">${SPK}</button>` : '';
   const wbtn = (t, a) => `<button class="wbtn v6w" data-audio="${a}" aria-label="Nghe ${esc(t)}">${esc(t)}${SPK}</button>`;
   const h2 = t => `<h2 class="v6h" tabindex="-1">${esc(t)}</h2>`;
+  /* V8: nút micro luyện phát âm (chỉ hiện khi có module phat-am-v8.js) */
+  const mic = (t, a) => window.BLS_V8P ? window.BLS_V8P.nut(t, a) : '';
+  const micRow = items => window.BLS_V8P && items.length ? `<p class="cap" style="margin-bottom:6px">Luyện phát âm: bấm micro, đọc to, máy chấm điểm.</p><div class="words">${items.map(x => mic(x.t, x.a).replace('Đọc, chấm điểm', esc(x.t))).join('')}</div>` : '';
   const DAUKY = t => t.replace(/dấu (huyền|sắc|hỏi|ngã|nặng)/g, (m, d) => `<span class="v6dau" aria-label="${m}">${{ huyền: '◌̀', sắc: '◌́', hỏi: '◌̉', ngã: '◌̃', nặng: '◌̣' }[d]}</span>`);
   const NET = {   /* hình nét vẽ tạm (khung 60×100) – chờ GV duyệt */
     'net-ngang': 'M8 50H52', 'net-so': 'M30 18V82', 'net-xien-phai': 'M14 80L46 20', 'net-xien-trai': 'M14 20L46 80',
@@ -115,7 +119,7 @@ window.BLS_V6_PLAYER = function (A) {
 
   /* ---------- các bước học ---------- */
   const R = {};   // kiểu bước → {html(b), bind(b)}
-  R.tranh = { html: b => h2(b.ten) + coachRow('Nhìn tranh, nghe câu hỏi, rồi nói to câu trả lời. Ứng dụng không chấm giọng nói.', b.hd) +
+  R.tranh = { html: b => h2(b.ten) + coachRow('Nhìn tranh, nghe câu hỏi, rồi nói to câu trả lời. Bước này không chấm giọng nói.', b.hd) +
     `<div class="stage"><div class="v6one">${pic(b.hinh, 'Tranh của bài')}</div><div class="row"><button class="btn gold" data-audio="${b.hoi}">${SPK}Nghe câu hỏi</button></div>
      <p class="cap">Nghe các tiếng mới của bài:</p><div class="words">${b.goi_y.map(([t, a]) => wbtn(t, a)).join('')}</div>
      <details class="gvnote"><summary>Gợi ý cho người hỗ trợ</summary><p>${esc(b.gv)}</p></details></div>` };
@@ -126,7 +130,7 @@ window.BLS_V6_PLAYER = function (A) {
      ${b.chu.some(x => x[0] === 'gh' || x[0] === 'ngh') ? '<p class="note">Chữ g và gh đọc giống nhau, viết khác nhau; chữ ng và ngh cũng vậy.</p>' : ''}</div>` };
   R.danhvan = { html: b => h2(b.ten) + coachRow('Nghe cô đánh vần, rồi đánh vần và đọc trơn theo cô.', b.hd) +
     `<div class="stage v6dv">${b.items.map((x, k) => `<div class="dvrow"><div class="dvbox" aria-label="Âm đầu ${esc(x.d)}, vần ${esc(x.v)}, ${esc(x.th)}"><span>${esc(x.d)}</span><span>${esc(x.v)}</span><span class="t">${x.ky || '&nbsp;'}</span></div><span class="eq">→</span><button class="dvt" data-dv="${k}" aria-label="Ghép thành tiếng">?</button>
-      <div class="row"><button class="btn ghost sm" data-audio="${x.dv}">${SPK}Đánh vần</button><button class="btn ghost sm" data-audio="${x.a}">${SPK}Đọc trơn</button></div></div>`).join('')}</div>`,
+      <div class="row"><button class="btn ghost sm" data-audio="${x.dv}">${SPK}Đánh vần</button><button class="btn ghost sm" data-audio="${x.a}">${SPK}Đọc trơn</button>${mic(x.t, x.a)}</div></div>`).join('')}</div>`,
     bind: b => $$('[data-dv]').forEach(btn => btn.onclick = () => { const x = b.items[+btn.dataset.dv]; btn.textContent = x.t; btn.classList.add('f'); btn.setAttribute('aria-label', 'Tiếng ' + x.t); play(x.dv) }) };
   R.taotieng = { html: b => h2(b.ten) + coachRow('Ghép âm đầu, vần và thanh để tạo tiếng. Chọn tiếng đúng.', b.hd) +
     `<div class="stage">${b.rows.map((r, k) => `<div class="ttrow" data-row="${k}"><div class="dvbox sm" aria-label="Âm đầu ${esc(r.d)}, vần ${esc(r.v)}, ${esc(r.th)}"><span>${esc(r.d)}</span><span>${esc(r.v)}</span><span class="t">${r.ky || '&nbsp;'}</span></div><span class="eq">→</span>
@@ -134,7 +138,7 @@ window.BLS_V6_PLAYER = function (A) {
       <p class="cap">Chữ in hoa và in thường: <b class="v6in">${esc(b.inhoa)}</b></p><div class="fb" role="status"></div></div>`,
     bind: b => $$('.ttrow').forEach(row => { const r = b.rows[+row.dataset.row]; choice(row, r.t, (o, ok) => { if (ok) setTimeout(() => play(r.a), 700) }) }) };
   R.tu = { html: b => h2(b.ten) + coachRow('Bấm vào từng hình để nghe, rồi đọc to theo cô.', b.hd) +
-    `<div class="stage"><div class="v6grid">${b.items.map(x => `<button class="v6tile" data-audio="${x.a}" aria-label="${esc(x.t)}. Bấm để nghe">${pic(x.h, '')}<b>${esc(x.t)}</b>${SPK}</button>`).join('')}</div>${b.ghi ? `<p class="note">${esc(b.ghi)}</p>` : ''}${gameHtml(b.items)}</div>`, bind: b => bindGame(b.items) };
+    `<div class="stage"><div class="v6grid">${b.items.map(x => `<button class="v6tile" data-audio="${x.a}" aria-label="${esc(x.t)}. Bấm để nghe">${pic(x.h, '')}<b>${esc(x.t)}</b>${SPK}</button>`).join('')}</div>${b.ghi ? `<p class="note">${esc(b.ghi)}</p>` : ''}${micRow(b.items)}${gameHtml(b.items)}</div>`, bind: b => bindGame(b.items) };
   /* V7.1: đọc thẻ, chọn tranh đúng (chỉ hiện khi đủ ảnh; không cần âm thanh) */
   function gameHtml(items, cau) {
     if (items.filter(x => x.h).length < 2) return '';
@@ -167,7 +171,7 @@ window.BLS_V6_PLAYER = function (A) {
   }
   R.viet = { html: b => h2(b.ten) + coachRow('Tập viết theo mẫu. Dùng ngón tay tô theo chữ mờ.', b.hd) + `<div class="stage">${vietHtml(b.items)}</div>`, bind: b => bindViet(b.items) };
   R.cau = { html: b => h2(b.ten) + coachRow('Nghe cô đọc câu. Chữ nào chưa đọc được thì đánh vần, rồi đọc trơn cả câu.', b.hd) +
-    `<div class="stage">${b.items.map(x => `<div class="v6cau">${pic(x.h, 'Tranh minh họa câu')}<div><p class="ct">${esc(x.t)}</p><button class="btn gold sm" data-audio="${x.a}">${SPK}Nghe đọc câu</button></div></div>`).join('')}
+    `<div class="stage">${b.items.map(x => `<div class="v6cau">${pic(x.h, 'Tranh minh họa câu')}<div><p class="ct">${esc(x.t)}</p><div class="row" style="justify-content:flex-start"><button class="btn gold sm" data-audio="${x.a}">${SPK}Nghe đọc câu</button>${mic(x.t, x.a)}</div></div></div>`).join('')}
      ${b.them ? `<p class="note">Trong câu, tên người được viết hoa. ${spk(b.them, 'Nghe lời giải thích')}</p>` : ''}
      <p class="cap" style="font-size:19px">Đọc xong, bạn tự đánh giá:</p><div class="row"><button class="btn ghost" data-audio="nghe-lai-nhe">Tôi cần nghe lại</button><button class="btn ghost" data-audio="gioi-lam">Tôi đã đọc được</button></div>${b.items.length > 1 ? gameHtml(b.items, true) : ''}</div>`, bind: b => { if (b.items.length > 1) bindGame(b.items, true) } };
   R.nghetranh = { html: b => h2(b.ten) + coachRow('Bấm vào từng tranh để nghe tên. Tiếng nào có âm a? Tiếng nào có âm b?', b.hd) +
@@ -175,7 +179,7 @@ window.BLS_V6_PLAYER = function (A) {
      <p class="note">Nói to: tiếng đó có âm a hay âm b? ${esc(b.ghi)}</p><details class="gvnote"><summary>Tên các tranh (cho người hỗ trợ)</summary><p>${b.items.map((x, k) => `Tranh ${k + 1}: ${esc(x.gv)}`).join(' · ')}</p></details></div>` };
   R.vandung = { html: b => h2(b.ten) + coachRow('Hãy nói tên đồ vật, con vật quanh nhà bạn có tiếng chứa âm vừa học.', b.hd) +
     `<div class="stage">${b.words.length ? `<p class="cap">Gợi ý trong sách (bấm để nghe):</p><div class="words">${b.words.map(([t, a]) => wbtn(t, a)).join('')}</div>` : ''}
-     <p class="cap" style="font-size:19px">Hãy nói thêm tên những thứ khác quanh nhà. Ứng dụng không ghi âm, không chấm giọng nói.</p></div>` };
+     <p class="cap" style="font-size:19px">Hãy nói thêm tên những thứ khác quanh nhà. Bước này không ghi âm, không chấm giọng nói.</p></div>` };
   R.kiemtra = { html: b => { const k = (S().v6kq || {})[st.ma]; return h2(b.ten) + coachRow('Làm luyện tập để biết đúng sai ngay, hoặc tự kiểm tra rồi mới xem kết quả.', 'hd-kiem-tra') +
     `<div class="stage"><div class="modes"><button class="mode a" data-v6q="luyen"><b>Luyện tập</b><span>Biết đúng, chưa đúng ngay sau mỗi câu.</span></button><button class="mode c" data-v6q="kiem"><b>Tự kiểm tra</b><span>Nộp bài rồi mới xem kết quả. Không tính giờ.</span></button></div>
      <p class="note" style="margin-top:14px">${k ? `Lần tự kiểm tra gần nhất: <b>${k.r}/${k.n}</b> (${k.d}).` : 'Bạn chưa tự kiểm tra bài này.'} Câu hỏi đang chờ giáo viên duyệt. Bấm "Hoàn thành" bên dưới để ghi nhận đã học xong bài.</p></div>` },

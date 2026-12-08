@@ -299,6 +299,9 @@ function bindBuild(st){
 }
 const ROS=[];
 const V6P=window.BLS_V6_PLAYER?window.BLS_V6_PLAYER({play,probe,AST,toast,openSheet,closeSheet,save,imgOr,ic,SPK,ARROW,esc:t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),coach,coachRow,BYMA,stopSay,getS:()=>S,go:r=>go(r),ROS,scanImgs:()=>scanImgs()}):null;
+/* V8: luyện phát âm có chấm điểm (js/phat-am-v8.js) */
+const V8P=window.BLS_V8_PHATAM?window.BLS_V8_PHATAM({play,probe,AST,toast,openSheet,closeSheet,save,ic,SPK,esc:t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),stopSay,getS:()=>S}):null;
+window.BLS_V8P=V8P;
 function bindCanvas(cv,ch,clearBtn,guideBtn){
   if(!cv)return;const ctx=cv.getContext('2d');let strokes=[],drawing=null,guide=true;
   const paint=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height;
@@ -371,7 +374,7 @@ function showResult(){
   if(wrong.length)$('#redo').onclick=()=>startQuiz('practice',Q.li,wrong.map(q=>({...q,opts:shuffle(q.opts)})));
   play('da-nop-bai');
 }
-$('#pmodes').innerHTML=`<button class="mode a" data-go="practice"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3F1E8"/><path d="M14 23l6 6 11-13" fill="none" stroke="#165C43" stroke-width="4" stroke-linecap="round"/></svg><b>Luyện tập ${POOL.length} câu</b><span>Nghe chọn, nhìn hình, điền chữ thiếu, chọn chữ giống mẫu. Biết đúng sai ngay.</span></button><button class="mode c" data-go="test"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9BC56"/><path d="M14 12h16v20H14zM18 18h8M18 23h8M18 28h5" fill="none" stroke="#173B32" stroke-width="2.6"/></svg><b>Tự kiểm tra 6 câu</b><span>Câu và đáp án được trộn. Nộp bài rồi xem kết quả, ôn lại câu chưa đúng. Không tính giờ.</span></button>`;
+$('#pmodes').innerHTML=`<button class="mode a" data-go="practice"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3F1E8"/><path d="M14 23l6 6 11-13" fill="none" stroke="#165C43" stroke-width="4" stroke-linecap="round"/></svg><b>Luyện tập ${POOL.length} câu</b><span>Nghe chọn, nhìn hình, điền chữ thiếu, chọn chữ giống mẫu. Biết đúng sai ngay.</span></button><button class="mode c" data-go="test"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9BC56"/><path d="M14 12h16v20H14zM18 18h8M18 23h8M18 28h5" fill="none" stroke="#173B32" stroke-width="2.6"/></svg><b>Tự kiểm tra 6 câu</b><span>Câu và đáp án được trộn. Nộp bài rồi xem kết quả, ôn lại câu chưa đúng. Không tính giờ.</span></button><a class="mode" href="#phat-am" style="text-decoration:none;color:inherit"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#165C43"/><g transform="translate(10 10)" color="#fff"><use href="#i-mic" width="24" height="24"/></g></svg><b>Luyện phát âm</b><span>Đọc to vào micro, máy chấm điểm từng tiếng: âm đầu, vần, dấu thanh. Mới ở V8.</span></a>`;
 
 /* ---------- tiến độ ---------- */
 function renderProg(){
@@ -383,6 +386,7 @@ function renderProg(){
   if(V6P){const L6=V6P.list();h+=`<h3 style="font-size:22px;margin-top:26px">10 bài đầu Học vần (dùng thử, chờ GV duyệt)</h3><div class="scroll"><table class="stack ltab"><thead><tr><th>Bài</th><th>Tình trạng</th><th>Tự kiểm tra gần nhất</th><th></th></tr></thead><tbody>${L6.map(ma=>{const x=BYMA[ma],k=S.v6kq[ma];return `<tr><td data-l="Bài"><b>Bài ${x.so_bai}. ${esc(x.ten_hien_thi)}</b><br><small>${ma}</small></td><td data-l="Tình trạng">${S.done[ma]?'Đã học xong '+S.done[ma]:S.started[ma]!=null?'Đang học, bước '+(S.started[ma]+1):'Chưa học'}</td><td data-l="Tự kiểm tra">${k?k.r+'/'+k.n+(k.n>=5?(k.r/k.n>=.8?' · Đạt':' · Chưa đạt'):''):'Chưa có'}</td><td data-l=""><button class="btn ghost sm" data-find6="${ma}">Mở bài</button></td></tr>`}).join('')}</tbody></table></div>`}
   h+=`<div class="two" style="margin-top:24px"><div><h3 style="font-size:22px">Bài minh họa (Khu thử nghiệm)</h3><div class="list">${DEMO.map(i=>{const L=LESSONS[i],st=status(i);return `<div class="li"><div><b>${L.title}</b><div style="font-size:14.5px;color:var(--mut)">${L.id} · chờ GV duyệt</div></div><span class="tag ${st==='todo'?'dev':st==='cur'?'wait':'ok'}">${ic(STI[st])} ${st==='done'?'Đã học xong '+S.done[L.id]:st==='cur'?'Đang học, bước '+(S.started[L.id]+1):'Chưa học'}</span></div>`}).join('')}</div></div>
   <div><h3 style="font-size:22px">Lịch sử tự kiểm tra</h3><div class="list">${S.tests.length?S.tests.map(t=>`<div class="li"><span>${t.d} · ${t.src}</span><b>${t.r}/${t.n}</b></div>`).join(''):'<div class="li"><span>Chưa có lần nào trên máy này. Làm bài Tự kiểm tra để thấy kết quả ở đây.</span></div>'}</div></div></div>`;
+  if(V8P){const t=V8P.tongKet();h+=`<h3 style="font-size:22px;margin-top:26px">Luyện phát âm</h3><div class="note">${t?`Đã luyện <b>${t.so}</b>/${t.tong} tiếng, từ, câu. Đạt từ 85 điểm: <b>${t.tot}</b>. Điểm cao nhất trung bình: <b>${t.tb}</b>/100. <a href="#phat-am">Luyện tiếp</a>`:'Chưa luyện lần nào trên máy này. <a href="#phat-am">Thử luyện phát âm</a>'}</div>`}
   h+=`<div class="note" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span>Mọi số liệu trên trang này chỉ tính từ thao tác thật trên máy này. Lần đầu mở đều bằng 0.</span><button class="btn ghost sm" id="wipe">Xóa tiến độ trên máy này</button></div>`;
   $('#prog').innerHTML=h;
   $('#wipe').onclick=()=>{openSheet(`<h2>Xóa tiến độ?</h2><p style="font-size:18px">Mọi bài đã học và kết quả tự kiểm tra trên máy này sẽ bị xóa, không khôi phục được.</p><div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn ghost" data-close>Giữ lại</button><button class="btn pri" id="wipeOk">Xóa</button></div>`,'Xóa tiến độ');
@@ -401,7 +405,7 @@ const MAT=[
  ['Nhân vật Cô giáo Bản Làng','Ảnh minh họa AI (ChatGPT)','Góp ý trang phục, kiểm duyệt văn hóa địa phương; chữ và tiền trong ảnh không dùng làm căn cứ bài tập'],
  ['Tiếng Tày/Nùng','Không có','Chỉ khi có bản dịch và giọng đọc đã kiểm chứng']
 ];
-$('#mtab').innerHTML=MAT.map(r=>`<tr><td data-l="Học liệu"><b>${r[0]}</b></td><td data-l="Hiện có trong V7.1">${r[1]}</td><td data-l="Cần cung cấp">${r[2]}</td></tr>`).join('');
+$('#mtab').innerHTML=MAT.map(r=>`<tr><td data-l="Học liệu"><b>${r[0]}</b></td><td data-l="Hiện có trong V8">${r[1]}</td><td data-l="Cần cung cấp">${r[2]}</td></tr>`).join('');
 const MX=[['Mã bài','Theo lộ trình V5, ví dụ TV-K1-HV-B02 (không tự đặt mã mới)'],['Trang tham chiếu','Sách học viên / sách GV, số trang'],['Môn, kỳ, phần/chủ điểm','Theo danh mục 341 mục bài'],['Mục tiêu','Người học làm được gì sau bài'],['Chữ, âm, tiếng, từ','Phân biệt rõ tên chữ, âm, tiếng, vần'],['Hoạt động','Làm quen, nghe chọn, ghép, viết, đọc'],['Âm thanh','Tên tệp MP3 và lời đọc'],['Hình ảnh','Tên tệp, nguồn, quyền sử dụng'],['Câu hỏi và đáp án','Đáp án đúng duy nhất, phương án nhiễu'],['Tiêu chí hoàn thành','Ví dụ: làm hết các bước; GV xem bảng viết'],['Người duyệt, ngày duyệt','Họ tên GV, ngày']];
 $('#xtab').innerHTML=MX.map(r=>`<tr><td data-l="Trường"><b>${r[0]}</b></td><td data-l="Nội dung cần điền">${r[1]}</td></tr>`).join('');
 const FEAT=[
@@ -418,7 +422,8 @@ const FEAT=[
  ['Lưu và khôi phục tiến độ trên máy','Đã thử, chạy','Giữ nguyên dữ liệu V3/V4 (khóa banlangso-v3); không tự ánh xạ bài minh họa sang mã bài chính thức'],
  ['Học khi mất mạng (PWA), tải bài về máy','Đã thử trên localhost','Chưa thử trên điện thoại thật/HTTPS'],
  ['Khu bổ trợ: Luyện đọc – viết, Công dân số, Học tập suốt đời','Đang phát triển','Không thuộc chương trình chính thức'],
- ['Quản lý học viên, giao bài, đồng bộ đám mây, AI chấm chữ/phát âm','Không làm ở bản này','Theo yêu cầu']
+ ['V8: Luyện phát âm có chấm điểm (micro → nhận dạng giọng nói tiếng Việt → chấm âm đầu, vần, dấu thanh)','Dùng thử','Chrome/Edge/Safari, cần HTTPS và mạng; trình duyệt gửi âm thanh tới dịch vụ nhận dạng của hãng, ứng dụng không lưu giọng nói; điểm chỉ để tham khảo; máy không hỗ trợ thì ghi âm, nghe lại, tự so sánh'],
+ ['Quản lý học viên, giao bài, đồng bộ đám mây, AI chấm chữ viết','Không làm ở bản này','Theo yêu cầu']
 ];
 $('#ftab').innerHTML=FEAT.map(f=>`<tr><td data-l="Chức năng">${f[0]}</td><td data-l="Trạng thái"><span class="tag ${/Đang|Không|Chỉ|Cơ chế/.test(f[1])?'dev':(f[1]==='Minh họa'||/Dùng thử/.test(f[1]))?'wait':'ok'}">${f[1]}</span></td><td data-l="Ghi chú">${f[2]}</td></tr>`).join('');
 function renderVoice(){
@@ -464,19 +469,20 @@ async function downloadPack(){
 $('#packBtn').addEventListener('click',downloadPack);
 
 /* ---------- điều hướng ---------- */
-const ROUTES=['trang-chu','lo-trinh','luyen-tap','tien-do','danh-cho-gv','gioi-thieu','tro-giup','hoc'];
+const ROUTES=['trang-chu','lo-trinh','luyen-tap','phat-am','tien-do','danh-cho-gv','gioi-thieu','tro-giup','hoc'];
 function go(r){if(location.hash.slice(1)!==r)location.hash=r;else show()}
 function show(){
   let r=location.hash.slice(1);if(!ROUTES.includes(r))r='trang-chu';
   const v6on=V6P&&V6P.active();
   if(r==='hoc'&&!cur&&!Q&&!v6on){r='lo-trinh';history.replaceState(null,'','#lo-trinh')}
   if(r!=='hoc'){cur=null;Q=null;if(V6P)V6P.stop();stopSay()}
+  if(V8P)V8P.stop();
   ROS.splice(0).forEach(o=>o.disconnect());
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
   $$('[data-r]').forEach(a=>{const on=a.dataset.r===r;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('#moreBtn').classList.toggle('on',['danh-cho-gv','gioi-thieu','tro-giup'].includes(r));
   document.body.classList.toggle('lesson',r==='hoc');
-  if(r==='trang-chu')renderHome();if(r==='lo-trinh')renderPath();if(r==='tien-do')renderProg();if(r==='tro-giup')renderVoice();if(r==='danh-cho-gv')renderMedia();
+  if(r==='trang-chu')renderHome();if(r==='lo-trinh')renderPath();if(r==='tien-do')renderProg();if(r==='tro-giup')renderVoice();if(r==='danh-cho-gv')renderMedia();if(r==='phat-am'&&V8P)V8P.renderView();
   setTimeout(scanImgs,0);
   if(r==='hoc'&&cur)renderStep(false);
   if(r==='hoc'&&!cur&&!Q&&v6on)V6P.rerender();

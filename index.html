@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản Làng Số</title>
-<meta name="description" content="Bản Làng Số – Học chữ mỗi ngày. Nguyên mẫu V7.1 hỗ trợ người lớn học chữ tại Lạng Sơn.">
+<meta name="description" content="Bản Làng Số – Học chữ mỗi ngày. Nguyên mẫu V8 hỗ trợ người lớn học chữ tại Lạng Sơn.">
 <meta name="theme-color" content="#165C43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung chính</a>
-<div class="proto"><b>Nguyên mẫu V7.1.</b> Lộ trình 341 mục bài; 10 bài đầu Học vần dùng thử, chờ GV duyệt; Bài 1–3 đã có ảnh. <a href="#gioi-thieu">Xem chi tiết</a></div>
+<div class="proto"><span><b>Nguyên mẫu V8.</b> Mới: <a href="#phat-am">Luyện phát âm có chấm điểm</a>. Lộ trình 341 mục bài; 10 bài đầu Học vần dùng thử, chờ GV duyệt. <a href="#gioi-thieu">Xem chi tiết</a></span></div>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#trang-chu" aria-label="Bản Làng Số – về trang chủ">
@@ -28,6 +28,7 @@
     <a href="#trang-chu" data-r="trang-chu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a>
     <a href="#lo-trinh" data-r="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg>Lộ trình học</a>
     <a href="#luyen-tap" data-r="luyen-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>Luyện tập</a>
+    <a href="#phat-am" data-r="phat-am"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg>Phát âm</a>
     <a href="#tien-do" data-r="tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg>Tiến độ</a>
     <a href="#danh-cho-gv" data-r="danh-cho-gv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg>Dành cho GV</a>
     <a href="#gioi-thieu" data-r="gioi-thieu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg>Giới thiệu</a>
@@ -158,6 +159,18 @@
   <div class="note" style="margin-top:18px"><b>Luyện tập:</b> biết đúng hay chưa đúng ngay sau mỗi câu, được thử lại. <b>Tự kiểm tra:</b> làm hết rồi bấm Nộp bài mới xem kết quả; sau đó có thể ôn lại câu chưa đúng.</div>
 </div></section>
 
+<!-- ================= LUYỆN PHÁT ÂM (V8) ================= -->
+<section class="view" id="v-phat-am"><div class="wrap sec">
+  <div class="sech"><h2>Luyện phát âm</h2><p>Nghe cô đọc mẫu, bấm micro rồi đọc to. Máy chấm điểm từng tiếng và chỉ ra chỗ đọc chưa đúng: âm đầu, vần hay dấu thanh. Tiếng, từ, câu lấy từ 10 bài đầu Học vần (dùng thử, chờ GV duyệt).</p></div>
+  <div id="paView"></div>
+  <details class="gvnote" style="margin-top:22px"><summary>Máy chấm điểm như thế nào? (cho giáo viên, người hỗ trợ)</summary>
+    <p>Trình duyệt chuyển giọng đọc thành chữ (nhận dạng giọng nói tiếng Việt). Ứng dụng so từng tiếng máy nghe được với chữ mẫu theo 3 phần: <b>âm đầu</b> (30 điểm), <b>vần</b> (45 điểm), <b>dấu thanh</b> (25 điểm), rồi lấy trung bình. Từ 85 điểm: Rất tốt; 60–84: Gần đúng; dưới 60: Cần luyện thêm.</p>
+    <p>Những cặp đọc giống nhau ở giọng miền Bắc (d/gi/r, ch/tr, s/x) và cách viết khác nhau của cùng một âm (c/k, g/gh, ng/ngh) <b>không</b> tính là lỗi. Lẫn l/n vẫn tính là lỗi.</p>
+    <p>Đây là cách chấm dựa trên chữ máy nghe được, không phải phân tích âm thanh chuyên sâu. Máy có thể nghe nhầm khi ồn, khi đọc quá nhỏ hoặc giọng địa phương đậm. Điểm chỉ để học viên tự luyện; giáo viên vẫn là người nghe và sửa chính. Âm, chữ cái đứng riêng (ví dụ "bờ", "cờ") không chấm được nên không có trong danh sách.</p>
+    <p>Trình duyệt hỗ trợ: Chrome, Edge (Android, máy tính), Safari (iPhone, iPad, Mac). Cần mở qua đường link HTTPS và có mạng. Firefox, hoặc mở bằng tệp trên máy: chỉ ghi âm, nghe lại để tự so sánh.</p>
+  </details>
+</div></section>
+
 <!-- ================= TIẾN ĐỘ ================= -->
 <section class="view" id="v-tien-do"><div class="wrap sec">
   <div class="sech"><h2>Tiến độ của tôi</h2><p>Chỉ lưu trên máy đang dùng, không gửi lên mạng. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ sẽ mất.</p></div>
@@ -194,7 +207,7 @@
   <h3 class="sub" style="font-size:20px">Hình ảnh</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Tệp</th><th>Kích thước</th><th>Dùng ở</th><th>Tình trạng</th></tr></thead><tbody id="itab"></tbody></table></div>
   <h3 class="sub" id="hoc-lieu">Danh mục học liệu cần chuẩn bị</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Học liệu</th><th>Hiện có trong V7.1</th><th>Cần cung cấp</th></tr></thead><tbody id="mtab"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Học liệu</th><th>Hiện có trong V8</th><th>Cần cung cấp</th></tr></thead><tbody id="mtab"></tbody></table></div>
   <h3 class="sub">Mẫu ma trận một bài (để GV điền và duyệt)</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Trường</th><th>Nội dung cần điền</th></tr></thead><tbody id="xtab"></tbody></table></div>
 </div></section>
@@ -237,6 +250,7 @@
         <li class="li"><span><b>Bước trước</b>: quay lại làm lại bước trước.</span></li>
         <li class="li"><span><b>Thoát</b>: về lộ trình; lần sau bấm Học tiếp để làm tiếp.</span></li>
         <li class="li"><span><b>Xóa, viết lại</b>: xóa bảng tập viết.</span></li>
+        <li class="li"><span><b>Nút micro</b> (Đọc, chấm điểm): bấm rồi đọc to; máy chấm điểm và chỉ chỗ đọc chưa đúng. Lần đầu trình duyệt hỏi quyền dùng micro: chọn Cho phép.</span></li>
       </ul>
     </div>
     <div>
@@ -252,12 +266,13 @@
 <section class="view" id="v-hoc"><div class="wrap" id="lesson"></div></section>
 </main>
 
-<footer><div class="wrap"><span>Bản Làng Số – Học chữ mỗi ngày · Nguyên mẫu V7.1, 12/2026 · Tràng Định, Lạng Sơn</span><span>Ảnh minh họa tạo bằng ChatGPT cho dự án (06/12/2026), không phải ảnh chụp thực địa; trang phục và địa danh chờ kiểm duyệt văn hóa.</span></div></footer>
+<footer><div class="wrap"><span>Bản Làng Số – Học chữ mỗi ngày · Nguyên mẫu V8, 12/2026 · Tràng Định, Lạng Sơn</span><span>Ảnh minh họa tạo bằng ChatGPT cho dự án (06/12/2026), không phải ảnh chụp thực địa; trang phục và địa danh chờ kiểm duyệt văn hóa.</span></div></footer>
 
 <nav class="tabs" aria-label="Điều hướng nhanh">
   <a href="#trang-chu" data-r="trang-chu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a>
   <a href="#lo-trinh" data-r="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg>Lộ trình</a>
   <a href="#luyen-tap" data-r="luyen-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>Luyện tập</a>
+  <a href="#phat-am" data-r="phat-am"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg>Phát âm</a>
   <a href="#tien-do" data-r="tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg>Tiến độ</a>
   <button id="moreBtn" data-r2="more"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Thêm</button>
 </nav>
@@ -286,6 +301,7 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 
     <!-- Logo riêng: núi đá, mái nhà sàn, quyển sách mở -->
@@ -339,6 +355,7 @@
 <script src="js/hoc-lieu-v6.js"></script>
 <script src="js/hoc-lieu-v7.js"></script>
 <script src="js/bai-hoc-v6.js"></script>
+<script src="js/phat-am-v8.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

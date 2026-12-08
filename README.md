@@ -2,7 +2,7 @@
 
 Ứng dụng web giúp **người lớn học chữ** (xóa mù chữ) tại xã Tràng Định, tỉnh Lạng Sơn. Học trên điện thoại hoặc máy tính, không cần đăng nhập, học được cả khi mất mạng.
 
-> **Trạng thái:** nguyên mẫu **V7.1** (06/12/2026). Nội dung 10 bài đầu đang ở mức **"Dùng thử – chờ giáo viên duyệt"**. Các bài còn lại ghi "Đang phát triển".
+> **Trạng thái:** nguyên mẫu **V8** (08/12/2026). Mới: **Luyện phát âm có chấm điểm**. Nội dung 10 bài đầu đang ở mức **"Dùng thử – chờ giáo viên duyệt"**. Các bài còn lại ghi "Đang phát triển".
 
 ## Giới thiệu
 
@@ -10,6 +10,7 @@ Bản Làng Số bám theo chương trình xóa mù chữ mức độ 1 của B�
 
 - **Lộ trình 341 mục bài** theo Môn → Kỳ → Phần/Chủ điểm → Bài.
 - **10 bài đầu Học vần, Tiếng Việt kỳ 1** (TV-K1-HV-B01 … B10) với chữ, âm, tiếng, từ, câu và lời đánh vần theo sách hướng dẫn giáo viên và tài liệu học viên.
+- **Luyện phát âm có chấm điểm** (mới ở V8): đọc vào micro, máy chấm điểm từng tiếng và chỉ ra chỗ sai về âm đầu, vần, dấu thanh.
 - Giao diện chữ to, nút lớn, có hình minh họa và âm thanh, phù hợp người lớn tuổi mới làm quen điện thoại.
 
 ## Chức năng chính
@@ -19,6 +20,7 @@ Bản Làng Số bám theo chương trình xóa mù chữ mức độ 1 của B�
 | Lộ trình | 341 mục bài, tìm bài gõ không dấu, nút **Học tiếp**, **Nghe hướng dẫn** |
 | Trình học | Thanh bước, Bước trước / Tiếp tục / Thoát, ghi nhớ bước đang học, nút **Bài tiếp** |
 | Hoạt động | Đánh vần, tạo tiếng, ghép thẻ với tranh, ghép câu với tranh, chọn dấu thanh, đọc từ/câu chọn tranh đúng |
+| Phát âm (V8) | Đọc vào micro, chấm 0–100 điểm, tô màu từng tiếng, chỉ lỗi âm đầu/vần/dấu thanh; nút micro ngay trong bài; dự phòng ghi âm – nghe lại khi trình duyệt không hỗ trợ |
 | Tập viết | Bảng ô li vẽ bằng ngón tay, chuột hoặc bút; Xóa, Ẩn/hiện mẫu |
 | Kiểm tra | Luyện tập và Tự kiểm tra 5 câu mỗi bài, đúng từ 4/5 là Đạt, không tính giờ |
 | Âm thanh | Phát MP3 theo mã, thanh "Đang phát" có Dừng và Nghe lại, không phát chồng tiếng |
@@ -46,6 +48,17 @@ Sau đó mở `http://localhost:8080` trên trình duyệt.
 
 Ứng dụng chỉ gồm HTML, CSS và JavaScript thuần, không cần cài đặt hay biên dịch.
 
+## Luyện phát âm (V8)
+
+Mở mục **Phát âm** (`#phat-am`), chọn bài và một tiếng/từ/câu, bấm **Nghe mẫu**, rồi bấm **micro** và đọc to.
+
+- **Cách chấm:** trình duyệt chuyển giọng nói thành chữ bằng Web Speech API (`vi-VN`); ứng dụng so từng tiếng với chữ mẫu theo âm đầu (30), vần (45), dấu thanh (25). Từ 85: Rất tốt; 60–84: Gần đúng; dưới 60: Cần luyện thêm. Cặp đọc giống nhau ở giọng miền Bắc (d/gi/r, ch/tr, s/x) không tính lỗi; lẫn l/n vẫn tính lỗi.
+- **Cần:** mở qua **HTTPS** (GitHub Pages) hoặc `localhost`, có **mạng**, trình duyệt **Chrome / Edge / Safari**. Firefox hoặc mở bằng tệp `index.html` thì chỉ có chế độ dự phòng: ghi âm, nghe lại, tự so sánh.
+- **Quyền riêng tư:** ứng dụng không lưu, không gửi giọng nói. Riêng bước nhận dạng do trình duyệt làm và gửi âm thanh tới dịch vụ của hãng (Google, Microsoft, Apple). Lần đầu dùng, người học phải bấm đồng ý.
+- **Giới hạn:** chấm dựa trên chữ máy nghe được, không phải phân tích âm vị chuyên sâu; không chấm âm/chữ cái đứng riêng ("bờ", "cờ"); điểm chỉ để tham khảo, giáo viên vẫn là người nghe và sửa chính. Chưa thử với giọng người thật trên điện thoại.
+
+Chi tiết: [ghi-chu-cap-nhat-v8.md](ghi-chu-cap-nhat-v8.md).
+
 ## Cấu trúc thư mục
 
 ```
@@ -59,6 +72,7 @@ js/
   hoc-lieu-v6.js        Học liệu 10 bài đầu (sinh tự động, không sửa tay)
   hoc-lieu-v7.js        Danh sách ảnh chờ GV xác nhận
   bai-hoc-v6.js         Trình học: các bước, đánh vần, ghép thẻ, ô li, tự kiểm tra
+  phat-am-v8.js         Luyện phát âm: nhận dạng giọng nói, chấm điểm, chỉ lỗi, dự phòng ghi âm
   data.js               Bài minh họa MẪU-A, MẪU-B, câu luyện tập chung, 6 chặng
   media.js              Danh mục mã âm thanh và ảnh giao diện
 assets/
@@ -75,17 +89,19 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 
 | Tệp | Nội dung |
 |---|---|
-| [DOC-TRUOC.md](DOC-TRUOC.md) | Tóm tắt bản V7.1 và việc cần làm tiếp |
+| [DOC-TRUOC.md](DOC-TRUOC.md) | Tóm tắt bản V8 và việc cần làm tiếp |
 | [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md) | Hướng dẫn dùng cho học viên và giáo viên |
 | [CHUC-NANG.md](CHUC-NANG.md) | Danh sách chức năng theo mức hoàn thiện |
 | [tai-lieu/HUONG-DAN-BAO-TRI.md](tai-lieu/HUONG-DAN-BAO-TRI.md) | Sửa bài, thêm âm thanh, thay ảnh, sinh lại dữ liệu |
-| [ghi-chu-cap-nhat-v7.md](ghi-chu-cap-nhat-v7.md) | Thay đổi so với V6 |
-| [bang-kiem-thu-v7.md](bang-kiem-thu-v7.md) | Kết quả kiểm thử |
+| [ghi-chu-cap-nhat-v8.md](ghi-chu-cap-nhat-v8.md) | Thay đổi so với V7.1 (Luyện phát âm) |
+| [bang-kiem-thu-v8.md](bang-kiem-thu-v8.md) | Kết quả kiểm thử V8 |
+| [tai-lieu/lich-su-cap-nhat/](tai-lieu/lich-su-cap-nhat/) | Ghi chú cập nhật, kiểm thử các bản trước (V3–V7.1) |
 
 ## Dữ liệu và quyền riêng tư
 
 - Không đăng nhập, không thu tên, số điện thoại, ảnh hay bất kỳ dữ liệu cá nhân nào.
-- Tiến độ chỉ lưu trong trình duyệt của máy đang dùng (`localStorage`). Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ mất.
+- Ứng dụng không lưu, không gửi giọng nói. Khi dùng **Luyện phát âm**, trình duyệt gửi âm thanh lúc đọc tới dịch vụ nhận dạng giọng nói của hãng làm trình duyệt; người học được báo trước và phải bấm đồng ý.
+- Tiến độ và điểm phát âm chỉ lưu trong trình duyệt của máy đang dùng (`localStorage`). Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ mất.
 
 ## Nguồn tài nguyên và khai báo AI
 

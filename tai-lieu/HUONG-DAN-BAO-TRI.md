@@ -2,7 +2,7 @@
 
 Ứng dụng web hỗ trợ người lớn học chữ tại xã Tràng Định, tỉnh Lạng Sơn. Đây là **nguyên mẫu**. V6 giữ nguyên giao diện, ảnh, màu và lộ trình 341 mục bài của V5, và thêm **10 bài đầu Học vần, Tiếng Việt kỳ 1 (TV-K1-HV-B01 … B10)** ở trạng thái **"Dùng thử – chờ GV duyệt"**. Các bài còn lại vẫn "Đang phát triển". Hai bài MẪU-A, MẪU-B vẫn ở Khu thử nghiệm.
 
-**V7.1** (06/12/2026) thêm 21 ảnh học liệu Bài 1–3, 12 tệp MP3 (lời phản hồi, lời hướng dẫn Bài 1, tên Bài 1), thanh "Đang phát" (Dừng, Nghe lại), trò đọc từ/câu chọn tranh, danh mục học liệu theo trạng thái (`tai-lieu/v7/`). Xem `ghi-chu-cap-nhat-v7.md`.
+**V8** (08/12/2026) thêm Luyện phát âm có chấm điểm (`js/phat-am-v8.js`, xem `ghi-chu-cap-nhat-v8.md`). **V7.1** (06/12/2026) thêm 21 ảnh học liệu Bài 1–3, 12 tệp MP3 (lời phản hồi, lời hướng dẫn Bài 1, tên Bài 1), thanh "Đang phát" (Dừng, Nghe lại), trò đọc từ/câu chọn tranh, danh mục học liệu theo trạng thái (`tai-lieu/v7/`). Xem `tai-lieu/lich-su-cap-nhat/ghi-chu-cap-nhat-v7.md`.
 
 ## Cấu trúc thư mục
 
@@ -33,7 +33,7 @@ cong-cu/tao_danh_muc_v7.py  Lập lại danh mục trạng thái tai-lieu/v7/ th
 cong-cu/tao_v6_duyet.py Kiểm tra chính tả theo chữ đã học, sinh ma trận, 2 CSV và js/hoc-lieu-v6.js
 kiem-thu/               kiem-thu-v7.js (Playwright), tao-ban-thu-v7.sh (bản sao có tệp thử), ket-qua-tu-dong.json
 (Các bản V3–V6 không đưa lên kho này; xem tai-lieu/lich-su-cap-nhat/)
-DOC-TRUOC.md, HUONG-DAN-SU-DUNG.md, CHUC-NANG.md, ghi-chu-cap-nhat-v7.md, bang-kiem-thu-v7.md
+DOC-TRUOC.md, HUONG-DAN-SU-DUNG.md, CHUC-NANG.md, ghi-chu-cap-nhat-v8.md, bang-kiem-thu-v8.md
 ```
 Mọi đường dẫn là **đường dẫn tương đối**, chạy được trong thư mục con của GitHub Pages.
 
@@ -117,3 +117,9 @@ Chỉ sửa `js/data.js` (và `js/media.js` nếu thêm mã âm thanh), sau khi 
 - Phông chữ Be Vietnam Pro (Google Fonts, giấy phép SIL Open Font License).
 - Mã nguồn được viết với hỗ trợ của công cụ AI Claude (Anthropic); cần khai báo theo Điều 16 Thể lệ.
 - Chi tiết: `tai-lieu/NGUON-TAI-NGUYEN.md`.
+
+
+## Luyện phát âm (V8)
+- Danh sách tiếng/từ/câu được lấy **tự động** từ các bước `danhvan`, `tu`, `cau` trong `js/hoc-lieu-v6.js`. Sửa bài ở đó là mục phát âm tự cập nhật; không cần sửa `js/phat-am-v8.js`.
+- Muốn đổi cách chấm: sửa trọng số trong hàm `soTieng` (âm đầu .3, vần .45, thanh .25), ngưỡng xếp loại trong `xep` (85/60), các cặp không tính lỗi trong `CUNG_AM`, `DONG_AM_BAC`.
+- Sau khi sửa, chạy `kiem-thu/kiem-thu-v8.js` (hướng dẫn ở đầu tệp) và đổi tên bộ nhớ đệm `SHELL` trong `sw.js` để máy học viên tải bản mới.

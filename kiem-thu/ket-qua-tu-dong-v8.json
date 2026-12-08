@@ -1,0 +1,210 @@
+{
+ "ngay": "2026-12-08",
+ "ket_qua": [
+  [
+   "Chấm điểm: «cọ» / máy nghe «cọ» (đọc đúng) → 100 điểm",
+   "Đạt",
+   "được 100, lỗi: không"
+  ],
+  [
+   "Chấm điểm: «cọ» / máy nghe «co» (sai dấu thanh) → 75 điểm",
+   "Đạt",
+   "được 75, lỗi: thanh"
+  ],
+  [
+   "Chấm điểm: «đa» / máy nghe «da» (sai âm đầu đ/d) → 70 điểm",
+   "Đạt",
+   "được 70, lỗi: dau"
+  ],
+  [
+   "Chấm điểm: «lá» / máy nghe «ná» (lẫn l/n) → 70 điểm",
+   "Đạt",
+   "được 70, lỗi: dau"
+  ],
+  [
+   "Chấm điểm: «da» / máy nghe «gia» (d/gi đọc giống nhau (giọng Bắc)) → 100 điểm",
+   "Đạt",
+   "được 100, lỗi: không"
+  ],
+  [
+   "Chấm điểm: «ghế» / máy nghe «gế» (g/gh cùng âm) → 100 điểm",
+   "Đạt",
+   "được 100, lỗi: không"
+  ],
+  [
+   "Chấm điểm: «Bố dỡ đồ.» / máy nghe «bố dỡ đồ» (câu đúng, bỏ dấu câu, không phân biệt hoa thường) → 100 điểm",
+   "Đạt",
+   "được 100, lỗi: không"
+  ],
+  [
+   "Chấm điểm: «Cô Ba có bộ đồ đỏ.» / máy nghe «cô ba có bộ đồ» (thiếu 1 tiếng cuối) → 83 điểm",
+   "Đạt",
+   "được 83, lỗi: thieu"
+  ],
+  [
+   "Chấm điểm: «cá» / máy nghe «» (không nghe thấy) → 0 điểm",
+   "Đạt",
+   "được 0, lỗi: thieu"
+  ],
+  [
+   "Chấm điểm: chọn phương án khớp nhất trong các phương án máy đưa ra",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: menu có mục Phát âm, mở được màn Luyện phát âm",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: báo \"Máy này chấm điểm được\" khi trình duyệt có nhận dạng giọng nói",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: có nút chọn bài (Bài 2–10, bài 1 không có tiếng/từ/câu)",
+   "Đạt",
+   "9 bài"
+  ],
+  [
+   "360px: lần đầu bấm micro hiện lời giải thích quyền riêng tư và nút đồng ý",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: chấm điểm câu \"Bố dỡ đồ.\" khi máy nghe \"bố đỡ đồ\": 90 điểm, chỉ ra lỗi âm đầu ở tiếng «dỡ»",
+   "Đạt",
+   "90/100 Rất tốt! Bạn đọc rõ ràng. Máy nghe được: «bố đỡ đồ» Tiếng «dỡ» (máy nghe ra «đỡ»): Âm đầu: cần đọc d, máy nghe giống đ. "
+  ],
+  [
+   "360px: nhận dạng dùng tiếng Việt (vi-VN)",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: tô màu từng tiếng (xanh đúng, vàng gần đúng)",
+   "Đạt",
+   "m-tot,m-kha,m-tot"
+  ],
+  [
+   "360px: lưu điểm cao nhất và ngày đồng ý trên máy (localStorage, không lưu giọng nói)",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: không tràn ngang",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: trang Tiến độ có mục Luyện phát âm",
+   "Đạt",
+   ""
+  ],
+  [
+   "360px: không có lỗi JavaScript",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: menu có mục Phát âm, mở được màn Luyện phát âm",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: báo \"Máy này chấm điểm được\" khi trình duyệt có nhận dạng giọng nói",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: có nút chọn bài (Bài 2–10, bài 1 không có tiếng/từ/câu)",
+   "Đạt",
+   "9 bài"
+  ],
+  [
+   "1280px: lần đầu bấm micro hiện lời giải thích quyền riêng tư và nút đồng ý",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: chấm điểm câu \"Bố dỡ đồ.\" khi máy nghe \"bố đỡ đồ\": 90 điểm, chỉ ra lỗi âm đầu ở tiếng «dỡ»",
+   "Đạt",
+   "90/100 Rất tốt! Bạn đọc rõ ràng. Máy nghe được: «bố đỡ đồ» Tiếng «dỡ» (máy nghe ra «đỡ»): Âm đầu: cần đọc d, máy nghe giống đ. "
+  ],
+  [
+   "1280px: nhận dạng dùng tiếng Việt (vi-VN)",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: tô màu từng tiếng (xanh đúng, vàng gần đúng)",
+   "Đạt",
+   "m-tot,m-kha,m-tot"
+  ],
+  [
+   "1280px: lưu điểm cao nhất và ngày đồng ý trên máy (localStorage, không lưu giọng nói)",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: không tràn ngang",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: trang Tiến độ có mục Luyện phát âm",
+   "Đạt",
+   ""
+  ],
+  [
+   "1280px: không có lỗi JavaScript",
+   "Đạt",
+   ""
+  ],
+  [
+   "Bài 4, bước Đánh vần: mỗi tiếng có nút \"Đọc, chấm điểm\"",
+   "Đạt",
+   "cọ,da,đa"
+  ],
+  [
+   "Trong bài: đọc «cọ» thành «co» → 75 điểm, nhắc dấu nặng",
+   "Đạt",
+   "75/100 Gần đúng rồi! Sửa thêm chỗ màu vàng nhé. Máy nghe được: «co» Tiếng «cọ» (máy nghe ra «co»): Thanh: cần dấu nặng (giọng xuống thấp, ng"
+  ],
+  [
+   "Bài 4, bước Đọc từ: có nút micro cho từng mục",
+   "Đạt",
+   "cọ | dỗ | đỗ đỏ"
+  ],
+  [
+   "Bài 4, bước Đọc câu: có nút micro cho từng mục",
+   "Đạt",
+   "Bố dỡ đồ. | Cô Ba có bộ đồ đỏ."
+  ],
+  [
+   "Trong bài: không có lỗi JavaScript",
+   "Đạt",
+   ""
+  ],
+  [
+   "Không có nhận dạng giọng nói (như Firefox): báo rõ, chuyển sang \"Ghi âm giọng tôi\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Lỗi \"không nghe thấy\": nhắc đọc to, gần micro",
+   "Đạt",
+   ""
+  ],
+  [
+   "Dịch vụ nhận dạng bị tắt (iPhone tắt Siri/Đọc chính tả): chuyển sang chế độ ghi âm, có hướng dẫn",
+   "Đạt",
+   ""
+  ],
+  [
+   "Service worker: bộ nhớ đệm banlangso-shell-v8-0 có js/phat-am-v8.js (mở được mục Phát âm khi mất mạng; chấm điểm vẫn cần mạng)",
+   "Đạt",
+   ""
+  ]
+ ]
+}

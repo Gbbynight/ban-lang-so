@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng Bản Làng Số V7.1
+# Hướng dẫn sử dụng Bản Làng Số V8
 
 ## 1. Mở ứng dụng
 - Trên máy tính: mở `index.html` bằng Chrome, Edge hoặc Firefox (nhấp đúp), hoặc mở đường link GitHub Pages khi đã triển khai.
@@ -43,6 +43,24 @@
    - Nút **Tiếp tục** sang bước sau. **Bước trước** quay lại. **Thoát** về Lộ trình; lần sau bài ghi **Học tiếp từ bước …**.
    - Bấm **Hoàn thành** ở bước cuối để ghi nhận đã học xong. Màn hình có nút **Bài tiếp**.
 5. Không có giới hạn thời gian. Không bài nào bị khóa.
+
+## 2b. Luyện phát âm (mới ở V8)
+1. Bấm **Phát âm** (thanh dưới điện thoại hoặc menu trên máy tính).
+2. Chọn bài, rồi chọn một tiếng, từ hoặc câu.
+3. Bấm **Nghe mẫu** để nghe cô đọc.
+4. Bấm nút **micro** rồi đọc to, rõ. Lần đầu:
+   - đọc lời giải thích, bấm **Tôi đồng ý, dùng micro**;
+   - trình duyệt hỏi quyền micro: chọn **Cho phép**.
+5. Xem điểm: tiếng màu xanh là đúng, vàng là gần đúng, đỏ là chưa đúng. Đọc dòng nhận xét (sai âm đầu, vần hay dấu thanh), nghe lại mẫu rồi đọc lại.
+6. Trong bài học, ở bước Đánh vần, Đọc từ, Đọc câu cũng có nút **Đọc, chấm điểm**.
+
+Lưu ý:
+- Cần mở bằng đường link **HTTPS** (GitHub Pages) và có **mạng**. Dùng **Chrome** (Android), **Safari** (iPhone).
+- Ngồi chỗ yên tĩnh, để điện thoại cách miệng khoảng một gang tay.
+- Chỉ đọc chữ trên màn hình; không nói tên, số điện thoại khi đang bấm micro.
+- Điểm do máy tính, chỉ để tham khảo. Giáo viên vẫn là người nghe và sửa chính.
+- iPhone báo không dùng được: vào **Cài đặt → Siri** bật Siri, và **Cài đặt → Cài đặt chung → Bàn phím** bật **Đọc chính tả**.
+- Máy không chấm được thì ứng dụng chuyển sang **Ghi âm giọng tôi**: ghi, nghe lại, so với giọng cô, tự đánh giá.
 
 ## 3. Các mục khác
 - **Tiến độ**: bảng lộ trình theo môn/kỳ (số mục bài, đã soạn học liệu, học được, GV đã duyệt, đã hoàn thành), bảng **10 bài đầu Học vần** (đã học xong, đang học bước nào, điểm tự kiểm tra gần nhất), lịch sử tự kiểm tra; nút **Xóa tiến độ trên máy này** (có hỏi lại).
