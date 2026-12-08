@@ -1,0 +1,3425 @@
+{
+ "phien_ban": "V6-du-thao",
+ "ngay": "06/12/2026",
+ "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt",
+ "ghi_chu": "Dự thảo chờ GV duyệt. Ứng dụng KHÔNG đọc tệp này cho học viên.",
+ "bai": [
+  {
+   "ma": "TV-K1-HV-B01",
+   "so": 1,
+   "loai": "lam-quen",
+   "ten_v5": "LÀM QUEN VỚI CHỮ VIẾT",
+   "ten_gv": "LÀM QUEN VỚI CHỮ VIẾT",
+   "ten_hv": "BÀI 1: LÀM QUEN VỚI CHỮ VIẾT",
+   "gv": "20 (bảng ví dụ dấu thanh và Tiết 2 ở đầu tr.21)",
+   "hv": "7–8",
+   "muc_tieu": {
+    "doc": [
+     "Nhận biết bảng chữ cái, quan sát các nét chữ (GV tr.20)."
+    ],
+    "viet": [
+     "Tập tô một số nét chữ đơn giản; tập tô và viết các chữ số (GV tr.20)."
+    ],
+    "noi_nghe": [
+     "Nói tên các dấu thanh, tên các vật, con vật chứa dấu thanh; nói tên các chữ số (GV tr.20).",
+     "Bước đầu cảm thấy hứng thú với việc học chữ (GV tr.20)."
+    ]
+   },
+   "noi_dung_sach": [
+    "Bảng chữ cái: 29 chữ cái (HV tr.7). GV giới thiệu/đọc tên một số chữ cái; HV đếm các chữ cái, nói tên chữ mình đã biết (GV tr.20).",
+    "Các nét chữ (HV tr.7): nét ngang, nét sổ, nét xiên phải, nét xiên trái, nét móc xuôi, nét móc ngược, nét móc hai đầu, nét cong hở phải, nét cong hở trái, nét cong kín, nét khuyết trên, nét khuyết dưới, nét thắt trên, nét thắt giữa.",
+    "Nói tên vật, con vật: ca – cà – cá; hổ – ngỗng – ngựa (GV tr.20; HV tr.7 có tranh và vòng dấu thanh).",
+    "Dấu thanh: huyền – sắc – hỏi – ngã – nặng (GV tr.20).",
+    "Bảng ví dụ (GV tr.21): la – là – lá – lả – lã – lạ; be – bè – bé – bẻ – bẽ – bẹ. HV xếp tên mình vào ô thích hợp.",
+    "Tiết 2: tập tô và viết nét chữ cơ bản (HV tr.8 mục 3); cách cầm bút, cách viết dấu thanh; nói tên chữ số 0–9 (HV tr.8 mục 4); tập tô và viết chữ số (HV tr.8 mục 5)."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Quan sát bảng chữ cái",
+     "phut": 1,
+     "nguon": "GV tr.20 mục 1a",
+     "mo_ta": "Hiện bảng 29 chữ cái (in thường). Cô giáo mời đếm số chữ cái; bấm \"Xem đáp án\" để nghe: bảng chữ cái tiếng Việt có 29 chữ cái. Không phát âm tên từng chữ (tránh lẫn tên chữ với âm) – chờ GV quyết định.",
+     "am": [
+      "hd-b01-bang-chu",
+      "hd-b01-29"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "2. Làm quen các nét chữ",
+     "phut": 2,
+     "nguon": "GV tr.20 mục 1b; HV tr.7",
+     "mo_ta": "14 thẻ nét chữ (vẽ bằng mã, theo hình trong HV tr.7). Bấm vào thẻ để nghe tên nét.",
+     "am": [
+      "hd-b01-net",
+      "net-ngang",
+      "net-so",
+      "net-xien-phai",
+      "net-xien-trai",
+      "net-moc-xuoi",
+      "net-moc-nguoc",
+      "net-moc-hai-dau",
+      "net-cong-ho-phai",
+      "net-cong-ho-trai",
+      "net-cong-kin",
+      "net-khuyet-tren",
+      "net-khuyet-duoi",
+      "net-that-tren",
+      "net-that-giua"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Nói tên vật, con vật và dấu thanh",
+     "phut": 3,
+     "nguon": "GV tr.20 mục 2; HV tr.7",
+     "mo_ta": "Hai nhóm tranh: cái ca – quả cà – con cá; con hổ – con ngỗng – con ngựa. Bấm tranh để nghe tên; học viên nói theo. Sau đó nghe tên 5 dấu thanh và chọn dấu đúng cho từng tranh (chỉ chọn dấu, không yêu cầu đọc chữ).",
+     "am": [
+      "hd-b01-dau",
+      "tieng-ca",
+      "tg-caf",
+      "tg-cas",
+      "tg-hoor",
+      "tg-ngoongx",
+      "tg-nguwaj",
+      "dau-huyen",
+      "dau-sac",
+      "dau-hoi",
+      "dau-nga",
+      "dau-nang"
+     ],
+     "hinh": [
+      "cai-ca",
+      "qua-ca-tim",
+      "con-ca",
+      "con-ho",
+      "con-ngong",
+      "con-ngua"
+     ]
+    },
+    {
+     "ten": "4. Bảng dấu thanh và tên của tôi",
+     "phut": 2,
+     "nguon": "GV tr.21",
+     "mo_ta": "Hiện bảng la – là – lá – lả – lã – lạ; be – bè – bé – bẻ – bẽ – bẹ, nghe đọc từng dòng. Hỏi: \"Tên của bạn có dấu gì?\" – học viên bấm vào cột dấu phù hợp. Ứng dụng KHÔNG hỏi, KHÔNG lưu tên người học.",
+     "am": [
+      "dong-la",
+      "dong-be",
+      "hd-b01-ten"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Tập tô nét chữ cơ bản",
+     "phut": 2,
+     "nguon": "GV tr.21 mục 3; HV tr.8 mục 3",
+     "mo_ta": "Tô bằng ngón tay lên nét mờ trên khung ô li, lần lượt các nét như HV tr.8. Không chấm tự động; học viên tự so với nét mẫu. Nét mẫu vẽ lại bằng mã – CHỜ GV DUYỆT hình nét.",
+     "am": [
+      "hd-to-net"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "6. Chữ số 0–9: nghe, nói, tô",
+     "phut": 3,
+     "nguon": "GV tr.21 mục 4–5; HV tr.8 mục 4–5",
+     "mo_ta": "Bảng chữ số 0–9; bấm từng số để nghe tên số, học viên nói theo. Sau đó tô chữ số theo nét mờ.",
+     "am": [
+      "hd-so",
+      "hd-to-so",
+      "so-0",
+      "so-1",
+      "so-2",
+      "so-3",
+      "so-4",
+      "so-5",
+      "so-6",
+      "so-7",
+      "so-8",
+      "so-9"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi).",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "chon-dau",
+     "hoi": "Nghe tên dấu, chọn dấu đúng.",
+     "lua_chon": [
+      "huyền",
+      "ngã",
+      "nặng"
+     ],
+     "dap_an": "ngã",
+     "am": "dau-nga",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất, theo GV tr.20 mục 2",
+     "am_hoi": "hd-cau-dau"
+    },
+    {
+     "kieu": "chon-dau",
+     "hoi": "Nhìn tranh con cá. Tiếng \"cá\" có dấu gì?",
+     "lua_chon": [
+      "huyền",
+      "sắc",
+      "hỏi"
+     ],
+     "dap_an": "sắc",
+     "am": "tg-cas",
+     "hinh": "con-ca",
+     "goi_y": null,
+     "nguon": "Đề xuất, theo HV tr.7",
+     "am_hoi": "hd-cau-dau"
+    },
+    {
+     "kieu": "chon-dau",
+     "hoi": "Nhìn tranh con ngựa. Tiếng \"ngựa\" có dấu gì?",
+     "lua_chon": [
+      "ngã",
+      "nặng",
+      "huyền"
+     ],
+     "dap_an": "nặng",
+     "am": "tg-nguwaj",
+     "hinh": "con-ngua",
+     "goi_y": null,
+     "nguon": "Đề xuất, theo HV tr.7",
+     "am_hoi": "hd-cau-dau"
+    },
+    {
+     "kieu": "nghe-so",
+     "hoi": "Nghe tên số, chọn chữ số đúng.",
+     "lua_chon": [
+      "1",
+      "7",
+      "9"
+     ],
+     "dap_an": "7",
+     "am": "so-7",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất, theo HV tr.8",
+     "am_hoi": "hd-cau-so"
+    },
+    {
+     "kieu": "nghe-net",
+     "hoi": "Nghe tên nét, chọn nét đúng.",
+     "lua_chon": [
+      "nét cong kín",
+      "nét cong hở phải",
+      "nét móc xuôi"
+     ],
+     "dap_an": "nét cong kín",
+     "am": "net-cong-kin",
+     "hinh": null,
+     "goi_y": "Lựa chọn hiển thị bằng HÌNH NÉT, không hiển thị chữ",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-net"
+    }
+   ],
+   "tieu_chi": [
+    "Đã xem bảng chữ cái, nghe tên 14 nét chữ và 5 dấu thanh.",
+    "Đã tô ít nhất các nét và chữ số trong bài (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại, không khóa bài."
+   ],
+   "vi_du_moi": [],
+   "ghi_chu": [
+    "Bài 1 không theo mẫu \"âm mới\": không có âm, tiếng mới cần đánh vần.",
+    "Các tiếng ca, cà, cá, hổ, ngỗng, ngựa chỉ nghe – nói qua tranh, không yêu cầu đọc chữ.",
+    "Bảng chữ cái trong HV có tranh nhỏ cho từng chữ: ứng dụng không chép tranh này (bản quyền)."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B02",
+   "so": 2,
+   "loai": "am-moi",
+   "ten_v5": "a b c \\ /",
+   "ten_gv": "a b c \\ / (mục lục tr.3 và đầu bài tr.21: huyền rồi sắc)",
+   "ten_hv": "BÀI 2: a b c ´ ` (tr.9: sắc rồi huyền)",
+   "gv": "21–22 (Tiết 2, củng cố tràn sang tr.23)",
+   "hv": "9–10",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm a, b, c; các tiếng, từ ngữ của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: a, b, c, ba ba, cá, cà."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh.",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng a, b, c."
+    ]
+   },
+   "chu_moi": [
+    "a",
+    "b",
+    "c"
+   ],
+   "thanh_moi": [
+    "huyền",
+    "sắc"
+   ],
+   "chu_in": "A a   B b   C c",
+   "nghe_noi": {
+    "tranh": "tranh-b02-nghe-noi",
+    "goi_y_gv": "Tranh vẽ hồ cá/ao cá; trong ao có ba ba, đàn cá; trên bờ, bà đang tưới cây cà (GV tr.22).",
+    "hoi": "hoi-b02"
+   },
+   "tieng_mau": [
+    [
+     "bà",
+     "b",
+     "a",
+     "huyền",
+     "bờ – a – ba – huyền – bà",
+     "GV tr.22"
+    ],
+    [
+     "cá",
+     "c",
+     "a",
+     "sắc",
+     "cờ – a – ca – sắc – cá",
+     "GV tr.22"
+    ]
+   ],
+   "bang_b": [
+    [
+     "b",
+     "a",
+     "",
+     "ba"
+    ],
+    [
+     "b",
+     "a",
+     "sắc",
+     "bá"
+    ],
+    [
+     "c",
+     "a",
+     "",
+     "ca"
+    ],
+    [
+     "c",
+     "a",
+     "huyền",
+     "cà"
+    ]
+   ],
+   "tu_c": [
+    [
+     "ba ba",
+     "con-ba-ba"
+    ],
+    [
+     "cá",
+     "con-ca"
+    ],
+    [
+     "cà",
+     "qua-ca-tim"
+    ]
+   ],
+   "viet": [
+    "a",
+    "b",
+    "c",
+    "ba ba",
+    "cá",
+    "cà"
+   ],
+   "viet_nguon": "GV tr.21 (mục tiêu), tr.23 (Tiết 2); HV tr.10 – thống nhất",
+   "doc_rieng": {
+    "yeu_cau": "Nói tiếng chứa a, tiếng chứa b. (HV tr.10)",
+    "hinh": [
+     [
+      "gà",
+      "con-ga",
+      "a"
+     ],
+     [
+      "đa (?)",
+      "cay-da",
+      "a"
+     ],
+     [
+      "lá",
+      "la-cay",
+      "a"
+     ],
+     [
+      "cò",
+      "con-co",
+      "–"
+     ],
+     [
+      "bò",
+      "con-bo",
+      "b"
+     ],
+     [
+      "bí",
+      "qua-bi",
+      "b"
+     ]
+    ],
+    "ghi_chu": "Chỉ nghe – nói qua tranh, không hiện chữ (gà, lá, cò, bò, bí có chữ chưa học). Đáp án phân loại là ĐỀ XUẤT: gà, lá, đa → có a; bò, bí → có b; cò → không có a, b. Tranh thứ hai (cây cổ thụ trong vầng trăng) chưa chắc là \"cây đa\" – GV xác nhận."
+   },
+   "cau": [],
+   "cung_co": "ánh, ảnh; bố, bàn; cây, công (GV tr.23 – chỉ nói miệng, không hiện chữ)",
+   "vi_du_moi": [],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "a",
+      "b",
+      "c"
+     ],
+     "dap_an": "b",
+     "am": "am-b",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "ba",
+      "bà",
+      "bá"
+     ],
+     "dap_an": "bà",
+     "am": "tg-baf",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "c + a + dấu huyền = ?",
+     "lua_chon": [
+      "ca",
+      "cà",
+      "cá"
+     ],
+     "dap_an": "cà",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất, theo bài tập b HV tr.9",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Hình này là gì?",
+     "lua_chon": [
+      "cá",
+      "cà",
+      "ba"
+     ],
+     "dap_an": "cá",
+     "am": null,
+     "hinh": "con-ca",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Hình này là gì?",
+     "lua_chon": [
+      "ba ba",
+      "cà",
+      "cá"
+     ],
+     "dap_an": "ba ba",
+     "am": null,
+     "hinh": "con-ba-ba",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    }
+   ],
+   "ghi_chu": [
+    "Đây là bài âm đầu tiên: chưa có âm nào \"đã học\" trước đó."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: bà, cá. Gợi ý của GV: Tranh vẽ hồ cá/ao cá; trong ao có ba ba, đàn cá; trên bờ, bà đang tưới cây cà (GV tr.22).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b02",
+      "tg-baf",
+      "tg-cas"
+     ],
+     "hinh": [
+      "tranh-b02-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: A a   B b   C c. Bấm chữ để nghe âm. Dấu thanh mới: huyền, sắc.",
+     "am": [
+      "hd-lam-quen",
+      "am-a",
+      "am-b",
+      "am-c",
+      "dau-huyen",
+      "dau-sac"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-baf",
+      "tg-baf",
+      "dv-cas",
+      "tg-cas"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: A a   B b   C c.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-ba",
+      "tg-bas",
+      "tieng-ca",
+      "tg-caf"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: ba ba, cá, cà. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tu-ba-ba",
+      "tg-cas",
+      "tg-caf"
+     ],
+     "hinh": [
+      "con-ba-ba",
+      "con-ca",
+      "qua-ca-tim"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: a, b, c, ba ba, cá, cà. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.21 (mục tiêu), tr.23 (Tiết 2); HV tr.10 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc: nói tiếng chứa a, tiếng chứa b",
+     "phut": 2,
+     "nguon": "HV tr.10 mục Đọc",
+     "mo_ta": "6 tranh (không hiện chữ). Bấm tranh để nghe tên, học viên nói tiếng đó có âm a hay âm b. Chỉ nghe – nói qua tranh, không hiện chữ (gà, lá, cò, bò, bí có chữ chưa học). Đáp án phân loại là ĐỀ XUẤT: gà, lá, đa → có a; bò, bí → có b; cò → không có a, b. Tranh thứ hai (cây cổ thụ trong vầng trăng) chưa chắc là \"cây đa\" – GV xác nhận.",
+     "am": [
+      "hd-b02-noi-tieng",
+      "tg-gaf",
+      "tg-dda",
+      "tg-las",
+      "tg-cof",
+      "tg-bof",
+      "tg-bis"
+     ],
+     "hinh": [
+      "con-ga",
+      "cay-da",
+      "la-cay",
+      "con-co",
+      "con-bo",
+      "qua-bi-do"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: ánh, ảnh; bố, bàn; cây, công (GV tr.23 – chỉ nói miệng, không hiện chữ). Các từ gợi ý có chữ chưa học nên chỉ nói miệng, không hiện chữ.",
+     "am": [
+      "hd-van-dung"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B03",
+   "so": 3,
+   "loai": "am-moi",
+   "ten_v5": "o ô ơ ? ~",
+   "ten_gv": "o ô ơ ? ~ (tr.23)",
+   "ten_hv": "BÀI 3: o ô ơ ̉ ~ (tr.11) – thống nhất: hỏi, ngã",
+   "gv": "23–25",
+   "hv": "11–12",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm o, ô, ơ, các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: o, ô, ơ, cỏ, cá cờ, cỗ."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về trường học, quốc kì (cờ), cô giáo, học trò, một số hoạt động như múa võ,...",
+     "Nói được tên một số sự vật có o, ô, ơ, có thanh hỏi hoặc thanh ngã."
+    ]
+   },
+   "chu_moi": [
+    "o",
+    "ô",
+    "ơ"
+   ],
+   "thanh_moi": [
+    "hỏi",
+    "ngã"
+   ],
+   "chu_in": "O o   Ô ô   Ơ ơ",
+   "nghe_noi": {
+    "tranh": "tranh-b03-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh, tên sự vật, hoạt động (cờ, cô, trò, múa võ); có thể liên tưởng hoạt động chào cờ đầu tuần (GV tr.24).",
+    "hoi": "hoi-b03"
+   },
+   "tieng_mau": [
+    [
+     "cỏ",
+     "c",
+     "o",
+     "hỏi",
+     "cờ – o – co – hỏi – cỏ",
+     "GV tr.24"
+    ],
+    [
+     "cờ",
+     "c",
+     "ơ",
+     "huyền",
+     "cờ – ơ – cơ – huyền – cờ",
+     "GV tr.24 (bản in thiếu dấu gạch trước \"cờ\" cuối – đã chuẩn hóa)"
+    ],
+    [
+     "cỗ",
+     "c",
+     "ô",
+     "ngã",
+     "cờ – ô – cô – ngã – cỗ",
+     "GV tr.24"
+    ]
+   ],
+   "bang_b": [
+    [
+     "c",
+     "o",
+     "",
+     "co"
+    ],
+    [
+     "c",
+     "o",
+     "hỏi",
+     "cỏ"
+    ],
+    [
+     "c",
+     "ơ",
+     "",
+     "cơ"
+    ],
+    [
+     "c",
+     "ơ",
+     "huyền",
+     "cờ"
+    ],
+    [
+     "c",
+     "ô",
+     "",
+     "cô"
+    ],
+    [
+     "c",
+     "ô",
+     "ngã",
+     "cỗ"
+    ]
+   ],
+   "tu_c": [
+    [
+     "bó cỏ",
+     "bo-co"
+    ],
+    [
+     "cá cờ",
+     "ca-co"
+    ],
+    [
+     "cỗ",
+     "mam-co"
+    ]
+   ],
+   "viet": [
+    "o",
+    "ô",
+    "ơ",
+    "cỏ",
+    "cá cờ",
+    "cỗ"
+   ],
+   "viet_nguon": "GV tr.23, tr.25; HV tr.12 – thống nhất",
+   "cau": [
+    [
+     "Cò có cá.",
+     "cau-b03-co-ca"
+    ],
+    [
+     "Bò có cỏ.",
+     "cau-b03-bo-co"
+    ],
+    [
+     "Cô Ba có bơ.",
+     "cau-b03-co-ba"
+    ]
+   ],
+   "cung_co": "cả, cổ, cỡ, cồ (GV tr.25)",
+   "vi_du_moi": [
+    [
+     "Bà có bò.",
+     "Gần gũi gia đình chăn nuôi ở nông thôn Lạng Sơn"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "o",
+      "ô",
+      "ơ"
+     ],
+     "dap_an": "ơ",
+     "am": "am-o-moc",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "cô",
+      "cỗ",
+      "cổ"
+     ],
+     "dap_an": "cỗ",
+     "am": "tg-coox",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "c + o + dấu hỏi = ?",
+     "lua_chon": [
+      "co",
+      "cỏ",
+      "cò"
+     ],
+     "dap_an": "cỏ",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "bó cỏ",
+      "cá cờ",
+      "cỗ"
+     ],
+     "dap_an": "bó cỏ",
+     "am": null,
+     "hinh": "bo-co",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "cau-tranh",
+     "hoi": "Đọc câu, chọn tranh đúng: \"Bò có cỏ.\"",
+     "lua_chon": [
+      "cau-b03-co-ca",
+      "cau-b03-bo-co",
+      "cau-b03-co-ba"
+     ],
+     "dap_an": "cau-b03-bo-co",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-ghep-cau-tranh"
+    }
+   ],
+   "ghi_chu": [
+    "GV ghi \"Nói được tên một số sự vật có o, ô, ơ\" – củng cố: cả, cổ, cỡ, cồ."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: cỏ, cờ, cỗ. Gợi ý của GV: Nêu nội dung tranh, tên sự vật, hoạt động (cờ, cô, trò, múa võ); có thể liên tưởng hoạt động chào cờ đầu tuần (GV tr.24).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b03",
+      "tg-cor",
+      "am-c",
+      "tg-coox"
+     ],
+     "hinh": [
+      "tranh-b03-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: O o   Ô ô   Ơ ơ. Bấm chữ để nghe âm. Dấu thanh mới: hỏi, ngã.",
+     "am": [
+      "hd-lam-quen",
+      "am-o-tron",
+      "am-o",
+      "am-o-moc",
+      "dau-hoi",
+      "dau-nga"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-cor",
+      "tg-cor",
+      "dv-cowf",
+      "am-c",
+      "dv-coox",
+      "tg-coox"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: O o   Ô ô   Ơ ơ.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-co",
+      "tg-cor",
+      "tg-cow",
+      "am-c",
+      "tieng-co",
+      "tg-coox"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: bó cỏ, cá cờ, cỗ. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tu-bos-cor",
+      "tu-cas-cowf",
+      "tg-coox"
+     ],
+     "hinh": [
+      "bo-co",
+      "ca-co",
+      "mam-co"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: o, ô, ơ, cỏ, cá cờ, cỗ. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.23, tr.25; HV tr.12 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Cò có cá. / Bò có cỏ. / Cô Ba có bơ. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b03-1",
+      "cau-b03-2",
+      "cau-b03-3"
+     ],
+     "hinh": [
+      "cau-b03-co-ca",
+      "cau-b03-bo-co",
+      "cau-b03-co-ba"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: cả, cổ, cỡ, cồ (GV tr.25). Hiện chữ và cho nghe các từ đã học được: cả, cổ, cỡ, cồ; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-car",
+      "tg-coor",
+      "tg-cowx",
+      "tg-coof"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B04",
+   "so": 4,
+   "loai": "am-moi",
+   "ten_v5": "d đ ·",
+   "ten_gv": "d đ · (tr.26)",
+   "ten_hv": "BÀI 4: d đ . (tr.13) – thống nhất: dấu nặng",
+   "gv": "26–27 (củng cố tràn sang đầu tr.28)",
+   "hv": "13–14",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm d, đ; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: d, đ, dỗ, đỗ đỏ."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về bến sông, cây đa, con đò, con dê, cây cọ, đá bóng,...",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng d, đ hoặc có thanh nặng."
+    ]
+   },
+   "chu_moi": [
+    "d",
+    "đ"
+   ],
+   "thanh_moi": [
+    "nặng"
+   ],
+   "chu_in": "D d   Đ đ",
+   "nghe_noi": {
+    "tranh": "tranh-b04-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu từ mới đa, đá, đò, dê, cọ (GV tr.26).",
+    "hoi": "hoi-b04"
+   },
+   "tieng_mau": [
+    [
+     "cọ",
+     "c",
+     "o",
+     "nặng",
+     "cờ – o – co – nặng – cọ",
+     "GV tr.26"
+    ],
+    [
+     "da",
+     "d",
+     "a",
+     "",
+     "dờ – a – da",
+     "GV tr.26"
+    ],
+    [
+     "đa",
+     "đ",
+     "a",
+     "",
+     "đờ – a – đa",
+     "GV tr.26"
+    ]
+   ],
+   "bang_b": [
+    [
+     "c",
+     "o",
+     "",
+     "co"
+    ],
+    [
+     "c",
+     "o",
+     "nặng",
+     "cọ"
+    ],
+    [
+     "b",
+     "a",
+     "",
+     "ba"
+    ],
+    [
+     "d",
+     "a",
+     "",
+     "da"
+    ],
+    [
+     "d",
+     "a",
+     "",
+     "da"
+    ],
+    [
+     "đ",
+     "a",
+     "",
+     "đa"
+    ]
+   ],
+   "tu_c": [
+    [
+     "cọ",
+     "cay-co"
+    ],
+    [
+     "dỗ",
+     "do-be"
+    ],
+    [
+     "đỗ đỏ",
+     "do-do"
+    ]
+   ],
+   "viet": [
+    "d",
+    "đ",
+    "dỗ",
+    "đỗ đỏ"
+   ],
+   "viet_nguon": "GV tr.26, tr.27; HV tr.14 – thống nhất",
+   "cau": [
+    [
+     "Bố dỡ đồ.",
+     "cau-b04-do-do"
+    ],
+    [
+     "Cô Ba có bộ đồ đỏ.",
+     "cau-b04-bo-do"
+    ]
+   ],
+   "cung_co": "da, dạ, dỗ, dành, đê, đêm, đệm (GV tr.27)",
+   "vi_du_moi": [
+    [
+     "Bố có đò.",
+     "Gắn với bến sông, con đò quen thuộc ở địa phương"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "d",
+      "đ",
+      "b"
+     ],
+     "dap_an": "đ",
+     "am": "am-dd",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "co",
+      "cọ",
+      "cỏ"
+     ],
+     "dap_an": "cọ",
+     "am": "tg-coj",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "đ + a = ?",
+     "lua_chon": [
+      "da",
+      "đa",
+      "ba"
+     ],
+     "dap_an": "đa",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "đỗ đỏ",
+      "dỗ",
+      "cọ"
+     ],
+     "dap_an": "đỗ đỏ",
+     "am": null,
+     "hinh": "do-do",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "chu-thieu",
+     "hoi": "Nhìn tranh. Chọn chữ còn thiếu: \"Bố _ỡ đồ.\"",
+     "lua_chon": [
+      "d",
+      "đ"
+     ],
+     "dap_an": "d",
+     "am": null,
+     "hinh": "cau-b04-do-do",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-thieu"
+    }
+   ],
+   "ghi_chu": [
+    "Bảng b trong HV tr.13 có tiếng \"da\" ở cả hai bảng nhỏ – giữ nguyên như sách."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: cọ, da, đa. Gợi ý của GV: Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu từ mới đa, đá, đò, dê, cọ (GV tr.26).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b04",
+      "tg-coj",
+      "tg-da",
+      "tg-dda"
+     ],
+     "hinh": [
+      "tranh-b04-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: D d   Đ đ. Bấm chữ để nghe âm. Dấu thanh mới: nặng.",
+     "am": [
+      "hd-lam-quen",
+      "am-d",
+      "am-dd",
+      "dau-nang"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-coj",
+      "tg-coj",
+      "dv-da",
+      "tg-da",
+      "dv-dda",
+      "tg-dda"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: D d   Đ đ.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-co",
+      "tg-coj",
+      "tg-ba",
+      "tg-da",
+      "tg-dda"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: cọ, dỗ, đỗ đỏ. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tg-coj",
+      "tg-doox",
+      "tu-ddoox-ddor"
+     ],
+     "hinh": [
+      "cay-co",
+      "do-be",
+      "do-do"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: d, đ, dỗ, đỗ đỏ. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.26, tr.27; HV tr.14 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Bố dỡ đồ. / Cô Ba có bộ đồ đỏ. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b04-1",
+      "cau-b04-2"
+     ],
+     "hinh": [
+      "cau-b04-do-do",
+      "cau-b04-bo-do"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: da, dạ, dỗ, dành, đê, đêm, đệm (GV tr.27). Hiện chữ và cho nghe các từ đã học được: da, dạ, dỗ; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-da",
+      "tg-daj",
+      "tg-doox"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B05",
+   "so": 5,
+   "loai": "am-moi",
+   "ten_v5": "e ê i",
+   "ten_gv": "e ê i (tr.28)",
+   "ten_hv": "BÀI 5: e ê i (tr.15)",
+   "gv": "28–29 (củng cố tràn sang đầu tr.30)",
+   "hv": "15–16",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm e, ê, i; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: e, ê, i, bé, bế, đi."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về cảnh ngôi nhà, mẹ bế bé đi chơi.",
+     "Nói được tên một số sự vật có tiếng chứa âm e, ê, i."
+    ]
+   },
+   "chu_moi": [
+    "e",
+    "ê",
+    "i"
+   ],
+   "thanh_moi": [],
+   "chu_in": "E e   Ê ê   I i",
+   "nghe_noi": {
+    "tranh": "tranh-b05-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh (ngôi nhà, mẹ bế bé đi chơi...); GV giới thiệu các tiếng bế, bé, đi (GV tr.28).",
+    "hoi": "hoi-b05"
+   },
+   "tieng_mau": [
+    [
+     "bé",
+     "b",
+     "e",
+     "sắc",
+     "bờ – e – be – sắc – bé",
+     "GV tr.29"
+    ],
+    [
+     "bế",
+     "b",
+     "ê",
+     "sắc",
+     "bờ – ê – bê – sắc – bế",
+     "GV tr.29"
+    ],
+    [
+     "đi",
+     "đ",
+     "i",
+     "",
+     "đờ – i – đi",
+     "GV tr.29"
+    ]
+   ],
+   "bang_b": [
+    [
+     "b",
+     "e",
+     "",
+     "be"
+    ],
+    [
+     "b",
+     "e",
+     "sắc",
+     "bé"
+    ],
+    [
+     "b",
+     "e",
+     "hỏi",
+     "bẻ"
+    ],
+    [
+     "b",
+     "ê",
+     "sắc",
+     "bế"
+    ],
+    [
+     "d",
+     "ê",
+     "",
+     "dê"
+    ],
+    [
+     "đ",
+     "ê",
+     "hỏi",
+     "để"
+    ],
+    [
+     "đ",
+     "i",
+     "",
+     "đi"
+    ],
+    [
+     "b",
+     "i",
+     "",
+     "bi"
+    ],
+    [
+     "b",
+     "i",
+     "sắc",
+     "bí"
+    ]
+   ],
+   "tu_c": [
+    [
+     "bế bé",
+     "be-be"
+    ],
+    [
+     "bờ đê",
+     "bo-de"
+    ],
+    [
+     "đi đò",
+     "di-do"
+    ]
+   ],
+   "viet": [
+    "e",
+    "ê",
+    "i",
+    "bé",
+    "bế",
+    "đi"
+   ],
+   "viet_nguon": "GV tr.28, tr.29; HV tr.16 – thống nhất",
+   "cau": [
+    [
+     "Bố có bể cá.",
+     "cau-b05-be-ca"
+    ],
+    [
+     "Bà có bí đỏ.",
+     "cau-b05-bi-do"
+    ],
+    [
+     "Bé có bi.",
+     "cau-b05-bi"
+    ]
+   ],
+   "cung_co": "bẻ, đê, bí (GV tr.29)",
+   "vi_du_moi": [
+    [
+     "Bà có dê.",
+     "Con dê – vật nuôi quen thuộc ở vùng núi"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "e",
+      "ê",
+      "i"
+     ],
+     "dap_an": "ê",
+     "am": "am-ee",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "be",
+      "bé",
+      "bế"
+     ],
+     "dap_an": "bé",
+     "am": "tg-bes",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "đ + ê + dấu hỏi = ?",
+     "lua_chon": [
+      "đê",
+      "để",
+      "dê"
+     ],
+     "dap_an": "để",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "bờ đê",
+      "đi đò",
+      "bế bé"
+     ],
+     "dap_an": "bờ đê",
+     "am": null,
+     "hinh": "bo-de",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "cau-tranh",
+     "hoi": "Đọc câu, chọn tranh đúng: \"Bà có bí đỏ.\"",
+     "lua_chon": [
+      "cau-b05-be-ca",
+      "cau-b05-bi-do",
+      "cau-b05-bi"
+     ],
+     "dap_an": "cau-b05-bi-do",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-ghep-cau-tranh"
+    }
+   ],
+   "ghi_chu": [],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: bé, bế, đi. Gợi ý của GV: Nêu nội dung tranh (ngôi nhà, mẹ bế bé đi chơi...); GV giới thiệu các tiếng bế, bé, đi (GV tr.28).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b05",
+      "tg-bes",
+      "tg-bees",
+      "tg-ddi"
+     ],
+     "hinh": [
+      "tranh-b05-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: E e   Ê ê   I i. Bấm chữ để nghe âm.",
+     "am": [
+      "hd-lam-quen",
+      "am-e",
+      "am-ee",
+      "am-i"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-bes",
+      "tg-bes",
+      "dv-bees",
+      "tg-bees",
+      "dv-ddi",
+      "tg-ddi"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: E e   Ê ê   I i.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-be",
+      "tg-bes",
+      "tg-ber",
+      "tg-bees",
+      "tg-dee",
+      "tg-ddeer",
+      "tg-ddi",
+      "tg-bi",
+      "tg-bis"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: bế bé, bờ đê, đi đò. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tu-bees-bes",
+      "tu-bowf-ddee",
+      "tu-ddi-ddof"
+     ],
+     "hinh": [
+      "be-be",
+      "bo-de",
+      "di-do"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: e, ê, i, bé, bế, đi. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.28, tr.29; HV tr.16 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Bố có bể cá. / Bà có bí đỏ. / Bé có bi. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b05-1",
+      "cau-b05-2",
+      "cau-b05-3"
+     ],
+     "hinh": [
+      "cau-b05-be-ca",
+      "cau-b05-bi-do",
+      "cau-b05-bi"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: bẻ, đê, bí (GV tr.29). Hiện chữ và cho nghe các từ đã học được: bẻ, đê, bí; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-ber",
+      "tg-ddee",
+      "tg-bis"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B06",
+   "so": 6,
+   "loai": "am-moi",
+   "ten_v5": "h g gh",
+   "ten_gv": "h g gh (tr.30)",
+   "ten_hv": "BÀI 6: h g gh (tr.17)",
+   "gv": "30–31 (củng cố tràn sang đầu tr.32)",
+   "hv": "17–18",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm h, g, gh; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: h, g, gh; hổ, gà, ghẹ."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về bờ hồ với một số sự vật (bờ hồ, ghế gỗ,...)",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng h, g, gh."
+    ]
+   },
+   "chu_moi": [
+    "h",
+    "g",
+    "gh"
+   ],
+   "thanh_moi": [],
+   "chu_in": "H h   G g   Gh gh",
+   "nghe_noi": {
+    "tranh": "tranh-b06-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh hoặc nói tên các sự vật; GV giới thiệu từ mới hè, gỗ, ghế (GV tr.30).",
+    "hoi": "hoi-b06"
+   },
+   "tieng_mau": [
+    [
+     "hè",
+     "h",
+     "e",
+     "huyền",
+     "hờ – e – he – huyền – hè",
+     "GV tr.31"
+    ],
+    [
+     "gỗ",
+     "g",
+     "ô",
+     "ngã",
+     "gờ – ô – gô – ngã – gỗ",
+     "GV tr.31"
+    ],
+    [
+     "ghế",
+     "gh",
+     "ê",
+     "sắc",
+     "gờ – ê – ghê – sắc – ghế",
+     "GV tr.31"
+    ]
+   ],
+   "bang_b": [
+    [
+     "h",
+     "e",
+     "huyền",
+     "hè"
+    ],
+    [
+     "h",
+     "ô",
+     "hỏi",
+     "hổ"
+    ],
+    [
+     "h",
+     "i",
+     "sắc",
+     "hí"
+    ],
+    [
+     "g",
+     "ô",
+     "ngã",
+     "gỗ"
+    ],
+    [
+     "g",
+     "a",
+     "huyền",
+     "gà"
+    ],
+    [
+     "g",
+     "o",
+     "ngã",
+     "gõ"
+    ],
+    [
+     "gh",
+     "ê",
+     "sắc",
+     "ghế"
+    ],
+    [
+     "gh",
+     "e",
+     "",
+     "ghe"
+    ],
+    [
+     "gh",
+     "i",
+     "",
+     "ghi"
+    ]
+   ],
+   "tu_c": [
+    [
+     "hổ",
+     "con-ho"
+    ],
+    [
+     "gà",
+     "con-ga"
+    ],
+    [
+     "ghẹ",
+     "con-ghe"
+    ]
+   ],
+   "viet": [
+    "h",
+    "g",
+    "gh",
+    "hổ",
+    "gà",
+    "ghẹ"
+   ],
+   "viet_nguon": "GV tr.30, tr.31; HV tr.18 – thống nhất",
+   "cau": [
+    [
+     "Bố bế bé đi bộ ở bờ hồ. Bờ hồ có ghế gỗ.",
+     "cau-b06-bo-ho"
+    ]
+   ],
+   "cung_co": "hè, gà, ghi (GV tr.31)",
+   "vi_du_moi": [
+    [
+     "Bà có gà.",
+     "Nuôi gà – việc quen thuộc của gia đình nông thôn"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "h",
+      "g",
+      "b"
+     ],
+     "dap_an": "h",
+     "am": "am-h",
+     "hinh": null,
+     "goi_y": "Không hỏi phân biệt g/gh bằng tai vì hai chữ đọc giống nhau",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "gà",
+      "gỗ",
+      "ghế"
+     ],
+     "dap_an": "gà",
+     "am": "tg-gaf",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "gh + ê + dấu sắc = ?",
+     "lua_chon": [
+      "ghế",
+      "ghe",
+      "ghi"
+     ],
+     "dap_an": "ghế",
+     "am": null,
+     "hinh": null,
+     "goi_y": "Không đưa cách viết sai (ví dụ \"gế\") vào lựa chọn",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là con gì?",
+     "lua_chon": [
+      "ghẹ",
+      "gà",
+      "hổ"
+     ],
+     "dap_an": "ghẹ",
+     "am": null,
+     "hinh": "con-ghe",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "chu-thieu",
+     "hoi": "Nhìn tranh. Chọn chữ còn thiếu: \"_ế gỗ\"",
+     "lua_chon": [
+      "g",
+      "gh"
+     ],
+     "dap_an": "gh",
+     "am": null,
+     "hinh": "ghe-go",
+     "goi_y": "Bám GV tr.31: g và gh đọc giống nhau, viết khác nhau",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-thieu"
+    }
+   ],
+   "ghi_chu": [
+    "Đoạn đọc HV tr.18 gồm hai câu đi chung một tranh."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: hè, gỗ, ghế. Gợi ý của GV: Nêu nội dung tranh hoặc nói tên các sự vật; GV giới thiệu từ mới hè, gỗ, ghế (GV tr.30).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b06",
+      "tg-hef",
+      "tg-goox",
+      "tg-ghees"
+     ],
+     "hinh": [
+      "tranh-b06-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: H h   G g   Gh gh. Bấm chữ để nghe âm.",
+     "am": [
+      "hd-lam-quen",
+      "am-h",
+      "am-g"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-hef",
+      "tg-hef",
+      "dv-goox",
+      "tg-goox",
+      "dv-ghees",
+      "tg-ghees"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: H h   G g   Gh gh.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-hef",
+      "tg-hoor",
+      "tg-his",
+      "tg-goox",
+      "tg-gaf",
+      "tg-gox",
+      "tg-ghees",
+      "tg-ghe",
+      "tg-ghi"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: hổ, gà, ghẹ. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tg-hoor",
+      "tg-gaf",
+      "tg-ghej"
+     ],
+     "hinh": [
+      "con-ho",
+      "con-ga",
+      "con-ghe"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: h, g, gh, hổ, gà, ghẹ. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.30, tr.31; HV tr.18 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Bố bế bé đi bộ ở bờ hồ. Bờ hồ có ghế gỗ. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b06-1"
+     ],
+     "hinh": [
+      "tranh-b06-nghe-noi"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: hè, gà, ghi (GV tr.31). Hiện chữ và cho nghe các từ đã học được: hè, gà, ghi; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-hef",
+      "tg-gaf",
+      "tg-ghi"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B07",
+   "so": 7,
+   "loai": "on-tap",
+   "ten_v5": "ÔN TẬP",
+   "ten_gv": "ÔN TẬP (tr.32)",
+   "ten_hv": "BÀI 7: ÔN TẬP (tr.19)",
+   "gv": "32–33 (củng cố ở đầu tr.34)",
+   "hv": "19–20",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm a, b, c, o, ô, ơ, d, đ, e, ê, i, h, g, gh; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: ghế gỗ, đi ghe, hồ cá."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh hoặc bài đọc.",
+     "Nói được tên một số sự vật có tiếng a, b, c, o, ô, ơ, d, đ, e, ê, i, h, g, gh."
+    ]
+   },
+   "nhom_on": [
+    "a b c",
+    "o ô ơ",
+    "d đ",
+    "e ê i",
+    "h g gh"
+   ],
+   "tu_doc": [
+    [
+     "ghế gỗ",
+     "ghe-go"
+    ],
+    [
+     "bể cá",
+     "be-ca"
+    ],
+    [
+     "đồ da",
+     "do-da"
+    ],
+    [
+     "da bò",
+     "da-bo"
+    ],
+    [
+     "ga",
+     "nha-ga"
+    ],
+    [
+     "đi ghe",
+     "di-ghe"
+    ]
+   ],
+   "ghep_cau": [
+    [
+     "Bà bế bé.",
+     "cau-b07-ba-be-be"
+    ],
+    [
+     "Bố có ghế gỗ.",
+     "cau-b07-ghe-go"
+    ],
+    [
+     "Bố có bể cá.",
+     "cau-b07-be-ca"
+    ]
+   ],
+   "ghep_cau_ghi_chu": "HV tr.20: tranh xếp theo thứ tự (1) người đàn ông bên ghế, (2) người đàn ông bên bể cá, (3) bà bế cháu; câu xếp lệch thứ tự để học viên ghép. Đáp án: (1) Bố có ghế gỗ. (2) Bố có bể cá. (3) Bà bế bé.",
+   "viet": [
+    "ghế gỗ",
+    "đi ghe",
+    "hồ cá"
+   ],
+   "viet_nguon": "GV tr.32, tr.33; HV tr.20 – thống nhất",
+   "cau": [
+    [
+     "Bé có cá cờ. Bà bế bé Hà.",
+     "cau-b07-doc-bai"
+    ]
+   ],
+   "cung_co": "ga, bơ, ho (GV tr.34)",
+   "vi_du_moi": [
+    [
+     "Bố bê ghế gỗ.",
+     "Việc nhà quen thuộc; chỉ dùng chữ đã học từ Bài 2 đến Bài 6"
+    ]
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nói và nghe: các âm cần ôn",
+     "phut": 2,
+     "nguon": "GV tr.33 mục 1; HV tr.19",
+     "mo_ta": "Hiện 5 nhóm chữ như HV tr.19 (a b c / o ô ơ / d đ / e ê i / h g gh). Bấm chữ để nghe âm (g và gh dùng chung một tệp). Cô giáo mời nói một số từ có tiếng chứa âm cần ôn (nói miệng, không chấm).",
+     "am": [
+      "hd-b07-mo-dau",
+      "am-a",
+      "am-b",
+      "am-c",
+      "am-o-tron",
+      "am-o",
+      "am-o-moc",
+      "am-d",
+      "am-dd",
+      "am-e",
+      "am-ee",
+      "am-i",
+      "am-h",
+      "am-g"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "2. Đọc từ ngữ (bài tập 1)",
+     "phut": 3,
+     "nguon": "GV tr.33 mục 2; HV tr.19",
+     "mo_ta": "6 tranh và 6 thẻ từ. Bấm tranh để nghe; sau đó kéo hoặc bấm chọn thẻ từ đặt dưới tranh phù hợp (như GV \"gắn thẻ từ dưới tranh\").",
+     "am": [
+      "hd-b07-the-tu",
+      "tu-ghees-goox",
+      "tu-beer-cas",
+      "tu-ddoof-da",
+      "tu-da-bof",
+      "tg-ga",
+      "tu-ddi-ghe"
+     ],
+     "hinh": [
+      "ghe-go",
+      "be-ca",
+      "do-da",
+      "da-bo",
+      "nha-ga",
+      "di-ghe"
+     ]
+    },
+    {
+     "ten": "3. Đọc câu – ghép câu với tranh (bài tập 2)",
+     "phut": 2,
+     "nguon": "GV tr.33 mục 3; HV tr.20",
+     "mo_ta": "3 câu, 3 tranh. Bấm câu để nghe; chọn tranh tương ứng cho từng câu.",
+     "am": [
+      "hd-ghep-cau-tranh",
+      "cau-b07-1",
+      "cau-b07-2",
+      "cau-b05-1"
+     ],
+     "hinh": [
+      "cau-b07-ba-be-be",
+      "cau-b07-ghe-go",
+      "cau-b05-be-ca"
+     ]
+    },
+    {
+     "ten": "4. Viết (bài tập 3)",
+     "phut": 3,
+     "nguon": "GV tr.33 mục 4; HV tr.20",
+     "mo_ta": "Tô theo mẫu: ghế gỗ, đi ghe, hồ cá. Không chấm tự động; học viên tự so với mẫu.",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc bài",
+     "phut": 2,
+     "nguon": "GV tr.33 mục 5; HV tr.20",
+     "mo_ta": "Đọc: \"Bé có cá cờ. Bà bế bé Hà.\" Có thể đánh vần chữ chưa đọc trơn, rồi đọc trơn cả câu. Ghi chú (theo GV): trong câu, tên người được viết hoa.",
+     "am": [
+      "hd-doc-cau",
+      "hd-b07-viet-hoa",
+      "cau-b07-4"
+     ],
+     "hinh": [
+      "cau-b07-doc-bai"
+     ]
+    },
+    {
+     "ten": "6. Vận dụng",
+     "phut": 1,
+     "nguon": "GV tr.34 (củng cố) + ví dụ mới",
+     "mo_ta": "Tìm từ có tiếng chứa âm đã ôn. Gợi ý của GV (bấm để nghe): ga, bơ, ho. Nói thêm tên đồ vật, con vật quanh nhà (nói miệng).",
+     "am": [
+      "hd-van-dung",
+      "tg-ga",
+      "tg-bow",
+      "tg-ho"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi).",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe từ, chọn từ đúng.",
+     "lua_chon": [
+      "đồ da",
+      "da bò",
+      "ghế gỗ"
+     ],
+     "dap_an": "đồ da",
+     "am": "tu-ddoof-da",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "ga",
+      "gà",
+      "ghe"
+     ],
+     "dap_an": "ga",
+     "am": null,
+     "hinh": "nha-ga",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "cau-tranh",
+     "hoi": "Đọc câu, chọn tranh đúng: \"Bà bế bé.\"",
+     "lua_chon": [
+      "cau-b07-ghe-go",
+      "cau-b05-be-ca",
+      "cau-b07-ba-be-be"
+     ],
+     "dap_an": "cau-b07-ba-be-be",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "HV tr.20",
+     "am_hoi": "hd-ghep-cau-tranh"
+    },
+    {
+     "kieu": "chu-thieu",
+     "hoi": "Nhìn tranh. Chọn chữ còn thiếu: \"đi _e\"",
+     "lua_chon": [
+      "g",
+      "gh"
+     ],
+     "dap_an": "gh",
+     "am": null,
+     "hinh": "di-ghe",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-thieu"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe từ, chọn từ đúng.",
+     "lua_chon": [
+      "bể cá",
+      "bế bé",
+      "hồ cá"
+     ],
+     "dap_an": "bể cá",
+     "am": "tu-beer-cas",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    }
+   ],
+   "tieu_chi": [
+    "Đã nghe lại các âm cần ôn, ghép đúng 6 thẻ từ với tranh (được làm lại nhiều lần).",
+    "Đã ghép 3 câu với tranh, tập tô 3 từ, đọc bài.",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: gợi ý ôn lại, không khóa bài."
+   ],
+   "ghi_chu": [
+    "Bài 7 không theo mẫu \"âm mới\": không có âm mới, không có bước đánh vần tiếng mẫu.",
+    "GV tr.32 ghi \"Tranh minh hoạ và thẻ từ của bài 2\" trong mục chuẩn bị – có thể là lỗi in (bài 7?), GV xem lại."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B08",
+   "so": 8,
+   "loai": "am-moi",
+   "ten_v5": "k kh l",
+   "ten_gv": "k kh l (tr.34)",
+   "ten_hv": "BÀI 8: k kh l (tr.21)",
+   "gv": "34–35 (củng cố tràn sang đầu tr.36)",
+   "hv": "21–22",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm k, kh, l; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: kệ gỗ, kho cá, lá hẹ."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về cây khế sai quả, mọi người đang hái quả khế.",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng k, kh, l."
+    ]
+   },
+   "chu_moi": [
+    "k",
+    "kh",
+    "l"
+   ],
+   "thanh_moi": [],
+   "chu_in": "K k   Kh kh   L l",
+   "nghe_noi": {
+    "tranh": "tranh-b08-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu từ mới kê, khế, lê (GV tr.35).",
+    "hoi": "hoi-b08"
+   },
+   "tieng_mau": [
+    [
+     "kê",
+     "k",
+     "ê",
+     "",
+     "cờ – ê – kê",
+     "GV tr.35 \"k – ê – kê\", đọc âm k là \"cờ\" theo ý kiến duyệt 06/12/2026 (GV ghi \"vần có âm ô\" – lỗi in, đúng là ê)"
+    ],
+    [
+     "khế",
+     "kh",
+     "ê",
+     "sắc",
+     "khờ – ê – khê – sắc – khế",
+     "GV tr.35 \"kh – ê – khê – sắc – khế\", đọc âm kh là \"khờ\" theo ý kiến duyệt 06/12/2026"
+    ],
+    [
+     "lê",
+     "l",
+     "ê",
+     "",
+     "lờ – ê – lê",
+     "GV tr.35 \"l – ê – lê\", đọc âm l là \"lờ\" theo ý kiến duyệt 06/12/2026"
+    ]
+   ],
+   "bang_b": [
+    [
+     "k",
+     "ê",
+     "",
+     "kê"
+    ],
+    [
+     "kh",
+     "a",
+     "sắc",
+     "khá"
+    ],
+    [
+     "l",
+     "ơ",
+     "huyền",
+     "lờ"
+    ],
+    [
+     "k",
+     "ê",
+     "sắc",
+     "kế"
+    ],
+    [
+     "kh",
+     "ô",
+     "hỏi",
+     "khổ"
+    ],
+    [
+     "l",
+     "o",
+     "",
+     "lo"
+    ]
+   ],
+   "tu_c": [
+    [
+     "kệ gỗ",
+     "ke-go"
+    ],
+    [
+     "kho cá",
+     "kho-ca"
+    ],
+    [
+     "lá hẹ",
+     "la-he"
+    ]
+   ],
+   "viet": [
+    "k",
+    "kh",
+    "l",
+    "kệ gỗ",
+    "kho cá",
+    "lá hẹ"
+   ],
+   "viet_nguon": "GV tr.34 (mục tiêu), tr.35 (Tiết 2): \"lá hẹ\". HV tr.22 dòng Viết in \"là hẹ\" (dấu huyền) – lỗi in; mục c cùng trang in đúng \"lá hẹ\". Đề xuất theo \"lá hẹ\".",
+   "cau": [
+    [
+     "Bố có hồ cá.",
+     "cau-b08-ho-ca"
+    ],
+    [
+     "Hà có bể cá.",
+     "cau-b08-be-ca"
+    ],
+    [
+     "Bà có lá hẹ.",
+     "cau-b08-la-he"
+    ]
+   ],
+   "cung_co": "kẻ, khe, lá (GV tr.36)",
+   "vi_du_moi": [
+    [
+     "Bà kho cá.",
+     "Món cá kho quen thuộc trong bữa cơm gia đình"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "k",
+      "kh",
+      "l"
+     ],
+     "dap_an": "kh",
+     "am": "am-kh",
+     "hinh": null,
+     "goi_y": "Chỉ dùng sau khi GV xác nhận cách đọc âm kh",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "kê",
+      "khế",
+      "lê"
+     ],
+     "dap_an": "khế",
+     "am": "tg-khees",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "kh + ô + dấu hỏi = ?",
+     "lua_chon": [
+      "khổ",
+      "khá",
+      "kho"
+     ],
+     "dap_an": "khổ",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Bảng b HV tr.21",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "kho cá",
+      "kệ gỗ",
+      "lá hẹ"
+     ],
+     "dap_an": "kho cá",
+     "am": null,
+     "hinh": "kho-ca",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "cau-tranh",
+     "hoi": "Đọc câu, chọn tranh đúng: \"Bà có lá hẹ.\"",
+     "lua_chon": [
+      "cau-b08-ho-ca",
+      "cau-b08-be-ca",
+      "cau-b08-la-he"
+     ],
+     "dap_an": "cau-b08-la-he",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-ghep-cau-tranh"
+    }
+   ],
+   "ghi_chu": [
+    "GV dùng ký hiệu chữ khi đánh vần (k, kh, l). Theo ý kiến duyệt 06/12/2026: đọc âm k là \"cờ\", kh là \"khờ\", l là \"lờ\"; phân biệt tên chữ cái với cách đọc âm."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: kê, khế, lê. Gợi ý của GV: Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu từ mới kê, khế, lê (GV tr.35).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b08",
+      "tg-kee",
+      "tg-khees",
+      "tg-lee"
+     ],
+     "hinh": [
+      "tranh-b08-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: K k   Kh kh   L l. Bấm chữ để nghe âm.",
+     "am": [
+      "hd-lam-quen",
+      "am-c",
+      "am-kh",
+      "am-l"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-kee",
+      "tg-kee",
+      "dv-khees",
+      "tg-khees",
+      "dv-lee",
+      "tg-lee"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: K k   Kh kh   L l.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-kee",
+      "tg-khas",
+      "am-l",
+      "tg-kees",
+      "tg-khoor",
+      "tg-lo"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: kệ gỗ, kho cá, lá hẹ. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tu-keej-goox",
+      "tu-kho-cas",
+      "tu-las-hej"
+     ],
+     "hinh": [
+      "ke-go",
+      "kho-ca",
+      "la-he"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: k, kh, l, kệ gỗ, kho cá, lá hẹ. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.34 (mục tiêu), tr.35 (Tiết 2): \"lá hẹ\". HV tr.22 dòng Viết in \"là hẹ\" (dấu huyền) – lỗi in; mục c cùng trang in đúng \"lá hẹ\". Đề xuất theo \"lá hẹ\".",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Bố có hồ cá. / Hà có bể cá. / Bà có lá hẹ. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b08-1",
+      "cau-b08-2",
+      "cau-b08-3"
+     ],
+     "hinh": [
+      "cau-b08-ho-ca",
+      "cau-b08-be-ca",
+      "cau-b08-la-he"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: kẻ, khe, lá (GV tr.36). Hiện chữ và cho nghe các từ đã học được: kẻ, khe, lá; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-ker",
+      "tg-khe",
+      "tg-las"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B09",
+   "so": 9,
+   "loai": "am-moi",
+   "ten_v5": "m n nh",
+   "ten_gv": "m n nh (tr.36)",
+   "ten_hv": "BÀI 9: m n nh (tr.23)",
+   "gv": "36–37 (củng cố tràn sang đầu tr.38)",
+   "hv": "23–24",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm: m, n, nh; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: m, n, nh, me, na, nho."
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về vườn cây, trong đó có cây na, quả na, giàn nho, cây me, quả me.",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng m, n, nh."
+    ]
+   },
+   "chu_moi": [
+    "m",
+    "n",
+    "nh"
+   ],
+   "thanh_moi": [],
+   "chu_in": "M m   N n   Nh nh",
+   "nghe_noi": {
+    "tranh": "tranh-b09-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu tên các loại quả me, na, nho (GV tr.36).",
+    "hoi": "hoi-b09"
+   },
+   "tieng_mau": [
+    [
+     "me",
+     "m",
+     "e",
+     "",
+     "mờ – e – me",
+     "GV tr.37"
+    ],
+    [
+     "na",
+     "n",
+     "a",
+     "",
+     "nờ – a – na",
+     "GV tr.37"
+    ],
+    [
+     "nho",
+     "nh",
+     "o",
+     "",
+     "nhờ – o – nho",
+     "GV tr.37"
+    ]
+   ],
+   "bang_b": [
+    [
+     "m",
+     "e",
+     "nặng",
+     "mẹ"
+    ],
+    [
+     "n",
+     "ơ",
+     "hỏi",
+     "nở"
+    ],
+    [
+     "nh",
+     "a",
+     "huyền",
+     "nhà"
+    ],
+    [
+     "m",
+     "ơ",
+     "",
+     "mơ"
+    ],
+    [
+     "n",
+     "ê",
+     "hỏi",
+     "nể"
+    ],
+    [
+     "nh",
+     "ơ",
+     "sắc",
+     "nhớ"
+    ]
+   ],
+   "bang_b_ghi_chu": "HV tr.23 in ô âm đầu dòng 3 là \"nha\" – lỗi in, đúng là \"nh\" (tiếng \"nhà\"). Dòng chữ in hoa in \"M n\" – lỗi in, đúng là \"M m\".",
+   "tu_c": [
+    [
+     "lá me",
+     "la-me"
+    ],
+    [
+     "ca nô",
+     "ca-no"
+    ],
+    [
+     "nhà gỗ",
+     "nha-go"
+    ]
+   ],
+   "viet": [
+    "m",
+    "n",
+    "nh",
+    "me",
+    "na",
+    "nho"
+   ],
+   "viet_nguon": "GV tr.36, tr.37; HV tr.24 – thống nhất",
+   "cau": [
+    [
+     "Hồ cá nhà Hà có cá mè.",
+     "cau-b09-ca-me"
+    ],
+    [
+     "Cả nhà Hà đi ca nô.",
+     "cau-b09-ca-no"
+    ]
+   ],
+   "cung_co": "mơ, nấm, nhà (GV tr.38)",
+   "vi_du_moi": [
+    [
+     "Nhà bà có na.",
+     "Na là cây trái quen thuộc của Lạng Sơn"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "m",
+      "n",
+      "nh"
+     ],
+     "dap_an": "nh",
+     "am": "am-nh",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "na",
+      "nho",
+      "me"
+     ],
+     "dap_an": "na",
+     "am": "tieng-na",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "m + e + dấu nặng = ?",
+     "lua_chon": [
+      "me",
+      "mẹ",
+      "mè"
+     ],
+     "dap_an": "mẹ",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "ca nô",
+      "lá me",
+      "nhà gỗ"
+     ],
+     "dap_an": "ca nô",
+     "am": null,
+     "hinh": "ca-no",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "cau-tranh",
+     "hoi": "Đọc câu, chọn tranh đúng: \"Cả nhà Hà đi ca nô.\"",
+     "lua_chon": [
+      "cau-b09-ca-me",
+      "cau-b09-ca-no",
+      "nha-go"
+     ],
+     "dap_an": "cau-b09-ca-no",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-ghep-cau-tranh"
+    }
+   ],
+   "ghi_chu": [
+    "Bài mẫu V4 \"MẪU-A\" (chữ n, quả na) dạy trước chữ n của Bài 9: KHÔNG coi là bài chính thức, giữ ở Khu thử nghiệm."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: me, na, nho. Gợi ý của GV: Nêu nội dung tranh hoặc nói tên các loại cây, quả; GV giới thiệu tên các loại quả me, na, nho (GV tr.36).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b09",
+      "tg-me",
+      "tieng-na",
+      "tg-nho"
+     ],
+     "hinh": [
+      "tranh-b09-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: M m   N n   Nh nh. Bấm chữ để nghe âm.",
+     "am": [
+      "hd-lam-quen",
+      "am-m",
+      "am-n",
+      "am-nh"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-me",
+      "tg-me",
+      "dv-na",
+      "tieng-na",
+      "dv-nho",
+      "tg-nho"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: M m   N n   Nh nh.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-mej",
+      "tg-nowr",
+      "tg-nhaf",
+      "tg-mow",
+      "tg-neer",
+      "tg-nhows"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: lá me, ca nô, nhà gỗ. Bấm tranh để nghe, đọc to theo.",
+     "am": [
+      "hd-doc-tu",
+      "tu-las-me",
+      "tu-ca-noo",
+      "tu-nhaf-goox"
+     ],
+     "hinh": [
+      "la-me",
+      "ca-no",
+      "nha-go"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: m, n, nh, me, na, nho. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: GV tr.36, tr.37; HV tr.24 – thống nhất",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Hồ cá nhà Hà có cá mè. / Cả nhà Hà đi ca nô. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b09-1",
+      "cau-b09-2"
+     ],
+     "hinh": [
+      "cau-b09-ca-me",
+      "cau-b09-ca-no"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: mơ, nấm, nhà (GV tr.38). Hiện chữ và cho nghe các từ đã học được: mơ, nhà; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-mow",
+      "tg-nhaf"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  },
+  {
+   "ma": "TV-K1-HV-B10",
+   "so": 10,
+   "loai": "am-moi",
+   "ten_v5": "ng ngh gi",
+   "ten_gv": "ng ngh gi (tr.38)",
+   "ten_hv": "BÀI 10: ng ngh gi (tr.25)",
+   "gv": "38–40 (chỉ phần cuối Bài 10 ở tr.40)",
+   "hv": "25–26",
+   "muc_tieu": {
+    "doc": [
+     "Đọc đúng các âm ng, ngh, gi; các tiếng, từ ngữ, các câu, đoạn của bài học.",
+     "Hiểu nghĩa các từ ngữ, nội dung các câu trong bài."
+    ],
+    "viet": [
+     "Viết được các chữ: ng, ngh, gi; ngô, nghé, gió. (mục tiêu GV tr.38 – khác Tiết 2 và HV)"
+    ],
+    "noi_nghe": [
+     "Nêu được nội dung tranh về con đê làng lộng gió, bò, bê, trâu, nghé đang gặm cỏ,… bãi ngô / cây ngô…",
+     "Nói được tên một số sự vật có tiếng mở đầu bằng ng, ngh, gi."
+    ]
+   },
+   "chu_moi": [
+    "ng",
+    "ngh",
+    "gi"
+   ],
+   "thanh_moi": [],
+   "chu_in": "Ng ng   Ngh ngh   Gi gi",
+   "nghe_noi": {
+    "tranh": "tranh-b10-nghe-noi",
+    "goi_y_gv": "Nêu nội dung tranh: đê làng lộng gió, bò, bê, trâu, nghé gặm cỏ, bãi ngô (GV tr.38).",
+    "hoi": "hoi-b10"
+   },
+   "tieng_mau": [
+    [
+     "ngô",
+     "ng",
+     "ô",
+     "",
+     "ngờ – ô – ngô",
+     "GV tr.39"
+    ],
+    [
+     "nghé",
+     "ngh",
+     "e",
+     "sắc",
+     "ngờ – e – nghe – sắc – nghé",
+     "GV tr.39"
+    ],
+    [
+     "gió",
+     "gi",
+     "o",
+     "sắc",
+     "giờ – o – gio – sắc – gió",
+     "GV tr.39 \"gi – o – gio – sắc – gió\", đọc âm gi là \"giờ\" theo ý kiến duyệt 06/12/2026"
+    ]
+   ],
+   "bang_b": [
+    [
+     "ng",
+     "a",
+     "huyền",
+     "ngà"
+    ],
+    [
+     "ngh",
+     "e",
+     "",
+     "nghe"
+    ],
+    [
+     "gi",
+     "a",
+     "ngã",
+     "giã"
+    ],
+    [
+     "ng",
+     "o",
+     "ngã",
+     "ngõ"
+    ],
+    [
+     "ngh",
+     "ê",
+     "huyền",
+     "nghề"
+    ],
+    [
+     "gi",
+     "ơ",
+     "huyền",
+     "giờ"
+    ]
+   ],
+   "tu_c": [
+    [
+     "bí ngô",
+     "qua-bi-ngo"
+    ],
+    [
+     "củ nghệ",
+     "cu-nghe"
+    ],
+    [
+     "giỏ cá",
+     "gio-ca"
+    ]
+   ],
+   "tu_c_ghi_chu": "\"củ nghệ\" có chữ u – chữ u học ở Bài 11. Đây là nội dung sách; ứng dụng chỉ cho nghe – nhìn từ này, không dùng làm đáp án tự kiểm tra.",
+   "viet": [
+    "ng",
+    "ngh",
+    "gi",
+    "ngô",
+    "nghệ",
+    "giỏ"
+   ],
+   "viet_nguon": "HV tr.26 và GV tr.39 (Tiết 2): \"ngô, nghệ, giỏ\". GV tr.38 (mục tiêu) ghi \"ngô, nghé, gió\". Đề xuất theo HV + Tiết 2.",
+   "cau": [
+    [
+     "Cô Nghị giã giò.",
+     "cau-b10-gia-gio"
+    ],
+    [
+     "Nga bị ngã.",
+     "cau-b10-nga"
+    ]
+   ],
+   "cung_co": "ngõ, nghe, giày (GV tr.40)",
+   "vi_du_moi": [
+    [
+     "Nhà bà có ngô.",
+     "Ngô – cây trồng quen thuộc ở vùng núi Lạng Sơn"
+    ]
+   ],
+   "tu_kiem_tra": [
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe âm, chọn chữ đúng.",
+     "lua_chon": [
+      "ng",
+      "gi",
+      "nh"
+     ],
+     "dap_an": "gi",
+     "am": "am-gi",
+     "hinh": null,
+     "goi_y": "Không hỏi phân biệt ng/ngh bằng tai; chỉ dùng sau khi GV xác nhận cách đọc âm gi",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "nghe-chon",
+     "hoi": "Nghe tiếng, chọn tiếng đúng.",
+     "lua_chon": [
+      "nghé",
+      "ngô",
+      "gió"
+     ],
+     "dap_an": "nghé",
+     "am": "tg-nghes",
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-nghe"
+    },
+    {
+     "kieu": "tao-tieng",
+     "hoi": "gi + a + dấu ngã = ?",
+     "lua_chon": [
+      "giã",
+      "giờ",
+      "ngã"
+     ],
+     "dap_an": "giã",
+     "am": null,
+     "hinh": null,
+     "goi_y": null,
+     "nguon": "Bảng b HV tr.25; \"ngã\" trong câu HV tr.26",
+     "am_hoi": "hd-cau-tao-tieng"
+    },
+    {
+     "kieu": "hinh-chon",
+     "hoi": "Nhìn hình. Đây là gì?",
+     "lua_chon": [
+      "giỏ cá",
+      "bí ngô",
+      "ngô"
+     ],
+     "dap_an": "giỏ cá",
+     "am": null,
+     "hinh": "gio-ca",
+     "goi_y": null,
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-hinh"
+    },
+    {
+     "kieu": "chu-thieu",
+     "hoi": "Nhìn tranh con nghé. Chọn chữ còn thiếu: \"_é\"",
+     "lua_chon": [
+      "ng",
+      "ngh"
+     ],
+     "dap_an": "ngh",
+     "am": null,
+     "hinh": "con-nghe",
+     "goi_y": "Chỉ hiển thị \"_é\" (chữ \"con\" chưa học). Bám GV tr.39: ng và ngh đọc giống nhau, viết khác nhau",
+     "nguon": "Đề xuất",
+     "am_hoi": "hd-cau-thieu"
+    }
+   ],
+   "ghi_chu": [
+    "GV tr.40 có cả phần đầu Bài 11 – chỉ lấy phần cuối Bài 10."
+   ],
+   "hoat_dong": [
+    {
+     "ten": "1. Nghe – nói",
+     "phut": 1,
+     "nguon": "GV: mục 1 Nói và nghe",
+     "mo_ta": "Xem tranh, nghe câu hỏi, nói to câu trả lời (không chấm giọng nói). Bấm \"Nghe gợi ý\" để nghe các tiếng mới: ngô, nghé, gió. Gợi ý của GV: Nêu nội dung tranh: đê làng lộng gió, bò, bê, trâu, nghé gặm cỏ, bãi ngô (GV tr.38).",
+     "am": [
+      "hd-nghe-noi",
+      "hoi-b10",
+      "tg-ngoo",
+      "tg-nghes",
+      "tg-gios"
+     ],
+     "hinh": [
+      "tranh-b10-nghe-noi"
+     ]
+    },
+    {
+     "ten": "2. Làm quen chữ và âm mới",
+     "phut": 1,
+     "nguon": "GV: bài tập a (quan sát chữ in thường, in hoa)",
+     "mo_ta": "Chữ mới in thường và in hoa: Ng ng   Ngh ngh   Gi gi. Bấm chữ để nghe âm.",
+     "am": [
+      "hd-lam-quen",
+      "am-ng",
+      "am-gi"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "3. Đánh vần, đọc trơn tiếng mẫu (bài tập a)",
+     "phut": 2,
+     "nguon": "GV: bài tập a",
+     "mo_ta": "Mỗi tiếng hiện 3 ô: âm đầu | vần | thanh, rồi ghép thành tiếng. Nghe đánh vần, đánh vần và đọc trơn theo.",
+     "am": [
+      "hd-danh-van",
+      "dv-ngoo",
+      "tg-ngoo",
+      "dv-nghes",
+      "tg-nghes",
+      "dv-gios",
+      "tg-gios"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "4. Tạo tiếng mới (bài tập b)",
+     "phut": 2,
+     "nguon": "GV: bài tập b",
+     "mo_ta": "Bảng âm đầu – vần – thanh như sách; với mỗi dòng, học viên chọn tiếng đúng trong 3 tiếng, rồi nghe lại. Cuối bước hiện dòng chữ in hoa: Ng ng   Ngh ngh   Gi gi.",
+     "am": [
+      "hd-tao-tieng",
+      "tg-ngaf",
+      "tg-nghe",
+      "tg-giax",
+      "tg-ngox",
+      "tg-ngheef",
+      "am-gi"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "5. Đọc từ ngữ (bài tập c)",
+     "phut": 1,
+     "nguon": "GV: bài tập c",
+     "mo_ta": "3 tranh có từ ngữ bên dưới: bí ngô, củ nghệ, giỏ cá. Bấm tranh để nghe, đọc to theo. \"củ nghệ\" có chữ u – chữ u học ở Bài 11. Đây là nội dung sách; ứng dụng chỉ cho nghe – nhìn từ này, không dùng làm đáp án tự kiểm tra.",
+     "am": [
+      "hd-doc-tu",
+      "tu-bis-ngoo",
+      "tu-cur-ngheej",
+      "tu-gior-cas"
+     ],
+     "hinh": [
+      "qua-bi-do",
+      "cu-nghe",
+      "gio-ca"
+     ]
+    },
+    {
+     "ten": "6. Tập viết",
+     "phut": 3,
+     "nguon": "GV: Tiết 2 mục Viết; HV mục Viết",
+     "mo_ta": "Tô theo mẫu trên khung ô li: ng, ngh, gi, ngô, nghệ, giỏ. Không chấm tự động; học viên tự so với mẫu và tự đánh giá. Nguồn danh sách: HV tr.26 và GV tr.39 (Tiết 2): \"ngô, nghệ, giỏ\". GV tr.38 (mục tiêu) ghi \"ngô, nghé, gió\". Đề xuất theo HV + Tiết 2.",
+     "am": [
+      "hd-viet"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "7. Đọc câu",
+     "phut": 2,
+     "nguon": "GV: Tiết 2 mục Đọc; HV mục Đọc",
+     "mo_ta": "Câu kèm tranh: Cô Nghị giã giò. / Nga bị ngã. Bấm loa để nghe cả câu; chữ nào chưa đọc trơn được thì đánh vần.",
+     "am": [
+      "hd-doc-cau",
+      "cau-b10-1",
+      "cau-b10-2"
+     ],
+     "hinh": [
+      "cau-b10-gia-gio",
+      "cau-b10-nga"
+     ]
+    },
+    {
+     "ten": "8. Vận dụng",
+     "phut": 1,
+     "nguon": "GV: Củng cố, dặn dò + ví dụ mới",
+     "mo_ta": "Nói tên đồ vật, con vật quanh nhà có tiếng chứa âm vừa học (nói miệng). Gợi ý của GV: ngõ, nghe, giày (GV tr.40). Hiện chữ và cho nghe các từ đã học được: ngõ, nghe; các từ còn lại chỉ nói miệng.",
+     "am": [
+      "hd-van-dung",
+      "tg-ngox",
+      "tg-nghe"
+     ],
+     "hinh": []
+    },
+    {
+     "ten": "9. Tự kiểm tra",
+     "phut": 2,
+     "nguon": "Đề xuất",
+     "mo_ta": "5 câu (xem bảng câu hỏi). Báo đúng/chưa đúng ngay; được làm lại.",
+     "am": [
+      "hd-kiem-tra"
+     ],
+     "hinh": []
+    }
+   ],
+   "tieu_chi": [
+    "Đi hết 9 bước (được bỏ qua và quay lại từng bước).",
+    "Đã nghe và đọc theo các tiếng mẫu; đã tô các chữ, từ trong mục Viết (tự đánh giá, không chấm tự động).",
+    "Làm phần tự kiểm tra; đúng từ 4/5 câu là đạt. Dưới 4/5: ứng dụng gợi ý học lại bước liên quan, không khóa bài."
+   ],
+   "tong_phut": 15,
+   "trang_thai": "Đã tích hợp bản dùng thử (06/12/2026) – học liệu số chờ giáo viên duyệt"
+  }
+ ]
+}
