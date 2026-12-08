@@ -1,7 +1,7 @@
 /* BẢN LÀNG SỐ – HỌC CHỮ MỖI NGÀY · V6 · mã giao diện
    Dữ liệu tách riêng: js/lo-trinh.js (341 mục bài), js/data.js (bài minh họa), js/media.js (tệp),
    js/hoc-lieu-v6.js (10 bài đầu Học vần, sinh tự động), js/bai-hoc-v6.js (trình học V6).
-   Không đăng nhập, không API key, không gửi dữ liệu đi đâu.
+   V8: có đăng nhập (máy chủ may-chu/). Tiến độ vẫn lưu trên máy và được js/tai-khoan.js gửi lên tài khoản (BLS_DONG_BO).
    Tiến độ lưu trong localStorage của trình duyệt (khóa: banlangso-v3). */
 {
 const D=window.BLS;
@@ -23,7 +23,7 @@ const isDemo=L=>L.loai!=='chinh-thuc';
 const DEMO=LESSONS.map((L,i)=>i).filter(i=>isDemo(LESSONS[i]));
 const contentIdx=ma=>LESSONS.findIndex(L=>L.id===ma&&L.loai==='chinh-thuc');
 /* trạng thái học liệu: 'chua' chưa xây dựng | 'cho' chờ GV duyệt | 'duyet' đã duyệt, học được */
-const hlState=ma=>{if(V6D&&V6D.BAI[ma])return 'thu';const i=contentIdx(ma);return i<0?'chua':LESSONS[i].trangThai==='da-duyet'?'duyet':'cho'};
+const hlState=ma=>{if(window.BLS_AN&&window.BLS_AN[ma])return 'chua';if(V6D&&V6D.BAI[ma])return 'thu';const i=contentIdx(ma);return i<0?'chua':LESSONS[i].trangThai==='da-duyet'?'duyet':'cho'};
 const HLL={chua:'Đang phát triển',cho:'Chờ GV duyệt',thu:'Dùng thử · chờ GV duyệt',duyet:'Có thể học'};
 const canLearn=h=>h==='duyet'||h==='thu';
 const am=ch=>(LET[ch]||{}).am||ch;
@@ -52,7 +52,7 @@ let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 S.done=S.done||{};S.tests=S.tests||[];S.started=S.started||{};S.practice=S.practice||0;S.v5=S.v5||{last:null,lastBy:{}};S.v5.lastBy=S.v5.lastBy||{};S.v6kq=S.v6kq||{};
 let storeOK=true;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOK=false}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOK=false}try{window.BLS_DONG_BO&&window.BLS_DONG_BO(S)}catch(e){}};
 
 /* ---------- giọng đọc tiếng Việt ---------- */
 let viVoice=null,voices=[];
@@ -169,7 +169,7 @@ function renderQuick(){
   <div class="qk"><h3>${ic('i-check')}Luyện nhanh</h3><p style="font-size:16px">Chọn chữ giống với chữ mẫu:</p><span class="target">a</span><div class="q1" id="q1">${['a','ă','â','n'].map(o=>`<button data-q="${o}" aria-label="Chữ ${o}">${o}</button>`).join('')}</div><div class="msg" id="q1m" role="status"></div></div>
   <div class="qk"><h3>${ic('i-chart')}Tiến độ học tập</h3><div class="ring">${ringSVG(p)}<ul><li>Đã học xong: <b>${done}/${DEMO.length}</b> bài minh họa</li><li>Tự kiểm tra: <b>${S.tests.length}</b> lần</li><li>Kết quả gần nhất: <b>${S.tests[0]?S.tests[0].r+'/'+S.tests[0].n:'chưa có'}</b></li></ul></div>
    <div class="dots">${DEMO.map((i,k)=>{const L=LESSONS[i],s=status(i);return `<i class="${s==='done'?'d':s==='cur'?'c':''}" title="${L.id}: ${STL[s]}">${s==='done'?'✓':String.fromCharCode(65+k)}</i>`}).join('')}<span>Lộ trình: ${avail(LT).length}/${LT.length} mục bài có học liệu</span></div><a class="btn ghost sm" href="#tien-do">Xem chi tiết</a></div>
-  <div class="qk"><h3>${ic('i-users')}Dành cho giáo viên</h3><div class="gvt"><a href="#danh-cho-gv">${ic('i-book')}Hướng dẫn kèm học</a><a href="#danh-cho-gv" data-scroll="hoc-lieu">${ic('i-folder')}Học liệu cần chuẩn bị</a><a href="#tien-do">${ic('i-chart')}Xem tiến độ trên máy</a><div>${ic('i-lock')}Quản lý học viên: chưa triển khai</div></div></div>`;
+  <div class="qk"><h3>${ic('i-users')}Dành cho giáo viên</h3><div class="gvt"><a href="#danh-cho-gv">${ic('i-book')}Hướng dẫn kèm học</a><a href="#danh-cho-gv" data-scroll="hoc-lieu">${ic('i-folder')}Học liệu cần chuẩn bị</a><a href="#tien-do">${ic('i-chart')}Xem tiến độ</a><a href="giao-vien.html">${ic('i-check')}Duyệt bài học viên (đăng nhập giáo viên)</a></div></div>`;
   bindCanvas($('#qcv'),'a',$('#qcvClear'));
   $$('#q1 button').forEach(b=>b.onclick=()=>{const ok=b.dataset.q==='a';$$('#q1 button').forEach(x=>x.classList.remove('wrong'));b.classList.add(ok?'right':'wrong');$('#q1m').textContent=ok?'Đúng rồi! Giỏi lắm.':'Chưa đúng, nhìn kỹ dấu trên đầu chữ nhé.';$('#q1m').style.color=ok?'var(--gt)':'var(--badt)';play(ok?'dung-roi':'chua-dung')});
 }
@@ -387,10 +387,10 @@ function renderProg(){
   h+=`<div class="two" style="margin-top:24px"><div><h3 style="font-size:22px">Bài minh họa (Khu thử nghiệm)</h3><div class="list">${DEMO.map(i=>{const L=LESSONS[i],st=status(i);return `<div class="li"><div><b>${L.title}</b><div style="font-size:14.5px;color:var(--mut)">${L.id} · chờ GV duyệt</div></div><span class="tag ${st==='todo'?'dev':st==='cur'?'wait':'ok'}">${ic(STI[st])} ${st==='done'?'Đã học xong '+S.done[L.id]:st==='cur'?'Đang học, bước '+(S.started[L.id]+1):'Chưa học'}</span></div>`}).join('')}</div></div>
   <div><h3 style="font-size:22px">Lịch sử tự kiểm tra</h3><div class="list">${S.tests.length?S.tests.map(t=>`<div class="li"><span>${t.d} · ${t.src}</span><b>${t.r}/${t.n}</b></div>`).join(''):'<div class="li"><span>Chưa có lần nào trên máy này. Làm bài Tự kiểm tra để thấy kết quả ở đây.</span></div>'}</div></div></div>`;
   if(V8P){const t=V8P.tongKet();h+=`<h3 style="font-size:22px;margin-top:26px">Luyện phát âm</h3><div class="note">${t?`Đã luyện <b>${t.so}</b>/${t.tong} tiếng, từ, câu. Đạt từ 85 điểm: <b>${t.tot}</b>. Điểm cao nhất trung bình: <b>${t.tb}</b>/100. <a href="#phat-am">Luyện tiếp</a>`:'Chưa luyện lần nào trên máy này. <a href="#phat-am">Thử luyện phát âm</a>'}</div>`}
-  h+=`<div class="note" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span>Mọi số liệu trên trang này chỉ tính từ thao tác thật trên máy này. Lần đầu mở đều bằng 0.</span><button class="btn ghost sm" id="wipe">Xóa tiến độ trên máy này</button></div>`;
+  h+=`<div class="note" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span>Mọi số liệu trên trang này tính từ thao tác thật của tài khoản đang đăng nhập (lưu trên máy và trên máy chủ). Lần đầu mở đều bằng 0.</span><button class="btn ghost sm" id="wipe">Xóa tiến độ của tôi</button></div>`;
   $('#prog').innerHTML=h;
-  $('#wipe').onclick=()=>{openSheet(`<h2>Xóa tiến độ?</h2><p style="font-size:18px">Mọi bài đã học và kết quả tự kiểm tra trên máy này sẽ bị xóa, không khôi phục được.</p><div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn ghost" data-close>Giữ lại</button><button class="btn pri" id="wipeOk">Xóa</button></div>`,'Xóa tiến độ');
-    $('#wipeOk').onclick=()=>{S={done:{},tests:[],started:{},practice:0,v5:{last:null,lastBy:{}}};save();closeSheet();renderProg();toast('Đã xóa tiến độ trên máy này.')}};
+  $('#wipe').onclick=()=>{openSheet(`<h2>Xóa tiến độ?</h2><p style="font-size:18px">Mọi bài đã học và kết quả tự kiểm tra của tài khoản này sẽ bị xóa khỏi bảng tiến độ. Bài đã nộp cho giáo viên vẫn giữ nguyên.</p><div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn ghost" data-close>Giữ lại</button><button class="btn pri" id="wipeOk">Xóa</button></div>`,'Xóa tiến độ');
+    $('#wipeOk').onclick=()=>{S={done:{},tests:[],started:{},practice:0,v5:{last:null,lastBy:{}}};save();closeSheet();renderProg();toast('Đã xóa tiến độ.')}};
 }
 
 /* ---------- Dành cho GV, Giới thiệu, Trợ giúp ---------- */
@@ -423,7 +423,8 @@ const FEAT=[
  ['Học khi mất mạng (PWA), tải bài về máy','Đã thử trên localhost','Chưa thử trên điện thoại thật/HTTPS'],
  ['Khu bổ trợ: Luyện đọc – viết, Công dân số, Học tập suốt đời','Đang phát triển','Không thuộc chương trình chính thức'],
  ['V8: Luyện phát âm có chấm điểm (micro → nhận dạng giọng nói tiếng Việt → chấm âm đầu, vần, dấu thanh)','Dùng thử','Chrome/Edge/Safari, cần HTTPS và mạng; trình duyệt gửi âm thanh tới dịch vụ nhận dạng của hãng, ứng dụng không lưu giọng nói; điểm chỉ để tham khảo; máy không hỗ trợ thì ghi âm, nghe lại, tự so sánh'],
- ['Quản lý học viên, giao bài, đồng bộ đám mây, AI chấm chữ viết','Không làm ở bản này','Theo yêu cầu']
+ ['V8: đăng nhập, phân quyền Admin – Giáo viên – Học viên; học viên nộp ghi âm, ảnh bài viết; giáo viên duyệt, yêu cầu làm lại; tiến độ lưu theo tài khoản','Đã thử, chạy','Cần chạy máy chủ (may-chu/), không chạy trên GitHub Pages; xem README'],
+ ['Giao bài từ xa, AI chấm chữ viết','Không làm ở bản này','Theo yêu cầu']
 ];
 $('#ftab').innerHTML=FEAT.map(f=>`<tr><td data-l="Chức năng">${f[0]}</td><td data-l="Trạng thái"><span class="tag ${/Đang|Không|Chỉ|Cơ chế/.test(f[1])?'dev':(f[1]==='Minh họa'||/Dùng thử/.test(f[1]))?'wait':'ok'}">${f[1]}</span></td><td data-l="Ghi chú">${f[2]}</td></tr>`).join('');
 function renderVoice(){
@@ -469,7 +470,7 @@ async function downloadPack(){
 $('#packBtn').addEventListener('click',downloadPack);
 
 /* ---------- điều hướng ---------- */
-const ROUTES=['trang-chu','lo-trinh','luyen-tap','phat-am','tien-do','danh-cho-gv','gioi-thieu','tro-giup','hoc'];
+const ROUTES=['trang-chu','lo-trinh','luyen-tap','phat-am','tien-do','danh-cho-gv','gioi-thieu','tro-giup','hoc','bai-nop'];
 function go(r){if(location.hash.slice(1)!==r)location.hash=r;else show()}
 function show(){
   let r=location.hash.slice(1);if(!ROUTES.includes(r))r='trang-chu';

@@ -1,8 +1,10 @@
 # Bản Làng Số – Học chữ mỗi ngày
 
-Ứng dụng web giúp **người lớn học chữ** (xóa mù chữ) tại xã Tràng Định, tỉnh Lạng Sơn. Học trên điện thoại hoặc máy tính, không cần đăng nhập, học được cả khi mất mạng.
+Ứng dụng web giúp **người lớn học chữ** (xóa mù chữ) tại xã Tràng Định, tỉnh Lạng Sơn. Học trên điện thoại hoặc máy tính, học được cả khi mất mạng.
 
-> **Trạng thái:** nguyên mẫu **V8** (08/12/2026). Mới: **Luyện phát âm có chấm điểm**. Nội dung 10 bài đầu đang ở mức **"Dùng thử – chờ giáo viên duyệt"**. Các bài còn lại ghi "Đang phát triển".
+**Bản V8 (gộp)** gồm: **Luyện phát âm có chấm điểm** và **đăng nhập, phân quyền 3 vai trò** (Quản trị viên, Giáo viên, Học viên) với máy chủ nhỏ Node.js + SQLite. Học viên nộp bài ghi âm và ảnh bài viết; giáo viên nghe, xem, nhận xét, **Duyệt bài** hoặc **Yêu cầu làm lại**. Mọi học liệu, giao diện, âm thanh, hình ảnh của V7.1 giữ nguyên.
+
+> **Trạng thái:** nguyên mẫu **V8** (08/12/2026). Mới: **Luyện phát âm có chấm điểm**, **đăng nhập và phân quyền 3 vai trò**. Nội dung 10 bài đầu đang ở mức **"Dùng thử – chờ giáo viên duyệt"**. Các bài còn lại ghi "Đang phát triển".
 
 ## Giới thiệu
 
@@ -12,6 +14,28 @@ Bản Làng Số bám theo chương trình xóa mù chữ mức độ 1 của B�
 - **10 bài đầu Học vần, Tiếng Việt kỳ 1** (TV-K1-HV-B01 … B10) với chữ, âm, tiếng, từ, câu và lời đánh vần theo sách hướng dẫn giáo viên và tài liệu học viên.
 - **Luyện phát âm có chấm điểm** (mới ở V8): đọc vào micro, máy chấm điểm từng tiếng và chỉ ra chỗ sai về âm đầu, vần, dấu thanh.
 - Giao diện chữ to, nút lớn, có hình minh họa và âm thanh, phù hợp người lớn tuổi mới làm quen điện thoại.
+
+## Đăng nhập và phân quyền
+
+Một trang đăng nhập chung. Sau khi đăng nhập, máy chủ tự đưa mỗi người vào giao diện của mình:
+
+| Vai trò | Vào trang | Được làm | Không được làm (máy chủ chặn) |
+|---|---|---|---|
+| **Quản trị viên** (Admin) | `quan-tri.html` | Thêm, sửa, xóa, khóa/mở khóa tài khoản; phân quyền; đặt lại mật khẩu; phân công học viên cho giáo viên; giám sát, duyệt, xóa bài nộp; xem kết quả học tập (cả điểm phát âm), thống kê, nhật ký; đổi tên hoặc tạm ẩn bài học; cài đặt hệ thống | Tự xóa, tự khóa, tự hạ quyền chính mình; xóa quản trị viên cuối cùng |
+| **Giáo viên** | `giao-vien.html` | Xem bài của **học viên được phân công**; nghe ghi âm, xem ảnh bài viết; nhận xét; **Duyệt bài** / **Yêu cầu làm lại**; xem tiến độ, điểm phát âm học viên của mình | Quản lý tài khoản, phân quyền, sửa nội dung bài, cài đặt; xem bài học viên không được phân công |
+| **Học viên** | `index.html` (ứng dụng học) | Học bài, nghe, xem, làm bài tập, luyện phát âm; **ghi âm** và **chụp ảnh bài viết** để nộp; xem kết quả, nhận xét, tiến độ của mình | Xem dữ liệu học viên khác; vào trang quản trị, trang giáo viên |
+
+**Tài khoản thử nghiệm** (chỉ để kiểm thử, hệ thống tự tạo ở lần chạy đầu):
+
+| Vai trò | Tên đăng nhập | Mật khẩu thử nghiệm |
+|---|---|---|
+| Quản trị viên | `admin` | `Admin@2026` |
+| Giáo viên | `giaovien` | `GiaoVien@2026` |
+| Học viên | `user` | `HocVien@2026` |
+
+> ⚠️ **Phải đổi cả 3 mật khẩu trước khi dùng chính thức.** Trong mã nguồn chỉ có **chuỗi băm scrypt** của các mật khẩu này, không có mật khẩu dạng chữ. Khi chạy với `CHE_DO=chinh-thuc`, máy chủ **bắt buộc** đổi mật khẩu thử nghiệm trước khi làm bất cứ việc gì khác. Có thể đặt mật khẩu riêng ngay từ lần chạy đầu bằng biến môi trường `MK_ADMIN`, `MK_GIAOVIEN`, `MK_HOCVIEN` (xem [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)).
+
+**Bảo mật:** mật khẩu băm scrypt có muối riêng; phiên đăng nhập bằng cookie `HttpOnly`, `SameSite=Lax` (thêm `Secure` khi chạy HTTPS); nhập sai 5 lần thì tạm khóa 10 phút; mọi thao tác ghi cần tiêu đề chống giả mạo; tệp nộp được kiểm tra loại bằng nội dung, đặt tên ngẫu nhiên, chỉ chủ bài, giáo viên được phân công và Admin mở được; máy chủ chỉ phục vụ các thư mục giao diện, không lộ mã máy chủ hay CSDL; có nhật ký thao tác và truy cập bị từ chối.
 
 ## Chức năng chính
 
@@ -24,13 +48,28 @@ Bản Làng Số bám theo chương trình xóa mù chữ mức độ 1 của B�
 | Tập viết | Bảng ô li vẽ bằng ngón tay, chuột hoặc bút; Xóa, Ẩn/hiện mẫu |
 | Kiểm tra | Luyện tập và Tự kiểm tra 5 câu mỗi bài, đúng từ 4/5 là Đạt, không tính giờ |
 | Âm thanh | Phát MP3 theo mã, thanh "Đang phát" có Dừng và Nghe lại, không phát chồng tiếng |
-| Tiến độ | Bảng tiến độ 10 bài, lưu trên máy (không lưu tên) |
+| Tiến độ | Bảng tiến độ 10 bài và điểm phát âm, lưu trên máy **và theo tài khoản** trên máy chủ, đổi máy vẫn còn |
+| Nộp bài | Ghi âm bài đọc ngay trên điện thoại, chụp ảnh bài viết, xem trạng thái duyệt và nhận xét |
 | Giáo viên | Trang **Dành cho GV**: kiểm tra tệp ảnh và âm thanh còn thiếu |
 | Ngoại tuyến | PWA: cài lên màn hình chính, **Tải bài về máy** để học khi mất mạng |
 
 Danh sách đầy đủ và mức hoàn thiện từng phần: [CHUC-NANG.md](CHUC-NANG.md).
 
-## Cách chạy
+## Cách chạy (có đăng nhập)
+
+Cần **Node.js 22.13 trở lên** (tải bản LTS tại nodejs.org). Không cần cài thêm thư viện nào.
+
+```bash
+npm start
+```
+
+Mở `http://localhost:8080`, đăng nhập bằng một trong 3 tài khoản thử nghiệm. Dữ liệu (CSDL SQLite và tệp bài nộp) nằm ở `may-chu/du-lieu/` – thư mục này **không** đưa lên GitHub.
+
+Đưa lên mạng thật, chạy trên máy của xã/trường, sao lưu, khôi phục, quên mật khẩu Admin: xem **[HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)**.
+
+> GitHub Pages chỉ chạy được trang tĩnh nên **không** có đăng nhập. Mở bản này trên GitHub Pages thì ứng dụng học chạy như trước (không đăng nhập, không nộp bài).
+
+## Cách chạy bản tĩnh (không đăng nhập, như V7.1)
 
 **Cách nhanh:** tải kho về, nhấp đúp `index.html`. Mọi chức năng học đều chạy, trừ học khi mất mạng.
 
@@ -62,12 +101,23 @@ Chi tiết: [ghi-chu-cap-nhat-v8.md](ghi-chu-cap-nhat-v8.md).
 ## Cấu trúc thư mục
 
 ```
-index.html              Trang duy nhất của ứng dụng (mọi màn hình)
+index.html              Ứng dụng học (mọi màn hình học viên), có mục Nộp bài
+dang-nhap.html          Trang đăng nhập chung, đổi mật khẩu
+quan-tri.html           Trang quản trị (chỉ Admin)
+giao-vien.html          Trang giáo viên (chỉ Giáo viên)
+package.json            Lệnh: npm start, npm run sao-luu, npm run dat-mat-khau, npm run kiem-thu
+Dockerfile              Chạy bằng Docker (không bắt buộc)
+may-chu/                Máy chủ: server.js (API, phân quyền), csdl.js (SQLite), bao-mat.js (băm mật khẩu),
+                        sao-luu.js, dat-mat-khau.js; du-lieu/ (CSDL + tệp nộp, không đưa lên GitHub)
 manifest.webmanifest    Khai báo PWA (cài lên màn hình chính)
 sw.js                   Service worker, học khi mất mạng
 css/style.css           Giao diện
+css/tai-khoan.css       Giao diện đăng nhập, quản trị, giáo viên, nộp bài
 js/
   app.js                Điều hướng, lộ trình, tiến độ, phát MP3, trang GV
+  api.js                Gọi API máy chủ, thẻ bài nộp dùng chung
+  tai-khoan.js          Đồng bộ tiến độ theo tài khoản, thanh tài khoản, mục Nộp bài
+  dang-nhap.js, quan-tri.js, giao-vien.js   Mã của 3 trang đăng nhập, quản trị, giáo viên
   lo-trinh.js           Lộ trình 341 mục bài (sinh tự động, không sửa tay)
   hoc-lieu-v6.js        Học liệu 10 bài đầu (sinh tự động, không sửa tay)
   hoc-lieu-v7.js        Danh sách ảnh chờ GV xác nhận
@@ -89,6 +139,9 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 
 | Tệp | Nội dung |
 |---|---|
+| [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md) | Chạy máy chủ, đưa lên mạng, đổi mật khẩu thử nghiệm, sao lưu |
+| [ghi-chu-cap-nhat-v8-dang-nhap.md](ghi-chu-cap-nhat-v8-dang-nhap.md) | Phần đăng nhập, phân quyền: thay đổi, tệp đã sửa |
+| [bang-kiem-thu-v8-dang-nhap.md](bang-kiem-thu-v8-dang-nhap.md) | Kết quả kiểm thử đăng nhập và phân quyền |
 | [DOC-TRUOC.md](DOC-TRUOC.md) | Tóm tắt bản V8 và việc cần làm tiếp |
 | [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md) | Hướng dẫn dùng cho học viên và giáo viên |
 | [CHUC-NANG.md](CHUC-NANG.md) | Danh sách chức năng theo mức hoàn thiện |
@@ -99,9 +152,11 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 
 ## Dữ liệu và quyền riêng tư
 
-- Không đăng nhập, không thu tên, số điện thoại, ảnh hay bất kỳ dữ liệu cá nhân nào.
+- Khi chạy có máy chủ, CSDL lưu: tên đăng nhập, họ tên, vai trò, mật khẩu đã băm, tiến độ, kết quả tự kiểm tra, điểm phát âm, bài nộp (ghi âm, ảnh bài viết), nhận xét, trạng thái duyệt, nhật ký thao tác (có địa chỉ IP). Không thu số điện thoại, địa chỉ; không gửi cho bên thứ ba.
+- Bài nộp (giọng đọc, ảnh vở) là dữ liệu cá nhân: cần thông báo và xin đồng ý của học viên. Chỉ học viên đó, giáo viên được phân công và Admin xem được.
+- Khi đăng xuất, tiến độ được xóa khỏi trình duyệt (máy dùng chung không lộ của người trước).
 - Ứng dụng không lưu, không gửi giọng nói. Khi dùng **Luyện phát âm**, trình duyệt gửi âm thanh lúc đọc tới dịch vụ nhận dạng giọng nói của hãng làm trình duyệt; người học được báo trước và phải bấm đồng ý.
-- Tiến độ và điểm phát âm chỉ lưu trong trình duyệt của máy đang dùng (`localStorage`). Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ mất.
+- Phần **Luyện phát âm** không lưu bản ghi lên máy chủ (chỉ lưu điểm). Bản ghi âm chỉ được lưu khi học viên chủ động bấm **Nộp bài**.
 
 ## Nguồn tài nguyên và khai báo AI
 

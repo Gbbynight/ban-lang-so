@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập – Bản Làng Số</title>
+<meta name="theme-color" content="#165C43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tai-khoan.css">
+</head>
+<body class="tk-trang-dn">
+<main class="tk-dn">
+  <div class="tk-dn-logo">
+    <img src="assets/logo.svg" alt="" width="72" height="64">
+    <div><b>BẢN LÀNG SỐ</b><span>HỌC CHỮ MỖI NGÀY</span></div>
+  </div>
+
+  <!-- Đăng nhập: một trang chung cho Quản trị viên, Giáo viên, Học viên -->
+  <section id="khungDN" class="tk-the" aria-labelledby="tdDN">
+    <h1 id="tdDN">Đăng nhập</h1>
+    <p class="tk-mut">Dùng chung cho học viên, giáo viên và quản trị viên.</p>
+    <form id="fDN" novalidate>
+      <label class="tk-lab" for="ten">Tên đăng nhập</label>
+      <input id="ten" name="ten" autocomplete="username" autocapitalize="none" spellcheck="false" required inputmode="text">
+      <label class="tk-lab" for="mk">Mật khẩu</label>
+      <div class="tk-mk"><input id="mk" name="mk" type="password" autocomplete="current-password" required><button type="button" class="tk-hien" data-hien="mk" aria-pressed="false">Hiện</button></div>
+      <p id="loiDN" class="tk-loi" role="alert"></p>
+      <button class="tk-nut xanh to" id="nutDN" type="submit">ĐĂNG NHẬP</button>
+    </form>
+    <p class="tk-mut tk-nho">Quên mật khẩu? Hãy nhờ giáo viên hoặc quản trị viên đặt lại.</p>
+  </section>
+
+  <!-- Đổi mật khẩu -->
+  <section id="khungDoi" class="tk-the" hidden aria-labelledby="tdDoi">
+    <h1 id="tdDoi">Đổi mật khẩu</h1>
+    <p id="lyDoDoi" class="tk-canh-bao" hidden></p>
+    <form id="fDoi" novalidate>
+      <label class="tk-lab" for="mkCu">Mật khẩu hiện tại</label>
+      <div class="tk-mk"><input id="mkCu" type="password" autocomplete="current-password" required><button type="button" class="tk-hien" data-hien="mkCu" aria-pressed="false">Hiện</button></div>
+      <label class="tk-lab" for="mkMoi">Mật khẩu mới</label>
+      <div class="tk-mk"><input id="mkMoi" type="password" autocomplete="new-password" required><button type="button" class="tk-hien" data-hien="mkMoi" aria-pressed="false">Hiện</button></div>
+      <p class="tk-mut tk-nho">Ít nhất 8 ký tự, có cả chữ và số. Ví dụ: <i>Lua2Mua@Ban</i></p>
+      <label class="tk-lab" for="mkMoi2">Nhập lại mật khẩu mới</label>
+      <input id="mkMoi2" type="password" autocomplete="new-password" required>
+      <p id="loiDoi" class="tk-loi" role="alert"></p>
+      <button class="tk-nut xanh to" type="submit">LƯU MẬT KHẨU MỚI</button>
+    </form>
+    <div class="tk-hang"><button class="tk-nut" id="nutBoQua" type="button" hidden>Để sau</button><button class="tk-nut" id="nutDX2" type="button">Đăng xuất</button></div>
+  </section>
+
+  <p class="tk-chan">Xã Tràng Định – tỉnh Lạng Sơn</p>
+</main>
+<script src="js/api.js"></script>
+<script src="js/dang-nhap.js"></script>
+</body>
+</html>

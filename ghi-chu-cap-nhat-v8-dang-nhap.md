@@ -1,0 +1,44 @@
+# Ghi chú cập nhật V8 – Đăng nhập và phân quyền 3 vai trò
+
+**Ngày:** 08/12/2026 · **Dựa trên:** V8 Luyện phát âm (đã gộp; phần đăng nhập làm trên V7.1 rồi gộp vào V8).
+Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, lộ trình 341 mục bài, 10 bài dùng thử, ảnh, âm thanh, luyện phát âm giữ nguyên.
+
+## Có gì mới
+1. **Máy chủ** `may-chu/` (Node.js 22.13+, SQLite có sẵn, không thư viện ngoài): đăng nhập, phiên, phân quyền, lưu tài khoản, tiến độ, kết quả, bài nộp, trạng thái duyệt, nhật ký, cài đặt.
+2. **Trang đăng nhập chung** `dang-nhap.html`, tự chuyển: Admin → `quan-tri.html`, Giáo viên → `giao-vien.html`, Học viên → `index.html`.
+3. **Trang quản trị** (8 mục): Tổng quan, Tài khoản, Phân công, Bài nộp, Kết quả học tập, Nội dung bài học, Nhật ký, Cài đặt.
+4. **Trang giáo viên**: Bài cần duyệt (lọc Chờ duyệt / Yêu cầu làm lại / Đã duyệt), nghe ghi âm, xem ảnh, nhận xét, **Duyệt bài**, **Yêu cầu làm lại**; Học viên của tôi (tiến độ, tự kiểm tra, điểm phát âm).
+5. **Học viên**: mục mới **Nộp bài** (`#bai-nop`, thanh dưới điện thoại có số bài cần làm lại); thanh tài khoản góc trên (tên, Đổi mật khẩu, Đăng xuất); tiến độ (kể cả điểm phát âm) lưu theo tài khoản.
+
+## Phân quyền thực sự ở máy chủ
+- Mọi yêu cầu (trang, tệp học liệu, API) đều kiểm tra phiên. Chưa đăng nhập: trang → chuyển về đăng nhập; tệp, API → 401.
+- `/api/qt/*` chỉ Admin; `/api/gv/*` chỉ Giáo viên; nộp bài chỉ Học viên. Sai vai trò → 403 và ghi nhật ký.
+- Giáo viên chỉ đọc/duyệt bài của học viên **được phân công** (kiểm tra trong CSDL ở từng yêu cầu, cả khi mở tệp ghi âm/ảnh).
+- Học viên chỉ thấy bài nộp, tiến độ của chính mình.
+- Máy chủ chỉ phục vụ danh sách tệp cho phép (`css/`, `js/`, `assets/`, 4 trang HTML, manifest, sw.js); mã máy chủ, CSDL, tài liệu → 404.
+
+## Mật khẩu
+- Băm **scrypt** (N=16384, muối 16 byte riêng mỗi mật khẩu). Trong mã chỉ có chuỗi băm của 3 mật khẩu thử nghiệm.
+- Quy tắc: ít nhất 8 ký tự, có chữ và số. Sai 5 lần → tạm khóa 10 phút.
+- `CHE_DO=chinh-thuc`: buộc đổi mật khẩu thử nghiệm / mật khẩu tạm trước khi làm việc khác.
+
+## Tiến độ và học khi mất mạng
+- Ứng dụng vẫn lưu tiến độ trong trình duyệt (khóa cũ `banlangso-v3`) như V7.1 và gửi lên máy chủ sau mỗi thay đổi (1,5 giây).
+- Lần đầu đăng nhập trên máy đã có tiến độ cũ: tiến độ đó **được giữ** và gửi lên tài khoản học viên (không mất dữ liệu cũ).
+- Mất mạng: vẫn học được (service worker), có mạng lại thì tự gửi. Đăng xuất: xóa tiến độ khỏi máy dùng chung.
+
+## Tệp thay đổi (để gộp với nhánh khác)
+| Tệp | Thay đổi |
+|---|---|
+| `index.html` | Thêm `css/tai-khoan.css`; mục menu và tab **Nộp bài**; biểu tượng `i-nop`; khung `#v-bai-nop`; 3 thẻ `<script>` trước `app.js` (`api/khoi-dong.js`, `js/api.js`, `js/tai-khoan.js`); sửa vài câu “không đăng nhập / chỉ lưu trên máy” cho đúng thực tế |
+| `js/app.js` | `save()` gọi `BLS_DONG_BO`; `hlState` tôn trọng bài Admin tạm ẩn (`BLS_AN`); thêm `bai-nop` vào `ROUTES`; sửa câu chữ trang Tiến độ, ô Dành cho GV, bảng chức năng |
+| `sw.js` | Đổi tên bộ nhớ đệm `banlangso-shell-v8-dn-1`; lưu sẵn tệp mới; **không** lưu đệm `/api/` và trang quản trị/giáo viên/đăng nhập |
+| Tệp mới | `may-chu/*`, `package.json`, `Dockerfile`, `.dockerignore`, `.gitignore`, `dang-nhap.html`, `quan-tri.html`, `giao-vien.html`, `js/api.js`, `js/tai-khoan.js`, `js/dang-nhap.js`, `js/quan-tri.js`, `js/giao-vien.js`, `css/tai-khoan.css`, `kiem-thu/kiem-thu-v8-dang-nhap.js`, `HUONG-DAN-TRIEN-KHAI.md` |
+| Không đổi | Toàn bộ học liệu, `js/bai-hoc-v6.js`, `js/phat-am-v8.js`, `js/hoc-lieu-*.js`, `js/lo-trinh.js`, `css/style.css`, ảnh, âm thanh |
+
+## Giới hạn (nói thật)
+- **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.
+- Kết quả tự kiểm tra do trình duyệt học viên gửi lên (dùng để theo dõi, không phải bài thi). Phần **duyệt bài** do giáo viên quyết định ở máy chủ.
+- “Tạm ẩn bài” chỉ ẩn với học viên trong ứng dụng; tệp học liệu tĩnh vẫn nằm trên máy chủ (người đã đăng nhập vẫn tải được nếu biết đường dẫn).
+- Chưa có tự phục hồi mật khẩu qua điện thoại/email.
+- Ảnh HEIC của iPhone: ứng dụng tự đổi sang JPG khi trình duyệt đọc được; nếu không đổi được, ảnh HEIC vẫn nộp được nhưng chỉ xem được trên Safari.

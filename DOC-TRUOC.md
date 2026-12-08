@@ -4,6 +4,14 @@
 
 V8 thêm **Luyện phát âm có chấm điểm** trên nền V7.1. Mọi thứ của V7.1 giữ nguyên: giao diện, lộ trình 341 mục bài, 10 bài dùng thử, ảnh, âm thanh.
 
+## Phần đăng nhập và phân quyền (gộp vào V8)
+- **Một trang đăng nhập chung**, tự chuyển đến giao diện theo vai trò: Admin → `quan-tri.html`, Giáo viên → `giao-vien.html`, Học viên → ứng dụng học.
+- **Phân quyền kiểm tra ở máy chủ** (Node.js + SQLite, thư mục `may-chu/`), không chỉ ẩn nút.
+- Học viên **nộp ghi âm và ảnh bài viết**; giáo viên **Duyệt bài / Yêu cầu làm lại** kèm nhận xét; Admin quản lý tài khoản, phân công, nội dung, cài đặt, thống kê, nhật ký.
+- Tài khoản thử nghiệm: `admin` / `Admin@2026`, `giaovien` / `GiaoVien@2026`, `user` / `HocVien@2026`. **Đổi mật khẩu trước khi dùng chính thức.**
+- Chạy: `npm start` (cần Node.js 22.13+). Hướng dẫn đưa lên mạng: [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md).
+- Kiểm thử: [bang-kiem-thu-v8-dang-nhap.md](bang-kiem-thu-v8-dang-nhap.md).
+
 ## V8 có gì mới
 1. **Mục "Phát âm"** (thanh dưới điện thoại, menu máy tính): chọn tiếng/từ/câu của Bài 2–10, nghe mẫu, bấm micro đọc to.
 2. **Chấm 0–100 điểm**, tô màu từng tiếng, chỉ ra chỗ sai: **âm đầu, vần hay dấu thanh**, kèm gợi ý cách đọc.

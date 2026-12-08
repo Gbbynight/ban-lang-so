@@ -1,0 +1,16 @@
+{
+  "name": "ban-lang-so",
+  "version": "8.0.0-dang-nhap",
+  "description": "Bản Làng Số – Học chữ mỗi ngày. V8: đăng nhập và phân quyền 3 vai trò (Admin, Giáo viên, Học viên).",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings may-chu/server.js",
+    "kiem-thu": "node --no-warnings kiem-thu/kiem-thu-v8-dang-nhap.js",
+    "sao-luu": "node --no-warnings may-chu/sao-luu.js",
+    "dat-mat-khau": "node --no-warnings may-chu/dat-mat-khau.js"
+  }
+}

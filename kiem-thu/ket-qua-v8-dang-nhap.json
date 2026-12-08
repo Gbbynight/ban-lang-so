@@ -1,0 +1,417 @@
+{
+ "ngay": "2026-12-08T15:38:46.482Z",
+ "tong": 82,
+ "dat": 82,
+ "ket_qua": [
+  {
+   "muc": "Admin đăng nhập, chuyển đến trang quản trị",
+   "kq": "Đạt",
+   "ghi_chu": "{\"id\":1,\"ten_dang_nhap\":\"admin\",\"ho_ten\":\"Quản trị viên\",\"vai_tro\":\"admin\",\"ten_vai_tro\":\"Quản trị viên\",\"phai_doi_mk\":true,\"la_tk_thu\":true,\"trang_chu\":\"/quan-tri.html\"}"
+  },
+  {
+   "muc": "Giáo viên đăng nhập, chuyển đến trang giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": "/giao-vien.html"
+  },
+  {
+   "muc": "Học viên đăng nhập, chuyển đến ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "/index.html"
+  },
+  {
+   "muc": "Cookie phiên có HttpOnly và SameSite",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Sai mật khẩu bị từ chối, báo tiếng Việt",
+   "kq": "Đạt",
+   "ghi_chu": "Tên đăng nhập hoặc mật khẩu chưa đúng. Hãy thử lại."
+  },
+  {
+   "muc": "Nhập sai 5 lần thì tạm khóa đăng nhập (chống dò mật khẩu)",
+   "kq": "Đạt",
+   "ghi_chu": "Bạn nhập sai nhiều lần. Hãy đợi 10 phút rồi thử lại."
+  },
+  {
+   "muc": "Chưa đăng nhập: API trả 401",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Chưa đăng nhập: mở ứng dụng học bị chuyển về trang đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": "/dang-nhap.html"
+  },
+  {
+   "muc": "Chưa đăng nhập: mở trang quản trị bị chuyển về trang đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Chưa đăng nhập: không tải được học liệu (401)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Không lộ mã máy chủ, CSDL, tệp cấu hình qua web",
+   "kq": "Đạt",
+   "ghi_chu": "6 đường dẫn đều 404"
+  },
+  {
+   "muc": "Chống giả mạo yêu cầu: thao tác ghi thiếu tiêu đề X-BLS bị chặn",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Học viên gọi 11 API quản trị/giáo viên: tất cả bị máy chủ từ chối (403)",
+   "kq": "Đạt",
+   "ghi_chu": "11/11 bị chặn"
+  },
+  {
+   "muc": "Học viên mở trang quản trị: bị chuyển về ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "/index.html"
+  },
+  {
+   "muc": "Học viên mở trang giáo viên: bị chuyển về ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "/index.html"
+  },
+  {
+   "muc": "Giáo viên gọi 8 API quản trị (tài khoản, phân quyền, nội dung bài, cài đặt): tất cả bị từ chối (403)",
+   "kq": "Đạt",
+   "ghi_chu": "8/8 bị chặn"
+  },
+  {
+   "muc": "Giáo viên mở trang quản trị: bị chuyển về trang giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": "/giao-vien.html"
+  },
+  {
+   "muc": "Giáo viên không nộp bài thay học viên",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Học viên nộp bản ghi âm",
+   "kq": "Đạt",
+   "ghi_chu": "{\"ok\":true,\"bai\":{\"id\":1,\"hoc_vien_id\":3,\"hoc_vien\":\"Học viên thử nghiệm\",\"hv_ten_dn\":\"user\",\"ma_bai\":\"TV-K1-HV-B02\",\"lo"
+  },
+  {
+   "muc": "Học viên nộp ảnh bài viết",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Tệp giả ảnh (thực chất là mã) bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": "Tệp không phải ảnh (JPG, PNG, WEBP, HEIC). Hãy chụp lại."
+  },
+  {
+   "muc": "Mã bài không có trong lộ trình bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin thêm tài khoản học viên mới",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Mật khẩu yếu bị từ chối khi tạo tài khoản",
+   "kq": "Đạt",
+   "ghi_chu": "Mật khẩu cần ít nhất 8 ký tự."
+  },
+  {
+   "muc": "Giáo viên chỉ thấy bài của học viên được phân công",
+   "kq": "Đạt",
+   "ghi_chu": "user,user"
+  },
+  {
+   "muc": "Giáo viên không nghe được bài của học viên không được phân công",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giáo viên không duyệt được bài của học viên không được phân công",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Học viên không xem được bài nộp của học viên khác",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Danh sách bài nộp của học viên chỉ có bài của chính mình",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giáo viên nghe được bài ghi âm của học viên được phân công",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Tệp ghi âm hỗ trợ tua (Range 206, cần cho iPhone)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Yêu cầu làm lại phải kèm nhận xét",
+   "kq": "Đạt",
+   "ghi_chu": "Hãy ghi nhận xét để học viên biết cần làm lại phần nào."
+  },
+  {
+   "muc": "Giáo viên bấm Yêu cầu làm lại",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giáo viên bấm Duyệt bài",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Học viên thấy trạng thái duyệt và nhận xét của giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin giám sát và duyệt được mọi bài",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Lưu tiến độ học tập của học viên vào CSDL",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giáo viên xem tiến độ học viên được phân công (bài đã học, tự kiểm tra, điểm phát âm)",
+   "kq": "Đạt",
+   "ghi_chu": "{\"phat_am\":{\"so_muc\":2,\"diem_tb\":80,\"dat_85\":1},\"da_hoc_xong\":[{\"ma_bai\":\"TV-K1-HV-B01\",\"ten_bai\":\"Bài 1. LÀM QUEN VỚI CHỮ VIẾT\",\"ngay\":\"08/12/2026\"}],\"dang_hoc"
+  },
+  {
+   "muc": "Admin xem báo cáo thống kê",
+   "kq": "Đạt",
+   "ghi_chu": "{\"tai_khoan\":{\"admin\":1,\"giaovien\":1,\"hocvien\":2},\"bi_khoa\":0,\"tk_chua_doi_mk\":[\"admin\",\"giaovien\",\"user\",\"hocvien2\"],\"bai_nop\":{\"cho-duyet\":0,\"da-duyet\":2,\"lam-lai\":1},\"bai_nop_7_ngay\":3,\"luot_hoan_t"
+  },
+  {
+   "muc": "Admin khóa tài khoản: phiên đang mở bị hủy, không đăng nhập lại được",
+   "kq": "Đạt",
+   "ghi_chu": "Tài khoản này đang bị khóa. Hãy liên hệ quản trị viên."
+  },
+  {
+   "muc": "Admin đặt lại mật khẩu (người dùng phải đổi khi vào)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin phân quyền: đổi học viên thành giáo viên có hiệu lực ngay",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin phân công học viên cho giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin không tự hạ quyền của mình",
+   "kq": "Đạt",
+   "ghi_chu": "Không tự đổi vai trò của chính mình."
+  },
+  {
+   "muc": "Admin không tự xóa tài khoản của mình",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin xóa tài khoản",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin sửa nội dung bài (đổi tên, tạm ẩn) và học viên nhận được",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Nhật ký ghi lại các lần truy cập bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "CSDL không chứa mật khẩu dạng chữ (chỉ chuỗi băm scrypt)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Mã nguồn (.js, .html, .css, .json) không chứa mật khẩu thử nghiệm dạng chữ",
+   "kq": "Đạt",
+   "ghi_chu": "30 tệp đã quét"
+  },
+  {
+   "muc": "Chế độ chính thức: tài khoản thử nghiệm bị buộc đổi mật khẩu trước khi dùng",
+   "kq": "Đạt",
+   "ghi_chu": "/dang-nhap.html?doi-mat-khau=1"
+  },
+  {
+   "muc": "Đổi mật khẩu xong thì dùng bình thường",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: mở ứng dụng khi chưa đăng nhập thì hiện trang đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: sai mật khẩu hiện thông báo tiếng Việt",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: học viên đăng nhập vào đúng ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "http://localhost:8791/index.html"
+  },
+  {
+   "muc": "Giao diện cũ giữ nguyên: 6 chặng, 3 môn + khu bổ trợ trên trang chủ",
+   "kq": "Đạt",
+   "ghi_chu": "{\"chang\":6,\"mon\":4,\"ten\":\"Học viên thử nghiệm\"}"
+  },
+  {
+   "muc": "Tiến độ từ máy chủ được nạp vào ứng dụng (bài 1 đã học xong)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Lộ trình 341 mục bài vẫn đầy đủ",
+   "kq": "Đạt",
+   "ghi_chu": "Chương trình xóa mù chữ giai đoạn 1: 341 mục bàiCó học liệu: 10/341Đã hoàn thành"
+  },
+  {
+   "muc": "Học bài như V7.1, tiến độ tự gửi lên máy chủ",
+   "kq": "Đạt",
+   "ghi_chu": "{\"TV-K1-HV-B02\":4}"
+  },
+  {
+   "muc": "Mục Luyện phát âm (bản V8) vẫn hoạt động sau khi đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Học viên thấy nhận xét \"Yêu cầu làm lại\" và \"Đã duyệt\" trong mục Nộp bài",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Ghi âm bằng micrô ngay trên trang (MediaRecorder)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: học viên nộp ghi âm và ảnh bài viết thành công",
+   "kq": "Đạt",
+   "ghi_chu": "anh-viet:image/webp, ghi-am:audio/webm"
+  },
+  {
+   "muc": "Giao diện: học viên gõ địa chỉ trang quản trị bị đưa về ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Màn hình 360px không bị tràn ngang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đăng xuất về trang đăng nhập và xóa tiến độ khỏi máy dùng chung",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: giáo viên đăng nhập vào trang giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giáo viên thấy bài chờ duyệt, nghe được ghi âm, xem được ảnh",
+   "kq": "Đạt",
+   "ghi_chu": "2 bài, 1 ghi âm, 1 ảnh"
+  },
+  {
+   "muc": "Có hai nút \"Duyệt bài\" và \"Yêu cầu làm lại\"",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Ảnh bài viết hiển thị được (tệp phục vụ có kiểm quyền)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: giáo viên bấm Duyệt bài, học viên nhận nhận xét",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Trang giáo viên không có chức năng quản lý tài khoản, nội dung, cài đặt",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: giáo viên gõ địa chỉ trang quản trị bị đưa về trang giáo viên",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin đăng nhập vào trang quản trị",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin thêm học viên và phân công giáo viên ngay khi tạo",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin khóa tài khoản",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin xem kết quả học tập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin tìm và sửa nội dung bài học",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Giao diện: Admin mở cài đặt hệ thống",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Trang quản trị 360px không tràn ngang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin xem được ứng dụng học (không có mục Nộp bài)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Không có lỗi JavaScript hay vi phạm chính sách bảo mật (CSP) trên các trang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  }
+ ]
+}

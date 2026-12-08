@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo viên – Bản Làng Số</title>
+<meta name="theme-color" content="#165C43">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tai-khoan.css">
+</head>
+<body class="tk-trang">
+<header class="tk-dau">
+  <div class="tk-dau-in">
+    <a class="tk-thuong-hieu" href="giao-vien.html"><img src="assets/logo.svg" alt="" width="44" height="40"><span><b>BẢN LÀNG SỐ</b><small>Trang giáo viên</small></span></a>
+    <div class="tk-ai"><span id="tenToi"></span>
+      <a class="tk-nut nho" href="index.html">Xem bài học</a>
+      <a class="tk-nut nho" href="dang-nhap.html?doi-mat-khau=1">Đổi mật khẩu</a>
+      <button class="tk-nut nho" id="nutDX">Đăng xuất</button></div>
+  </div>
+</header>
+<div id="bannerMk" class="tk-banner" hidden>Bạn đang dùng mật khẩu thử nghiệm. <a href="dang-nhap.html?doi-mat-khau=1">Đổi mật khẩu ngay</a></div>
+<main class="tk-noi-dung">
+  <nav class="tk-tab" aria-label="Mục">
+    <button class="on" data-tab="bai">Bài cần duyệt <span id="demCho" class="tk-dem"></span></button>
+    <button data-tab="hv">Học viên của tôi</button>
+  </nav>
+
+  <section id="tab-bai">
+    <h1>Bài làm của học viên</h1>
+    <p class="tk-mut">Chỉ hiện bài của học viên được phân công cho bạn. Nghe bài đọc, xem ảnh bài viết, ghi nhận xét rồi bấm <b>Duyệt bài</b> hoặc <b>Yêu cầu làm lại</b>.</p>
+    <div class="tk-loc" role="group" aria-label="Lọc theo trạng thái">
+      <button class="on" data-loc="cho-duyet">Chờ duyệt</button><button data-loc="lam-lai">Đã yêu cầu làm lại</button><button data-loc="da-duyet">Đã duyệt</button><button data-loc="">Tất cả</button>
+    </div>
+    <div id="dsBai" class="tk-ds"></div>
+  </section>
+
+  <section id="tab-hv" hidden>
+    <h1>Học viên của tôi</h1>
+    <p class="tk-mut">Danh sách do quản trị viên phân công. Giáo viên không thêm, sửa hay khóa tài khoản.</p>
+    <div id="dsHV" class="tk-ds"></div>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/giao-vien.js"></script>
+</body>
+</html>
