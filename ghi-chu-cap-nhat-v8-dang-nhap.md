@@ -32,7 +32,7 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 |---|---|
 | `index.html` | Thêm `css/tai-khoan.css`; mục menu và tab **Nộp bài**; biểu tượng `i-nop`; khung `#v-bai-nop`; 3 thẻ `<script>` trước `app.js` (`api/khoi-dong.js`, `js/api.js`, `js/tai-khoan.js`); sửa vài câu “không đăng nhập / chỉ lưu trên máy” cho đúng thực tế |
 | `js/app.js` | `save()` gọi `BLS_DONG_BO`; `hlState` tôn trọng bài Admin tạm ẩn (`BLS_AN`); thêm `bai-nop` vào `ROUTES`; sửa câu chữ trang Tiến độ, ô Dành cho GV, bảng chức năng |
-| `sw.js` | Đổi tên bộ nhớ đệm `banlangso-shell-v8-dn-1`; lưu sẵn tệp mới; **không** lưu đệm `/api/` và trang quản trị/giáo viên/đăng nhập |
+| `sw.js` | Đổi tên bộ nhớ đệm `banlangso-shell-v8-dn-2`; lưu sẵn tệp mới; **không** lưu đệm `/api/` và trang quản trị/giáo viên/đăng nhập |
 | Tệp mới | `may-chu/*`, `package.json`, `Dockerfile`, `.dockerignore`, `.gitignore`, `dang-nhap.html`, `quan-tri.html`, `giao-vien.html`, `js/api.js`, `js/tai-khoan.js`, `js/dang-nhap.js`, `js/quan-tri.js`, `js/giao-vien.js`, `css/tai-khoan.css`, `kiem-thu/kiem-thu-v8-dang-nhap.js`, `HUONG-DAN-TRIEN-KHAI.md` |
 | Không đổi | Toàn bộ học liệu, `js/bai-hoc-v6.js`, `js/phat-am-v8.js`, `js/hoc-lieu-*.js`, `js/lo-trinh.js`, `css/style.css`, ảnh, âm thanh |
 
