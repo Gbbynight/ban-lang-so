@@ -1,0 +1,122 @@
+{
+ "ngay": "2026-12-09T17:13:03.018Z",
+ "dat": 23,
+ "tong": 23,
+ "muc": [
+  [
+   "Khởi động cảnh báo tài khoản còn mật khẩu thử nghiệm công khai",
+   "Đạt",
+   ""
+  ],
+  [
+   "TIN_PROXY=1 tự bật chế độ chính thức",
+   "Đạt",
+   ""
+  ],
+  [
+   "Qua mạng (Cloudflare): KHÔNG đăng nhập được bằng mật khẩu thử nghiệm công khai",
+   "Đạt",
+   "Tài khoản này còn mật khẩu thử nghiệm công khai nên không đăng nhập qua mạng được. Trên máy chạy app, mở http://localhost:8080 để đổi mật khẩu, hoặc chạy lệnh: npm run dat-mat-khau -- admin"
+  ],
+  [
+   "Có tiêu đề CF-Connecting-IP cũng bị chặn",
+   "Đạt",
+   ""
+  ],
+  [
+   "Trên chính máy chủ (localhost) vẫn đăng nhập được để đổi mật khẩu",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Chưa đổi mật khẩu thì chưa dùng được chức năng nào (403 phải đổi mật khẩu)",
+   "Đạt",
+   "403"
+  ],
+  [
+   "Không cho đổi sang một mật khẩu thử nghiệm công khai khác",
+   "Đạt",
+   "Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác."
+  ],
+  [
+   "Đổi sang mật khẩu riêng thành công",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Sau khi đổi, đăng nhập qua mạng bình thường",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Admin không đặt lại được mật khẩu bằng mật khẩu thử nghiệm công khai",
+   "Đạt",
+   "Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác."
+  ],
+  [
+   "Admin không tạo được tài khoản mới với mật khẩu thử nghiệm công khai",
+   "Đạt",
+   "Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác."
+  ],
+  [
+   "Đổi mật khẩu: sai mật khẩu hiện tại 5 lần thì tạm khóa (chống dò bằng phiên bị đánh cắp)",
+   "Đạt",
+   "Bạn nhập sai mật khẩu hiện tại nhiều lần. Hãy đợi 10 phút rồi thử lại."
+  ],
+  [
+   "Một máy thử sai 20 lần với nhiều tên khác nhau thì bị chặn 10 phút",
+   "Đạt",
+   "Bạn nhập sai nhiều lần. Hãy đợi 10 phút rồi thử lại."
+  ],
+  [
+   "Máy khác không bị ảnh hưởng",
+   "Đạt",
+   "401"
+  ],
+  [
+   "Có HSTS khi chạy HTTPS qua Cloudflare",
+   "Đạt",
+   "max-age=15552000"
+  ],
+  [
+   "Có COOP và CORP same-origin",
+   "Đạt",
+   ""
+  ],
+  [
+   "Trang web khác nhúng api/khoi-dong.js (dữ liệu học viên) bị chặn",
+   "Đạt",
+   "403"
+  ],
+  [
+   "Chính ứng dụng vẫn nạp được api/khoi-dong.js",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Ghi chú nội bộ của Admin về bài học không gửi xuống máy học viên",
+   "Đạt",
+   ""
+  ],
+  [
+   "Học liệu gửi kèm Cache-Control private (Cloudflare không lưu lại cho người chưa đăng nhập)",
+   "Đạt",
+   "private, max-age=86400"
+  ],
+  [
+   "Chưa đăng nhập vẫn không tải được học liệu",
+   "Đạt",
+   "401"
+  ],
+  [
+   "Mỗi học viên tối đa 20 bài nộp mỗi giờ (chống làm đầy ổ đĩa)",
+   "Đạt",
+   "20 bài nhận, lần 21: 429"
+  ],
+  [
+   "Tệp bài nộp gửi kèm CSP sandbox (không chạy được như trang web)",
+   "Đạt",
+   "default-src 'none'; media-src 'self'; img-src 'self'; sandbox"
+  ]
+ ]
+}

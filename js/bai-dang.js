@@ -22,17 +22,26 @@
     const x = BYMA[r.ma_bai], n = r.noi_dung || {};
     if (!x || V6.BAI[r.ma_bai] || !Array.isArray(n.buoc) || !n.buoc.length) return;
     const p = 'sb-' + r.id + '-';
-    const buoc = n.buoc.map((b, i) => ({ k: 'soan', ten: b.ten, anh: b.anh ? 'api/anh-soan/' + b.anh : '',
-      hd: am(p + 'b' + (i + 1), [b.ten, ...(b.dong || [])].join('. '), 'Bài soạn – bước ' + (i + 1)),
-      dong: (b.dong || []).map((t, j) => ({ t, a: am(p + 'b' + (i + 1) + '-' + (j + 1), t, 'Bài soạn – câu đọc') })) }));
-    const cau_hoi = (n.cau_hoi || []).filter(q => q.cau && (q.dap_an || []).length >= 2).map((q, i) => ({
-      kieu: 'chon', cau: q.cau, opts: q.dap_an.slice(), dap: q.dap_an[q.dung] || q.dap_an[0], a_dap: null,
-      hd: am(p + 'q' + (i + 1), q.cau, 'Bài soạn – câu hỏi ' + (i + 1)) }));
+    /* bản -13: bước có kiểu doc (đọc từng câu), noi (thảo luận, không chấm điểm), tro (trò chơi chọn đáp án); câu hỏi có lời giải */
+    const cau = (q, id) => ({ kieu: 'chon', cau: q.cau, opts: q.dap_an.slice(), dap: q.dap_an[q.dung] || q.dap_an[0],
+      hd: am(id, q.cau, 'Bài soạn – câu hỏi'), a_dap: am(id + '-g', q.giai, 'Bài soạn – lời giải') });
+    const hopLe = q => q && q.cau && (q.dap_an || []).length >= 2;
+    const buoc = n.buoc.map((b, i) => {
+      const k = p + 'b' + (i + 1), hd = am(k, b.hd || [b.ten, ...(b.dong || [])].join('. '), 'Bài soạn – bước ' + (i + 1));
+      if (b.kieu === 'tro') {
+        const vong = (b.cau_hoi || []).filter(hopLe).map((q, j) => cau(q, `${k}-q${j + 1}`));
+        if (vong.length) return { k: 'tro', ten: b.ten, hd, vong };
+      }
+      const dong = (b.dong || []).map((t, j) => ({ t, a: am(k + '-' + (j + 1), t, b.kieu === 'noi' ? 'Bài soạn – câu gợi ý' : 'Bài soạn – câu đọc') }));
+      if (b.kieu === 'noi' && !b.anh) return { k: 'vdtoan', ten: b.ten, hd, y: dong };
+      return { k: 'soan', ten: b.ten, anh: b.anh ? 'api/anh-soan/' + b.anh : '', hd, dong };
+    });
+    const cau_hoi = (n.cau_hoi || []).filter(hopLe).map((q, i) => cau(q, p + 'q' + (i + 1)));
     if (cau_hoi.length) buoc.push({ k: 'kiemtra', ten: 'Luyện tập và tự kiểm tra' });
     V6.BAI[r.ma_bai] = { ma: r.ma_bai, so: x.so_bai, ten: x.ten_hien_thi, mon: x.mon_id, loai: 'soan', soan: true,
       gv: x.trang_hd_gv ? 'tr.' + x.trang_hd_gv : '–', hv: x.trang_hoc_vien ? 'tr.' + x.trang_hoc_vien : '–', phut: n.phut || 15,
       muc_tieu: { chung: n.muc_tieu || [] }, buoc, cau_hoi,
-      ghi_chu: [`Bài soạn trên ứng dụng: ${r.tac_gia || 'không rõ người soạn'} soạn; ${r.nguoi_duyet || 'Admin'} duyệt và đăng ngày ${ngay(r.dang_luc)}.`, ...(n.ghi_chu ? [n.ghi_chu] : [])] };
+      ghi_chu: [`Bài soạn trên ứng dụng: ${r.tac_gia || 'không rõ người soạn'} soạn; ${r.nguoi_duyet || 'Admin'} duyệt và đăng ngày ${ngay(r.dang_luc)}.`, ...String(n.ghi_chu || '').split('\n').filter(Boolean)] };
     window.BLS_BAI_SOAN[r.ma_bai] = r.id;
   });
 })();

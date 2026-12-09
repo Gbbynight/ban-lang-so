@@ -14,50 +14,71 @@ module.exports = function taoSoanBai(o) {
   const { db, GOC, LT, THU_MUC_ANH_SOAN, json, loi, docJSON, docThan, chuoi, ghiNhatKy, guiTep, nhanDangTep, maNgauNhien } = o;
 
   /* mã bài đã có học liệu sẵn trong mã nguồn (đọc từ js/hoc-lieu-*.js) */
+  let V6_GOC = {};
   const CO_SAN = (() => {
     const w = {}, c = { window: w }; vm.createContext(c);
     for (const f of ['js/hoc-lieu-v6.js', 'js/hoc-lieu-v7.js', 'js/hoc-lieu-toan.js', 'js/hoc-lieu-tnxh-k2.js', 'js/hoc-lieu-tnxh.js']) {
       try { vm.runInContext(fs.readFileSync(path.join(GOC, f), 'utf8'), c); } catch (e) { /* thiếu tệp thì bỏ qua */ }
     }
-    return new Set(Object.keys((w.BLS_V6 || {}).BAI || {}));
+    V6_GOC = w.BLS_V6 || {};
+    return new Set(Object.keys(V6_GOC.BAI || {}));
   })();
 
   const TEN_TT = { nhap: 'Nháp', 'cho-duyet': 'Chờ Admin duyệt', 'tra-lai': 'Bị trả lại', 'da-dang': 'Đã đăng', 'da-go': 'Đã gỡ' };
   const loiND = t => Object.assign(new Error(t), { code: 400 });
   const ANH = /^[A-Za-z0-9_-]{16}\.(jpg|png|webp)$/;
+  const DEM_ANH = new Map();
 
-  /* Kiểm tra và làm sạch nội dung bài. dayDu = true khi gửi duyệt hoặc đăng: bắt buộc đủ phần. */
+  /* Kiểm tra và làm sạch nội dung bài. dayDu = true khi gửi duyệt hoặc đăng: bắt buộc đủ phần.
+     Bản -13: mỗi bước có kiểu (doc: đọc từng câu; noi: thảo luận, không chấm điểm; tro: trò chơi có câu hỏi),
+     lời dẫn (hd), câu hỏi có lời giải (giai); ghi chú cho GV dài hơn; nguon: bài soạn tự động từ tài liệu PDF. */
+  const KIEU_BUOC = ['doc', 'noi', 'tro'];
+  function chuanCau(ds, nMax, dayDu, nhan) {
+    const out = (Array.isArray(ds) ? ds : []).slice(0, nMax).map(q => {
+      const da = (Array.isArray(q && q.dap_an) ? q.dap_an : []).map(x => chuoi(x, 80)).slice(0, 4);
+      return { cau: chuoi(q && q.cau, 200), dap_an: da, dung: Math.max(0, Math.min(3, Math.round(+(q && q.dung)) || 0)), giai: chuoi(q && q.giai, 200) };
+    }).filter(q => q.cau || q.dap_an.some(Boolean));
+    out.forEach((q, i) => {
+      const dung = q.dap_an[q.dung];
+      q.dap_an = q.dap_an.filter(Boolean);
+      q.dung = Math.max(0, q.dap_an.indexOf(dung));
+      if (!q.giai) delete q.giai;
+      if (dayDu) {
+        if (!q.cau) throw loiND(`${nhan} ${i + 1}: hãy nhập câu hỏi.`);
+        if (q.dap_an.length < 2) throw loiND(`${nhan} ${i + 1}: cần ít nhất 2 phương án trả lời.`);
+        if (new Set(q.dap_an).size !== q.dap_an.length) throw loiND(`${nhan} ${i + 1}: có hai phương án giống nhau.`);
+        if (!dung) throw loiND(`${nhan} ${i + 1}: hãy chọn đáp án đúng.`);
+      }
+    });
+    return out;
+  }
   function chuanHoa(nd, dayDu) {
     if (!nd || typeof nd !== 'object' || Array.isArray(nd)) throw loiND('Nội dung bài không hợp lệ.');
     const dong = (v, max, nMax) => (Array.isArray(v) ? v : String(v || '').split('\n')).map(x => chuoi(x, max)).filter(Boolean).slice(0, nMax);
     const out = {
       phut: Math.min(60, Math.max(5, Math.round(+nd.phut) || 15)),
       muc_tieu: dong(nd.muc_tieu, 200, 6),
-      buoc: (Array.isArray(nd.buoc) ? nd.buoc : []).slice(0, 12).map(b => ({
-        ten: chuoi(b && b.ten, 120), dong: dong(b && b.dong, 300, 12), anh: ANH.test(String(b && b.anh)) ? b.anh : ''
-      })).filter(b => b.ten || b.dong.length || b.anh),
-      cau_hoi: (Array.isArray(nd.cau_hoi) ? nd.cau_hoi : []).slice(0, 12).map(q => {
-        const da = (Array.isArray(q && q.dap_an) ? q.dap_an : []).map(x => chuoi(x, 80)).slice(0, 4);
-        return { cau: chuoi(q && q.cau, 200), dap_an: da, dung: Math.max(0, Math.min(3, Math.round(+(q && q.dung)) || 0)) };
-      }).filter(q => q.cau || q.dap_an.some(Boolean)),
-      ghi_chu: chuoi(nd.ghi_chu, 300)
+      buoc: (Array.isArray(nd.buoc) ? nd.buoc : []).slice(0, 16).map((b, i) => {
+        const kieu = KIEU_BUOC.includes(b && b.kieu) ? b.kieu : 'doc';
+        const x = { kieu, ten: chuoi(b && b.ten, 120), hd: chuoi(b && b.hd, 300), dong: dong(b && b.dong, 300, 12), anh: ANH.test(String(b && b.anh)) ? b.anh : '' };
+        if (kieu === 'tro') x.cau_hoi = chuanCau(b && b.cau_hoi, 6, dayDu, `Bước ${i + 1}, câu`);
+        if (!x.hd) delete x.hd;
+        return x;
+      }).filter(b => b.ten || b.dong.length || b.anh || (b.cau_hoi || []).length),
+      cau_hoi: chuanCau(nd.cau_hoi, 12, dayDu, 'Câu hỏi'),
+      ghi_chu: chuoi(nd.ghi_chu, 1500)
     };
+    if (nd.nguon && typeof nd.nguon === 'object') {
+      const n = { tai_lieu: chuoi(nd.nguon.tai_lieu, 160), trang: chuoi(nd.nguon.trang, 40), mo_hinh: chuoi(nd.nguon.mo_hinh, 60), luc: chuoi(nd.nguon.luc, 30) };
+      if (n.tai_lieu) out.nguon = n;
+    }
     out.buoc.forEach((b, i) => { if (!b.ten) b.ten = 'Bước ' + (i + 1); });
-    out.cau_hoi.forEach((q, i) => {
-      const dung = q.dap_an[q.dung];
-      q.dap_an = q.dap_an.filter(Boolean);
-      q.dung = Math.max(0, q.dap_an.indexOf(dung));
-      if (dayDu) {
-        if (!q.cau) throw loiND(`Câu hỏi ${i + 1}: hãy nhập câu hỏi.`);
-        if (q.dap_an.length < 2) throw loiND(`Câu hỏi ${i + 1}: cần ít nhất 2 phương án trả lời.`);
-        if (new Set(q.dap_an).size !== q.dap_an.length) throw loiND(`Câu hỏi ${i + 1}: có hai phương án giống nhau.`);
-        if (!dung) throw loiND(`Câu hỏi ${i + 1}: hãy chọn đáp án đúng.`);
-      }
-    });
     if (dayDu) {
       if (!out.buoc.length) throw loiND('Bài cần ít nhất 1 bước học.');
-      const rong = out.buoc.findIndex(b => !b.dong.length);
-      if (rong >= 0) throw loiND(`Bước ${rong + 1}: hãy nhập nội dung.`);
+      out.buoc.forEach((b, i) => {
+        if (b.kieu === 'tro') { if (!b.cau_hoi.length) throw loiND(`Bước ${i + 1} là trò chơi: cần ít nhất 1 câu hỏi.`); }
+        else if (!b.dong.length) throw loiND(`Bước ${i + 1}: hãy nhập nội dung.`);
+      });
       if (out.cau_hoi.length < 2) throw loiND('Bài cần ít nhất 2 câu hỏi luyện tập.');
     }
     return out;
@@ -99,6 +120,7 @@ module.exports = function taoSoanBai(o) {
     if (k && (m === 'GET' || m === 'HEAD')) {
       if (!ANH.test(k[1])) { loi(res, 404, 'Không tìm thấy ảnh.'); return true; }
       const ext = k[1].split('.').pop();
+      res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
       guiTep(req, res, path.join(THU_MUC_ANH_SOAN, k[1]), { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[ext], 'private, max-age=86400');
       return true;
     }
@@ -140,6 +162,10 @@ module.exports = function taoSoanBai(o) {
       return true;
     }
     if (p === '/api/soan/anh' && m === 'POST') {
+      /* chống làm đầy ổ đĩa: mỗi người tối đa 60 ảnh mỗi giờ */
+      const now = Date.now(), dem = (DEM_ANH.get(nd.id) || []).filter(t => now - t < 3600e3);
+      if (dem.length >= 60) { loi(res, 429, 'Bạn đã tải nhiều ảnh trong một giờ. Hãy đợi một lát rồi thử lại.'); return true; }
+      dem.push(now); DEM_ANH.set(nd.id, dem);
       let buf; try { buf = await docThan(req, 3 * 1024 * 1024); } catch (e) { loi(res, 413, 'Ảnh quá lớn. Tối đa 3 MB.'); return true; }
       const kieu = buf.length > 64 && nhanDangTep(buf, 'anh-viet');
       const duoi = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' }[kieu];
@@ -207,5 +233,5 @@ module.exports = function taoSoanBai(o) {
     loi(res, 404, 'Không có chức năng này.'); return true;
   }
 
-  return { xuLy, CO_SAN, demChoDuyet: () => db.prepare("SELECT COUNT(*) AS n FROM bai_soan WHERE trang_thai = 'cho-duyet'").get().n };
+  return { xuLy, CO_SAN, V6_GOC, chuanHoa, kiemMaBai, lay, demChoDuyet: () => db.prepare("SELECT COUNT(*) AS n FROM bai_soan WHERE trang_thai = 'cho-duyet'").get().n };
 };

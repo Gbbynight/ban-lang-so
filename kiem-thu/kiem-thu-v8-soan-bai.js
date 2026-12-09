@@ -71,11 +71,11 @@ function khach() {
     await pg.click('[data-sbf="them-buoc"]');
     await pg.fill('#sbt-1', 'Việc nhà');
     await pg.fill('#sbd-1', 'Em giúp mẹ quét nhà, rửa bát.');
-    await pg.fill('#sbq-0', 'Ai là người sinh ra bố em?');
-    const da0 = await pg.$$('.sb-cau[data-i="0"] .sb-da'); await da0[0].fill('Ông bà nội'); await da0[1].fill('Anh trai'); await da0[2].fill('Em gái');
-    await pg.fill('#sbq-1', 'Mọi người trong gia đình đối xử với nhau thế nào?');
-    const da1 = await pg.$$('.sb-cau[data-i="1"] .sb-da'); await da1[0].fill('Cãi nhau'); await da1[1].fill('Yêu thương nhau');
-    await pg.check('#sbr-1-1');
+    await pg.fill('#sbq-q-0', 'Ai là người sinh ra bố em?');
+    const da0 = await pg.$$('.sb-cac-cau > .sb-cau[data-i="0"] .sb-da'); await da0[0].fill('Ông bà nội'); await da0[1].fill('Anh trai'); await da0[2].fill('Em gái');
+    await pg.fill('#sbq-q-1', 'Mọi người trong gia đình đối xử với nhau thế nào?');
+    const da1 = await pg.$$('.sb-cac-cau > .sb-cau[data-i="1"] .sb-da'); await da1[0].fill('Cãi nhau'); await da1[1].fill('Yêu thương nhau');
+    await pg.check('#sbr-q-1-1');
     await pg.click('[data-sbf="xem"]'); await pg.waitForTimeout(200);
     rec('Xem trước bài khi đang soạn', /Gia đình em/.test(await pg.textContent('.sb-xem')) && /✓ Yêu thương nhau/.test(await pg.textContent('.sb-xem')));
     await pg.screenshot({ path: path.join(SHOT, 'soan-1-xem-truoc.png'), fullPage: true });
@@ -106,8 +106,8 @@ function khach() {
     /* ---- giáo viên sửa, gửi lại ---- */
     await pg.click('[data-sbloc="tra-lai"]'); await pg.waitForSelector(`[data-sb="sua"][data-id="${id}"]`);
     rec('Giáo viên thấy nhận xét của Admin', /ông bà/.test(await pg.textContent('[data-sb-ds]')));
-    await pg.click(`[data-sb="sua"][data-id="${id}"]`); await pg.waitForSelector('#sbq-0');
-    await pg.fill('#sbq-0', 'Bố của bố em gọi là gì?'); const d2 = await pg.$$('.sb-cau[data-i="0"] .sb-da'); await d2[0].fill('Ông nội');
+    await pg.click(`[data-sb="sua"][data-id="${id}"]`); await pg.waitForSelector('#sbq-q-0');
+    await pg.fill('#sbq-q-0', 'Bố của bố em gọi là gì?'); const d2 = await pg.$$('.sb-cac-cau > .sb-cau[data-i="0"] .sb-da'); await d2[0].fill('Ông nội');
     await pg.click('[data-sbf="luu-gui"]'); await pg.waitForTimeout(700);
     rec('Giáo viên sửa và gửi lại', (await gv.f('GET', `/api/soan/${id}`)).j.bai.trang_thai === 'cho-duyet');
 

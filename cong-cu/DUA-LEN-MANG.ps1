@@ -70,6 +70,7 @@ if (-not (Test-Path $db)) {
 # 4. Chạy máy chủ (cửa sổ riêng)
 $env:CHE_DO = 'chinh-thuc'
 $env:TIN_PROXY = '1'
+$env:BLS_HOST = '127.0.0.1'   # chỉ nhận kết nối từ cloudflared trên chính máy này, máy khác trong mạng LAN không vào thẳng được
 $env:PORT = '8080'
 $may = Start-Process -FilePath $node -ArgumentList '--no-warnings', 'may-chu\server.js' -WorkingDirectory $goc -PassThru -WindowStyle Minimized
 Remove-Item Env:MK_ADMIN, Env:MK_GIAOVIEN, Env:MK_HOCVIEN -ErrorAction SilentlyContinue
@@ -79,7 +80,7 @@ if ($may.HasExited) { Bao 'Máy chủ không chạy được (có thể cổng 8
 # 5. Mở đường link công khai
 $log = Join-Path $cc 'cloudflared.log'
 if (Test-Path $log) { Remove-Item $log -Force }
-$ham = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://localhost:8080', '--logfile', "`"$log`"" -PassThru -WindowStyle Hidden
+$ham = Start-Process -FilePath $cf -ArgumentList 'tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8080', '--logfile', "`"$log`"" -PassThru -WindowStyle Hidden
 $link = $null
 for ($i = 0; $i -lt 60 -and -not $link; $i++) {
   Start-Sleep -Seconds 1

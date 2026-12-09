@@ -7,20 +7,24 @@
      PORT=8080               cổng chạy
      CHE_DO=chinh-thuc       bắt buộc đổi mật khẩu thử nghiệm trước khi làm việc khác
      DU_LIEU=/duong/dan      thư mục chứa CSDL và tệp học viên nộp (mặc định may-chu/du-lieu)
-     TIN_PROXY=1             khi chạy sau proxy/HTTPS (Render, Railway, Nginx) để lấy đúng IP và bật cookie Secure
+     TIN_PROXY=1             khi chạy sau proxy/HTTPS (Cloudflare, Render, Nginx) để lấy đúng IP và bật cookie Secure.
+                             Bật TIN_PROXY tức là app đã ra mạng: tự áp dụng luôn chế độ chính thức.
+     BLS_HOST=127.0.0.1      chỉ nhận kết nối từ chính máy này (DUA-LEN-MANG đặt sẵn khi chạy qua Cloudflare Tunnel)
      MK_ADMIN, MK_GIAOVIEN, MK_HOCVIEN   mật khẩu riêng cho 3 tài khoản ở lần chạy đầu */
 'use strict';
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { db, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH } = require('./csdl');
+const { db, THU_MUC, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH, laMatKhauThuNghiem, laMatKhauCongKhai } = require('./csdl');
 const bm = require('./bao-mat');
 
 const GOC = path.resolve(__dirname, '..');
 const PORT = +process.env.PORT || 8080;
-const CHINH_THUC = process.env.CHE_DO === 'chinh-thuc';
 const TIN_PROXY = process.env.TIN_PROXY === '1';
+/* Rà soát bảo mật 10/12/2026: chạy sau proxy (Cloudflare Tunnel, Docker…) nghĩa là app đã ra Internet → luôn chế độ chính thức */
+const CHINH_THUC = process.env.CHE_DO === 'chinh-thuc' || TIN_PROXY;
+const HOST = process.env.BLS_HOST || undefined;
 const COOKIE = 'bls_phien';
 const VAI_TRO = { admin: 'Quản trị viên', giaovien: 'Giáo viên', hocvien: 'Học viên' };
 const TRANG_CHU = { admin: '/quan-tri.html', giaovien: '/giao-vien.html', hocvien: '/index.html' };
@@ -45,12 +49,15 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
   "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; " +
   "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'";
 
-function dauBaoMat(res) {
+function dauBaoMat(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Content-Security-Policy', CSP);
-  res.setHeader('Permissions-Policy', 'microphone=(self), camera=(self), geolocation=()');
+  res.setHeader('Permissions-Policy', 'microphone=(self), camera=(self), geolocation=(), payment=(), usb=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');   /* trang khác không nhúng được ảnh, ghi âm, học liệu */
+  if (laHTTPS(req)) res.setHeader('Strict-Transport-Security', 'max-age=15552000');
 }
 
 /* Gửi tệp, hỗ trợ Range (Safari cần khi phát âm thanh) */
@@ -102,6 +109,9 @@ const chuoi = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 /* Sau proxy (Cloudflare, Nginx, Render…): lấy địa chỉ CUỐI trong X-Forwarded-For – do proxy gần nhất thêm vào, máy khách không giả được
    (địa chỉ đầu tiên có thể do chính máy khách tự ghi để lách giới hạn số lần đăng nhập, đăng ký). */
 const ipCua = req => (TIN_PROXY && String(req.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean).pop()) || req.socket.remoteAddress || '';
+/* yêu cầu đi qua proxy/Cloudflare, hoặc từ máy khác: coi là "từ xa" */
+const tuXa = req => !!(req.headers['x-forwarded-for'] || req.headers['cf-connecting-ip'] || req.headers['x-real-ip'] || req.headers['forwarded'])
+  || !/^(127\.|::1$|::ffff:127\.)/.test(req.socket.remoteAddress || '');
 const laHTTPS = req => !!req.socket.encrypted || (TIN_PROXY && req.headers['x-forwarded-proto'] === 'https');
 
 function ghiNhatKy(nd, hanhDong, chiTiet, req) {
@@ -130,10 +140,13 @@ const congKhai = u => ({ id: u.id, ten_dang_nhap: u.ten_dang_nhap, ho_ten: u.ho_
 /* ---------- chống dò mật khẩu: 5 lần sai trong 10 phút thì khóa tạm 10 phút ---------- */
 const SAI = new Map();
 function biChan(khoa) { const x = SAI.get(khoa); return x && x.den > Date.now() ? Math.ceil((x.den - Date.now()) / 60000) : 0; }
-function ghiSai(khoa) {
+function ghiSai(khoa, gioiHan) {
   const now = Date.now(); let x = SAI.get(khoa);
   if (!x || now - x.dau > 10 * 60000) x = { n: 0, dau: now, den: 0 };
-  x.n++; if (x.n >= 5) x.den = now + 10 * 60000; SAI.set(khoa, x);
+  x.n++; if (x.n >= (gioiHan || 5)) x.den = now + 10 * 60000;
+  SAI.delete(khoa); SAI.set(khoa, x);
+  /* chống làm đầy bộ nhớ bằng hàng loạt tên đăng nhập giả: giữ tối đa 20 000 mục, bỏ mục cũ nhất */
+  if (SAI.size > 20000) for (const k of SAI.keys()) { SAI.delete(k); if (SAI.size <= 15000) break; }
 }
 setInterval(() => { const now = Date.now(); for (const [k, x] of SAI) if (now - x.dau > 30 * 60000 && x.den < now) SAI.delete(k);
   db.prepare('DELETE FROM phien WHERE het_han < ?').run(now); }, 10 * 60000).unref();
@@ -162,6 +175,8 @@ const DUOI = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp',
 
 /* ---------- soạn và đăng bài trên ứng dụng (may-chu/soan-bai.js) ---------- */
 const SB = require('./soan-bai')({ db, GOC, LT, THU_MUC_ANH_SOAN, json, loi, docJSON, docThan, chuoi, ghiNhatKy, guiTep, nhanDangTep, maNgauNhien: bm.maNgauNhien });
+/* bản -13: Admin tự soạn bài từ tài liệu PDF bằng Gemini (may-chu/soan-ai.js) */
+const AI = require('./soan-ai')({ db, THU_MUC, GOC, LT, SB, json, loi, docJSON, docThan, chuoi, ghiNhatKy, maNgauNhien: bm.maNgauNhien });
 
 /* ---------- dữ liệu bài nộp ---------- */
 const SQL_BAI_NOP = `SELECT b.id, b.hoc_vien_id, h.ho_ten AS hoc_vien, h.ten_dang_nhap AS hv_ten_dn, b.ma_bai, b.loai, b.ghi_chu, b.kieu_tep, b.co_tep,
@@ -192,6 +207,8 @@ function luuTienDo(nd, s) {
   const txt = JSON.stringify(s);
   db.prepare(`INSERT INTO tien_do(nguoi_dung_id, du_lieu, sua_luc) VALUES (?, ?, datetime('now'))
               ON CONFLICT(nguoi_dung_id) DO UPDATE SET du_lieu = excluded.du_lieu, sua_luc = excluded.sua_luc`).run(nd.id, txt);
+  /* chống làm phình CSDL: mỗi tài khoản tối đa 5 000 dòng kết quả */
+  if (db.prepare('SELECT COUNT(*) AS n FROM ket_qua WHERE nguoi_dung_id = ?').get(nd.id).n >= 5000) return;
   const them = db.prepare('INSERT OR IGNORE INTO ket_qua(nguoi_dung_id, loai, ma_bai, dung, tong, khoa) VALUES (?, ?, ?, ?, ?, ?)');
   const done = s.done && typeof s.done === 'object' ? s.done : {};
   for (const ma of Object.keys(done).slice(0, 500)) them.run(nd.id, 'hoan-thanh', chuoi(ma, 40), null, null, 'xong|' + chuoi(ma, 40));
@@ -215,7 +232,8 @@ function tomTatTienDo(uid) {
 /* ---------- khởi động cho ứng dụng học (index.html nạp tệp này trước app.js) ---------- */
 function khoiDongJS(nd) {
   const td = db.prepare('SELECT du_lieu FROM tien_do WHERE nguoi_dung_id = ?').get(nd.id);
-  const nd2 = {}; db.prepare("SELECT ma_bai, ten_hien_thi, trang_thai, ghi_chu FROM noi_dung_bai").all().forEach(r => { nd2[r.ma_bai] = r; });
+  /* không gửi ghi chú nội bộ của Admin cho học viên */
+  const nd2 = {}; db.prepare("SELECT ma_bai, ten_hien_thi, trang_thai FROM noi_dung_bai").all().forEach(r => { nd2[r.ma_bai] = r; });
   const cd = caiDat();
   const data = { nguoi_dung: congKhai(nd), tien_do: td ? JSON.parse(td.du_lieu) : null, noi_dung: nd2,
     cai_dat: { ten_don_vi: cd.ten_don_vi, cho_phep_nop_bai: cd.cho_phep_nop_bai === '1', ghi_am_mb: +cd.dung_luong_ghi_am_mb, anh_mb: +cd.dung_luong_anh_mb },
@@ -232,12 +250,20 @@ async function api(req, res, url, nd) {
   if (p === '/api/dang-nhap' && m === 'POST') {
     const b = await docJSON(req);
     const ten = chuoi(b.ten_dang_nhap, 60).toLowerCase(), mk = String(b.mat_khau || '').slice(0, 200), ip = ipCua(req);
-    const cho = Math.max(biChan('ip|' + ip + '|' + ten), biChan('tk|' + ten));
+    /* chặn theo tài khoản (5 lần), theo máy + tài khoản (5 lần) và theo máy cho mọi tài khoản (20 lần: chống dò nhiều tên cùng lúc) */
+    const cho = Math.max(biChan('ip|' + ip + '|' + ten), biChan('tk|' + ten), biChan('ipall|' + ip));
     if (cho) return loi(res, 429, `Bạn nhập sai nhiều lần. Hãy đợi ${cho} phút rồi thử lại.`);
     const u = db.prepare('SELECT * FROM nguoi_dung WHERE ten_dang_nhap = ?').get(ten);
     const dung = bm.kiemTraMatKhau(mk, u ? u.mat_khau_bam : bm.BAM_GIA) && !!u;
-    if (!dung) { ghiSai('ip|' + ip + '|' + ten); ghiSai('tk|' + ten); ghiNhatKy(null, 'dang-nhap-sai', 'Tên: ' + ten, req);
+    if (!dung) { ghiSai('ip|' + ip + '|' + ten); ghiSai('tk|' + ten); ghiSai('ipall|' + ip, 20); ghiNhatKy(null, 'dang-nhap-sai', 'Tên: ' + ten, req);
       return loi(res, 401, 'Tên đăng nhập hoặc mật khẩu chưa đúng. Hãy thử lại.'); }
+    /* Mật khẩu thử nghiệm ghi công khai trong README: ai cũng biết. Nếu app đã ra mạng mà tài khoản còn mật khẩu này,
+       người lạ đăng nhập rồi tự "đổi mật khẩu" là chiếm luôn tài khoản. Nên chỉ cho đăng nhập bằng mật khẩu thử nghiệm
+       trên CHÍNH máy chủ (http://localhost), không qua đường link Cloudflare. */
+    if (laMatKhauThuNghiem(u) && tuXa(req)) {
+      ghiNhatKy(u, 'chan-mat-khau-thu-nghiem', 'Đăng nhập từ xa bằng mật khẩu thử nghiệm công khai', req);
+      return loi(res, 403, 'Tài khoản này còn mật khẩu thử nghiệm công khai nên không đăng nhập qua mạng được. Trên máy chạy app, mở http://localhost:8080 để đổi mật khẩu, hoặc chạy lệnh: npm run dat-mat-khau -- ' + ten);
+    }
     if (u.bi_khoa) { ghiNhatKy(u, 'dang-nhap-bi-khoa', '', req); return loi(res, 403, 'Tài khoản này đang bị khóa. Hãy liên hệ quản trị viên.'); }
     if (u.cho_duyet) { ghiNhatKy(u, 'dang-nhap-cho-duyet', '', req); return loi(res, 403, 'Tài khoản đang chờ quản trị viên duyệt. Khi được duyệt, bạn đăng nhập lại bằng mật khẩu đã đặt.', { cho_duyet: true }); }
     SAI.delete('ip|' + ip + '|' + ten); SAI.delete('tk|' + ten);
@@ -257,14 +283,17 @@ async function api(req, res, url, nd) {
     if (cd.cho_phep_dang_ky !== '1') return loi(res, 403, 'Hiện chưa nhận đăng ký mới. Hãy nhờ giáo viên hoặc quản trị viên tạo tài khoản.');
     const b = await docJSON(req), ip = ipCua(req);
     if (chuoi(b.trang_web, 200)) return json(res, 201, { ok: true });   /* ô bẫy máy tự điền: bỏ qua, không báo lỗi */
-    const cho = biChan('dk|' + ip);
+    const cho = Math.max(biChan('dk|' + ip), biChan('dkthu|' + ip));
     if (cho) return loi(res, 429, `Máy này vừa đăng ký nhiều lần. Hãy đợi ${cho} phút rồi thử lại.`);
     const ten = chuoi(b.ten_dang_nhap, 40).toLowerCase(), ho = chuoi(b.ho_ten, 80);
     if (!ho) return loi(res, 400, 'Hãy nhập họ và tên.');
     if (!/^[a-z0-9._-]{3,40}$/.test(ten)) return loi(res, 400, 'Tên đăng nhập 3–40 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch ngang. Ví dụ: nguyenvana');
     const l = bm.loiMatKhau(b.mat_khau); if (l) return loi(res, 400, l);
     if (b.mat_khau_2 !== undefined && String(b.mat_khau_2) !== String(b.mat_khau)) return loi(res, 400, 'Hai lần nhập mật khẩu chưa giống nhau.');
-    if (db.prepare('SELECT 1 FROM nguoi_dung WHERE ten_dang_nhap = ?').get(ten)) return loi(res, 409, 'Tên đăng nhập này đã có người dùng. Hãy chọn tên khác, ví dụ thêm số vào cuối.');
+    if (db.prepare('SELECT 1 FROM nguoi_dung WHERE ten_dang_nhap = ?').get(ten)) {
+      ghiSai('dkthu|' + ip, 30);   /* chống dò danh sách tên đăng nhập */
+      return loi(res, 409, 'Tên đăng nhập này đã có người dùng. Hãy chọn tên khác, ví dụ thêm số vào cuối.');
+    }
     if (db.prepare('SELECT COUNT(*) AS n FROM nguoi_dung WHERE cho_duyet = 1').get().n >= 300) return loi(res, 503, 'Đang có nhiều đăng ký chờ duyệt. Hãy thử lại sau hoặc nhờ giáo viên tạo tài khoản.');
     const gc = chuoi(b.ghi_chu, 200);
     db.prepare(`INSERT INTO nguoi_dung(ten_dang_nhap, ho_ten, vai_tro, mat_khau_bam, phai_doi_mk, cho_duyet, tu_dang_ky, ghi_chu) VALUES (?, ?, 'hocvien', ?, 0, 1, 1, ?)`)
@@ -283,9 +312,12 @@ async function api(req, res, url, nd) {
   if (p === '/api/toi' && m === 'GET') return json(res, 200, { nguoi_dung: congKhai(nd), che_do: CHINH_THUC ? 'chinh-thuc' : 'thu-nghiem' });
   if (p === '/api/doi-mat-khau' && m === 'POST') {
     const b = await docJSON(req);
-    if (!bm.kiemTraMatKhau(String(b.mat_khau_cu || ''), nd.mat_khau_bam)) return loi(res, 400, 'Mật khẩu hiện tại chưa đúng.');
+    const choMk = biChan('doimk|' + nd.id);
+    if (choMk) return loi(res, 429, `Bạn nhập sai mật khẩu hiện tại nhiều lần. Hãy đợi ${choMk} phút rồi thử lại.`);
+    if (!bm.kiemTraMatKhau(String(b.mat_khau_cu || ''), nd.mat_khau_bam)) { ghiSai('doimk|' + nd.id); ghiNhatKy(nd, 'doi-mat-khau-sai', '', req); return loi(res, 400, 'Mật khẩu hiện tại chưa đúng.'); }
     const l = bm.loiMatKhau(b.mat_khau_moi); if (l) return loi(res, 400, l);
     if (String(b.mat_khau_moi) === String(b.mat_khau_cu)) return loi(res, 400, 'Mật khẩu mới phải khác mật khẩu cũ.');
+    if (laMatKhauCongKhai(b.mat_khau_moi)) return loi(res, 400, 'Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác.');
     db.prepare("UPDATE nguoi_dung SET mat_khau_bam = ?, phai_doi_mk = 0, sua_luc = datetime('now') WHERE id = ?").run(bm.bamMatKhau(b.mat_khau_moi), nd.id);
     const t = docCookie(req)[COOKIE];
     db.prepare('DELETE FROM phien WHERE nguoi_dung_id = ? AND ma_bam <> ?').run(nd.id, bm.bamMaPhien(t || '')); /* đăng xuất các máy khác */
@@ -308,6 +340,7 @@ async function api(req, res, url, nd) {
     const b = db.prepare('SELECT * FROM bai_nop WHERE id = ?').get(+k[1]);
     if (!duocXemBaiNop(nd, b)) { ghiNhatKy(nd, 'tu-choi-xem-tep', `Bài nộp #${k[1]}`, req); return loi(res, 404, 'Không tìm thấy tệp hoặc bạn không có quyền xem.'); }
     res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; media-src 'self'; img-src 'self'; sandbox");
     return guiTep(req, res, path.join(THU_MUC_TEP, path.basename(b.ten_tep)), b.kieu_tep, 'private, no-store');
   }
 
@@ -329,6 +362,12 @@ async function api(req, res, url, nd) {
       const maBai = chuoi(url.searchParams.get('ma_bai'), 40), loai = url.searchParams.get('loai');
       if (!LT.has(maBai)) return loi(res, 400, 'Hãy chọn bài học.');
       if (!['ghi-am', 'anh-viet'].includes(loai)) return loi(res, 400, 'Loại bài nộp không hợp lệ.');
+      /* chống làm đầy ổ đĩa: mỗi học viên tối đa 20 bài nộp mỗi giờ và 100 bài đang chờ duyệt */
+      const dem = (sql) => db.prepare(sql).get(nd.id).n;
+      if (dem("SELECT COUNT(*) AS n FROM bai_nop WHERE hoc_vien_id = ? AND nop_luc >= datetime('now','-1 hour')") >= 20)
+        return loi(res, 429, 'Bạn đã nộp nhiều bài trong một giờ. Hãy nghỉ một lát rồi nộp tiếp.');
+      if (dem("SELECT COUNT(*) AS n FROM bai_nop WHERE hoc_vien_id = ? AND trang_thai = 'cho-duyet'") >= 100)
+        return loi(res, 429, 'Bạn đang có nhiều bài chờ giáo viên xem. Hãy đợi giáo viên duyệt bớt rồi nộp tiếp.');
       const mb = loai === 'ghi-am' ? +cd.dung_luong_ghi_am_mb || 10 : +cd.dung_luong_anh_mb || 8;
       let buf; try { buf = await docThan(req, mb * 1024 * 1024); } catch (e) { return loi(res, 413, `Tệp quá lớn. Tối đa ${mb} MB.`); }
       if (buf.length < 64) return loi(res, 400, 'Tệp trống hoặc bị lỗi. Hãy ghi âm hoặc chụp ảnh lại.');
@@ -376,6 +415,7 @@ async function api(req, res, url, nd) {
   /* --- quản trị: chỉ admin --- */
   if (p.startsWith('/api/qt/')) {
     if (nd.vai_tro !== 'admin') { ghiNhatKy(nd, 'tu-choi-truy-cap', p, req); return loi(res, 403, 'Chỉ quản trị viên được dùng chức năng này.'); }
+    if (await AI.xuLy(req, res, url, nd)) return;
     return quanTri(req, res, url, nd);
   }
   return loi(res, 404, 'Không có chức năng này.');
@@ -419,6 +459,7 @@ async function quanTri(req, res, url, nd) {
     if (!ho) return loi(res, 400, 'Hãy nhập họ và tên.');
     if (!VAI_TRO[vt]) return loi(res, 400, 'Hãy chọn vai trò.');
     const l = bm.loiMatKhau(b.mat_khau); if (l) return loi(res, 400, l);
+    if (laMatKhauCongKhai(b.mat_khau)) return loi(res, 400, 'Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác.');
     if (db.prepare('SELECT 1 FROM nguoi_dung WHERE ten_dang_nhap = ?').get(ten)) return loi(res, 409, 'Tên đăng nhập này đã có người dùng.');
     const id = Number(db.prepare('INSERT INTO nguoi_dung(ten_dang_nhap, ho_ten, vai_tro, mat_khau_bam, phai_doi_mk, ghi_chu) VALUES (?, ?, ?, ?, ?, ?)')
       .run(ten, ho, vt, bm.bamMatKhau(b.mat_khau), b.phai_doi_mk === false ? 0 : 1, chuoi(b.ghi_chu, 200)).lastInsertRowid);
@@ -478,6 +519,7 @@ async function quanTri(req, res, url, nd) {
     }
     if (k[2] === 'dat-lai-mat-khau' && m === 'POST') {
       const b = await docJSON(req); const l = bm.loiMatKhau(b.mat_khau_moi); if (l) return loi(res, 400, l);
+      if (laMatKhauCongKhai(b.mat_khau_moi)) return loi(res, 400, 'Mật khẩu này đã ghi công khai trong tài liệu. Hãy chọn mật khẩu khác.');
       db.prepare("UPDATE nguoi_dung SET mat_khau_bam = ?, phai_doi_mk = 1, sua_luc = datetime('now') WHERE id = ?").run(bm.bamMatKhau(b.mat_khau_moi), id);
       if (u.id !== nd.id) db.prepare('DELETE FROM phien WHERE nguoi_dung_id = ?').run(id);
       ghiNhatKy(nd, 'dat-lai-mat-khau', u.ten_dang_nhap, req);
@@ -551,7 +593,7 @@ async function quanTri(req, res, url, nd) {
 const laDieuHuong = req => req.headers['sec-fetch-mode'] === 'navigate' || (!req.headers['sec-fetch-mode'] && /text\/html/.test(req.headers.accept || ''));
 
 const may = http.createServer(async (req, res) => {
-  dauBaoMat(res);
+  dauBaoMat(req, res);
   let url;
   try { url = new URL(req.url, 'http://x'); } catch (e) { return loi(res, 400, 'Đường dẫn không hợp lệ.'); }
   try {
@@ -559,6 +601,8 @@ const may = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) {
       /* chống giả mạo yêu cầu từ trang khác: mọi thao tác ghi phải có tiêu đề X-BLS */
       if (!['GET', 'HEAD'].includes(req.method) && req.headers['x-bls'] !== '1') return loi(res, 403, 'Yêu cầu không hợp lệ.');
+      /* trang web khác không được đọc API (kể cả api/khoi-dong.js có tiến độ, tên học viên) */
+      if (req.headers['sec-fetch-site'] === 'cross-site') return loi(res, 403, 'Yêu cầu không hợp lệ.');
       return await api(req, res, url, nd);
     }
     if (!['GET', 'HEAD'].includes(req.method)) return loi(res, 405, 'Không hỗ trợ.');
@@ -580,7 +624,8 @@ const may = http.createServer(async (req, res) => {
     const file = path.join(GOC, rel);
     if (!file.startsWith(GOC + path.sep)) return loi(res, 404, 'Không tìm thấy.');
     const ext = path.extname(rel).toLowerCase();
-    const cache = /\.(html|js|css|webmanifest)$/.test(rel) ? 'no-cache' : 'public, max-age=86400';
+    /* 'private': Cloudflare và proxy dọc đường không được lưu học liệu (nếu lưu thì người chưa đăng nhập cũng tải được) */
+    const cache = /\.(html|js|css|webmanifest)$/.test(rel) ? 'private, no-cache' : 'private, max-age=86400';
     return guiTep(req, res, file, KIEU[ext] || 'application/octet-stream', rel.endsWith('.html') ? 'no-store' : cache);
   } catch (e) {
     if (e && e.code && +e.code >= 400 && +e.code < 500) return loi(res, +e.code, e.message === 'qua-lon' ? 'Dữ liệu quá lớn.' : e.message);
@@ -591,8 +636,12 @@ const may = http.createServer(async (req, res) => {
 
 if (khoiTaoTaiKhoan()) console.log('Đã tạo 3 tài khoản thử nghiệm: admin, giaovien, user.');
 const conMkThu = db.prepare('SELECT ten_dang_nhap FROM nguoi_dung WHERE phai_doi_mk = 1').all().map(r => r.ten_dang_nhap);
-may.listen(PORT, () => {
+const conMkCongKhai = db.prepare('SELECT * FROM nguoi_dung').all().filter(laMatKhauThuNghiem).map(r => r.ten_dang_nhap);
+may.requestTimeout = 120000; may.headersTimeout = 30000;   /* cắt kết nối treo (chống chiếm máy chủ bằng kết nối chậm) */
+may.listen(PORT, HOST, () => {
   console.log(`Bản Làng Số V8 đang chạy: http://localhost:${PORT}  (chế độ ${CHINH_THUC ? 'CHÍNH THỨC' : 'THỬ NGHIỆM'})`);
+  if (conMkCongKhai.length) console.log(`CẢNH BÁO: ${conMkCongKhai.join(', ')} còn mật khẩu thử nghiệm công khai. Qua mạng sẽ KHÔNG đăng nhập được; ` +
+    'hãy đổi mật khẩu trên máy này (http://localhost:' + PORT + ') hoặc chạy: npm run dat-mat-khau -- <tên>.');
   if (conMkThu.length) console.log(`LƯU Ý: các tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: ${conMkThu.join(', ')}. ` +
     (CHINH_THUC ? 'Họ sẽ bị buộc đổi mật khẩu khi đăng nhập.' : 'Hãy đổi trước khi dùng chính thức (đặt CHE_DO=chinh-thuc để bắt buộc).'));
 });

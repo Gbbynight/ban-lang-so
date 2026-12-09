@@ -94,6 +94,15 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 - **Sửa lỗi của bản -10**: máy chủ chưa coi 10 bài TN&XH kỳ 3 là “đã có học liệu sẵn”, nên giáo viên vẫn soạn được bài lên các mục này (bài đăng sẽ bị ẩn). Nay `may-chu/soan-bai.js` đọc thêm `js/hoc-lieu-tnxh-k2.js` và `js/hoc-lieu-tnxh.js`: 20 bài TN&XH bị khóa trong danh sách soạn. Bộ kiểm thử soạn bài chuyển sang mục trống TNXH-K2-B11 và thêm 2 mục kiểm tra (34 mục).
 - Đã chạy thử cả 10 bài trên Chromium màn hình 390px và 360px: học hết các bước, giải đúng mọi trò chơi, luyện tập 8/8 mỗi bài, không tràn ngang, không lỗi JavaScript.
 
+## Rà soát bảo mật 10/12/2026 (bản -12)
+- Tài khoản còn mật khẩu thử nghiệm công khai: chỉ đăng nhập được trên chính máy chủ (localhost), qua Cloudflare bị từ chối; không cho đặt lại hoặc đổi sang mật khẩu thử nghiệm công khai.
+- `TIN_PROXY=1` tự bật chế độ chính thức; DUA-LEN-MANG chạy máy chủ ở `127.0.0.1` (biến mới `BLS_HOST`), cloudflared nối `127.0.0.1:8080`.
+- Giới hạn: 20 lần sai đăng nhập mỗi máy, 5 lần sai mật khẩu hiện tại khi đổi mật khẩu, dò tên khi đăng ký, 20 bài nộp/giờ và 100 bài chờ duyệt mỗi học viên, 60 ảnh bài soạn/giờ, 5 000 dòng kết quả mỗi tài khoản.
+- Học liệu `Cache-Control: private`; chặn trang lạ đọc API (`Sec-Fetch-Site: cross-site`); thêm HSTS, COOP, CORP, CSP sandbox cho tệp nộp và ảnh soạn; cắt kết nối treo; không gửi ghi chú nội bộ của Admin xuống máy học viên.
+- Tệp: `may-chu/server.js`, `may-chu/csdl.js`, `may-chu/soan-bai.js`, `may-chu/dat-mat-khau.js`, `cong-cu/DUA-LEN-MANG.ps1`, `package.json`, `HUONG-DAN-TRIEN-KHAI.md`, `kiem-thu/kiem-thu-v8-dang-ky.js` (máy chủ thử dùng mật khẩu riêng vì TIN_PROXY nay chặn mật khẩu thử nghiệm qua proxy); mới `kiem-thu/kiem-thu-bao-mat.js`, `tai-lieu/v7/BAO-CAO-RA-SOAT-BAO-MAT-VA-AM-THANH.md`. Không đổi tệp giao diện nên không cần đổi bộ nhớ đệm `sw.js`.
+- Kiểm thử: bảo mật 23/23, đăng nhập 82/82, đăng ký 60/60, soạn bài 34/34.
+- Âm thanh 10 bài đầu: Tiếng Việt 234/234 có tệp, đúng mã, cùng một giọng nữ; Toán còn 218 lời, TN&XH kỳ 2 còn 475 lời chưa thu (đúng gói Đ586–Đ803, Đ1375–Đ1849). Chi tiết: `tai-lieu/v7/BAO-CAO-RA-SOAT-BAO-MAT-VA-AM-THANH.md`.
+
 ## Giới hạn (nói thật)
 - **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.
 - Kết quả tự kiểm tra do trình duyệt học viên gửi lên (dùng để theo dõi, không phải bài thi). Phần **duyệt bài** do giáo viên quyết định ở máy chủ.

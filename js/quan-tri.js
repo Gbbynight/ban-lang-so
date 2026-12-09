@@ -224,7 +224,10 @@
   /* ---------- điều hướng ---------- */
   let soan = null;
   const soanBai = () => { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'admin'); else soan.taiLai(); };
-  const TAI = { 'soan-bai': soanBai, 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
+  /* bản -13: tự soạn từ PDF; bấm "Mở bản nháp" thì chuyển sang mục Soạn và đăng bài, mở thẳng biểu mẫu sửa */
+  let soanAI = null;
+  const tuSoan = () => { if (!soanAI) soanAI = window.BLS_SOAN_AI.mo($('#soanAI'), id => { history.replaceState(null, '', '#soan-bai'); moTab('soan-bai'); soan.moSua(id); }); else soanAI.taiLai(); };
+  const TAI = { 'soan-ai': tuSoan, 'soan-bai': soanBai, 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
   function moTab(t) {
     if (!TAI[t]) t = 'tong-quan';
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === t));

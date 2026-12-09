@@ -32,6 +32,7 @@
     <button data-tab="ket-qua">Kết quả học tập</button>
     <button data-tab="noi-dung">Nội dung bài học</button>
     <button data-tab="soan-bai">Soạn và đăng bài <span id="demSoan" class="tk-dem"></span></button>
+    <button data-tab="soan-ai">Tự soạn từ PDF</button>
     <button data-tab="nhat-ky">Nhật ký</button>
     <button data-tab="cai-dat">Cài đặt</button>
   </nav>
@@ -86,6 +87,11 @@
     <div id="soanBai"></div>
   </section>
 
+  <section data-khung="soan-ai" hidden>
+    <h1>Tự soạn bài từ tài liệu PDF</h1>
+    <div id="soanAI"></div>
+  </section>
+
   <section data-khung="nhat-ky" hidden><h1>Nhật ký hoạt động</h1><p class="tk-mut">300 thao tác gần nhất: đăng nhập, nộp bài, duyệt bài, thay đổi tài khoản, truy cập bị từ chối.</p><div id="nhatKy"></div></section>
 
   <section data-khung="cai-dat" hidden>
@@ -105,6 +111,7 @@
 <script src="js/lo-trinh.js"></script>
 <script src="js/api.js"></script>
 <script src="js/soan-bai.js"></script>
+<script src="js/soan-ai.js"></script>
 <script src="js/quan-tri.js"></script>
 </body>
 </html>

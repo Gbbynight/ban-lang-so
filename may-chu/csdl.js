@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
-const { bamMatKhau } = require('./bao-mat');
+const { bamMatKhau, kiemTraMatKhau } = require('./bao-mat');
 
 const THU_MUC = path.resolve(process.env.DU_LIEU || path.join(__dirname, 'du-lieu'));
 const THU_MUC_TEP = path.join(THU_MUC, 'tep-nop');
@@ -151,6 +151,12 @@ function khoiTaoTaiKhoan() {
   return true;
 }
 
+/* Tài khoản còn đúng chuỗi băm của mật khẩu thử nghiệm công khai (README) */
+const BAM_THU = new Set(TK_THU.map(t => t.bam));
+const laMatKhauThuNghiem = u => !!u && BAM_THU.has(u.mat_khau_bam);
+/* Mật khẩu người dùng định đặt có trùng mật khẩu thử nghiệm công khai không (so bằng chuỗi băm, trong mã không có mật khẩu dạng chữ) */
+const laMatKhauCongKhai = mk => TK_THU.some(t => kiemTraMatKhau(String(mk || ''), t.bam));
+
 const caiDat = () => Object.fromEntries(db.prepare('SELECT khoa, gia_tri FROM cai_dat').all().map(r => [r.khoa, r.gia_tri]));
 
-module.exports = { db, THU_MUC, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH };
+module.exports = { db, THU_MUC, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH, laMatKhauThuNghiem, laMatKhauCongKhai };

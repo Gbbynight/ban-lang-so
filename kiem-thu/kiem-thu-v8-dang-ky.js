@@ -37,7 +37,9 @@ function khach(base, ip) {
 const dk = (k, ten, extra = {}) => k.f('POST', '/api/dang-ky', Object.assign({ ho_ten: 'Học viên ' + ten, ten_dang_nhap: ten, mat_khau: MK_MOI, mat_khau_2: MK_MOI }, extra));
 
 (async () => {
-  const S = await chayMayChu(8794, { TIN_PROXY: '1' });
+  /* TIN_PROXY=1 nay tự bật chế độ chính thức và chặn mật khẩu thử nghiệm công khai qua proxy (rà soát 10/12/2026),
+     nên máy chủ này tạo 3 tài khoản bằng mật khẩu riêng (băm mới, không trùng chuỗi băm thử nghiệm) */
+  const S = await chayMayChu(8794, { TIN_PROXY: '1', MK_ADMIN: MK.admin, MK_GIAOVIEN: MK.giaovien, MK_HOCVIEN: MK.user });
   const B = 'http://localhost:8794';
   let S2 = null;
   try {

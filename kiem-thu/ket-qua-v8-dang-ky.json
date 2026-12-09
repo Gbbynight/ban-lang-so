@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09T15:25:20.973Z",
+ "ngay": "2026-12-09T17:13:39.406Z",
  "tong": 60,
  "dat": 60,
  "ket_qua": [
@@ -61,7 +61,7 @@
   {
    "muc": "Tài khoản đăng ký là Học viên, đang chờ duyệt, đánh dấu tự đăng ký",
    "kq": "Đạt",
-   "ghi_chu": "{\"id\":4,\"ten_dang_nhap\":\"hv.moi1\",\"ho_ten\":\"A\",\"vai_tro\":\"hocvien\",\"bi_khoa\":0,\"cho_duyet\":1,\"tu_dang_ky\":1,\"phai_doi_mk\":0,\"la_tk_thu\":0,\"ghi_chu\":\"\",\"tao_luc\":\"2026-12-09 15:25:09\",\"dang_nhap_cuoi\":null,\"giao_vien\":null,\"so_hoc_vien\":0}"
+   "ghi_chu": "{\"id\":4,\"ten_dang_nhap\":\"hv.moi1\",\"ho_ten\":\"A\",\"vai_tro\":\"hocvien\",\"bi_khoa\":0,\"cho_duyet\":1,\"tu_dang_ky\":1,\"phai_doi_mk\":0,\"la_tk_thu\":0,\"ghi_chu\":\"\",\"tao_luc\":\"2026-12-09 17:13:29\",\"dang_nhap_cuoi\":null,\"giao_vien\":null,\"so_hoc_vien\":0}"
   },
   {
    "muc": "Gửi kèm vai_tro=admin vẫn chỉ là Học viên (không tự nâng quyền)",

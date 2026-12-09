@@ -142,6 +142,8 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 
 | Tệp | Nội dung |
 |---|---|
+| [HUONG-DAN-TU-SOAN-PDF.md](HUONG-DAN-TU-SOAN-PDF.md) | **Mới (-13):** Admin tự soạn bài từ tài liệu PDF bằng Gemini miễn phí |
+| [ghi-chu-cap-nhat-v13-tu-soan-pdf.md](ghi-chu-cap-nhat-v13-tu-soan-pdf.md) | Thay đổi bản -13, kết quả kiểm thử |
 | [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md) | Chạy máy chủ, đưa lên mạng, đổi mật khẩu thử nghiệm, sao lưu |
 | [ghi-chu-cap-nhat-v8-dang-nhap.md](ghi-chu-cap-nhat-v8-dang-nhap.md) | Phần đăng nhập, phân quyền: thay đổi, tệp đã sửa |
 | [bang-kiem-thu-v8-dang-nhap.md](bang-kiem-thu-v8-dang-nhap.md) | Kết quả kiểm thử đăng nhập và phân quyền |
@@ -156,6 +158,7 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 ## Dữ liệu và quyền riêng tư
 
 - Khi chạy có máy chủ, CSDL lưu: tên đăng nhập, họ tên, vai trò, mật khẩu đã băm, tiến độ, kết quả tự kiểm tra, điểm phát âm, bài nộp (ghi âm, ảnh bài viết), nhận xét, trạng thái duyệt, nhật ký thao tác (có địa chỉ IP). Không thu số điện thoại, địa chỉ; không gửi cho bên thứ ba.
+- Chức năng Tự soạn từ PDF chỉ gửi tài liệu dạy học và yêu cầu soạn bài cho Google Gemini, không gửi thông tin học viên.
 - Bài nộp (giọng đọc, ảnh vở) là dữ liệu cá nhân: cần thông báo và xin đồng ý của học viên. Chỉ học viên đó, giáo viên được phân công và Admin xem được.
 - Khi đăng xuất, tiến độ được xóa khỏi trình duyệt (máy dùng chung không lộ của người trước).
 - Ứng dụng không lưu, không gửi giọng nói. Khi dùng **Luyện phát âm**, trình duyệt gửi âm thanh lúc đọc tới dịch vụ nhận dạng giọng nói của hãng làm trình duyệt; người học được báo trước và phải bấm đồng ý.

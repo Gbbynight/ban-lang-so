@@ -3,7 +3,7 @@
    - Lưu sẵn phần giao diện (app shell) khi mở lần đầu.
    - Âm thanh, hình ảnh: lưu khi đã phát/hiển thị, hoặc khi bấm "Tải bài về máy" (cache banlangso-media-v4).
    - Chỉ xóa cache cũ của Bản Làng Số. Không trả index.html cho tệp MP3/ảnh/CSS/JS bị thiếu. */
-const SHELL = 'banlangso-shell-v8-dn-11';
+const SHELL = 'banlangso-shell-v8-dn-13';
 const MEDIA = 'banlangso-media-v4';
 const KEEP = [SHELL, MEDIA];
 const FILES = ['./index.html', './css/style.css', './css/tai-khoan.css', './js/api.js', './js/tai-khoan.js', './js/data.js', './js/media.js', './js/lo-trinh.js', './js/hoc-lieu-v6.js', './js/hoc-lieu-v7.js', './js/hoc-lieu-toan.js', './js/hoc-lieu-tnxh-k2.js', './js/hoc-lieu-tnxh.js', './js/bai-dang.js', './css/toan.css', './js/bai-hoc-v6.js', './js/phat-am-v8.js', './js/app.js', './manifest.webmanifest', './assets/logo.svg', './assets/icon-192.png', './assets/icon-512.png'];
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   const same = url.origin === location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!same && !isFont) return;
-  if (same && (/\/api\//.test(url.pathname) || /\/(dang-nhap|quan-tri|giao-vien)\.html$/.test(url.pathname) || /\/js\/(quan-tri|giao-vien|dang-nhap|soan-bai)\.js$/.test(url.pathname))) return;
+  if (same && (/\/api\//.test(url.pathname) || /\/(dang-nhap|quan-tri|giao-vien)\.html$/.test(url.pathname) || /\/js\/(quan-tri|giao-vien|dang-nhap|soan-bai|soan-ai)\.js$/.test(url.pathname))) return;
 
   /* Trang: mạng trước, mất mạng thì dùng index.html đã lưu */
   if (req.mode === 'navigate') {

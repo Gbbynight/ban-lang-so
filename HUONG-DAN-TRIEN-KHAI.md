@@ -77,7 +77,8 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 | `PORT` | `8080` | Cổng chạy |
 | `CHE_DO` | (thử nghiệm) | `chinh-thuc`: bắt buộc đổi mật khẩu thử nghiệm, mật khẩu tạm |
 | `DU_LIEU` | `may-chu/du-lieu` | Thư mục chứa CSDL `ban-lang-so.db` (cả bài soạn trên ứng dụng), tệp bài nộp `tep-nop/`, ảnh bài soạn `anh-bai-soan/` |
-| `TIN_PROXY` | (tắt) | `1` khi chạy sau Nginx/Caddy/Cloudflare/dịch vụ đám mây: lấy đúng IP người dùng, bật cookie `Secure` |
+| `TIN_PROXY` | (tắt) | `1` khi chạy sau Nginx/Caddy/Cloudflare/dịch vụ đám mây: lấy đúng IP người dùng, bật cookie `Secure`, HSTS. **Từ 10/12/2026: bật `TIN_PROXY` thì tự áp dụng chế độ chính thức**, và tài khoản còn mật khẩu thử nghiệm công khai không đăng nhập qua mạng được (chỉ đăng nhập được trên chính máy chủ, `http://localhost:8080`, để đổi mật khẩu) |
+| `BLS_HOST` | (mọi địa chỉ) | `127.0.0.1`: chỉ nhận kết nối từ chính máy này. `DUA-LEN-MANG.bat` đặt sẵn để máy khác trong mạng LAN không vào thẳng cổng 8080 (bỏ qua Cloudflare) |
 | `MK_ADMIN`, `MK_GIAOVIEN`, `MK_HOCVIEN` | (không) | Mật khẩu riêng cho 3 tài khoản ở **lần chạy đầu** |
 
 ---
