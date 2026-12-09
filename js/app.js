@@ -79,25 +79,27 @@ const NP=document.createElement('div');NP.className='nowplay';NP.hidden=true;NP.
 NP.innerHTML='<span class="np-dot" aria-hidden="true"></span><span class="np-t"></span><button type="button" class="np-b" data-np="stop">Dừng</button><button type="button" class="np-b" data-np="again">Nghe lại</button><button type="button" class="np-x" data-np="close" aria-label="Đóng">×</button>';
 document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(NP));if(document.body)document.body.appendChild(NP);
 let npId=null;
-function npShow(id,on){npId=id;NP.querySelector('.np-t').textContent=(on?'Đang phát: ':'Vừa nghe: ')+((audInfo(id)||[])[1]||'');NP.classList.toggle('on',!!on);NP.querySelector('[data-np="stop"]').hidden=!on;NP.hidden=false;clearTimeout(npShow.h);if(!on)npShow.h=setTimeout(()=>{NP.hidden=true},6000)}
+function npShow(id,on,may){npId=id;NP.querySelector('.np-t').textContent=(on?'Đang phát: ':'Vừa nghe: ')+((audInfo(id)||[])[1]||'')+(may?' (giọng máy tạm thời, chưa có tệp ghi âm)':'');NP.classList.toggle('on',!!on);NP.querySelector('[data-np="stop"]').hidden=!on;NP.hidden=false;clearTimeout(npShow.h);if(!on)npShow.h=setTimeout(()=>{NP.hidden=true},6000)}
 NP.addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b)return;const k=b.dataset.np;if(k==='stop'){const id=npId;stopSay();if(id)npShow(id,false)}else if(k==='again'){if(npId)play(npId)}else{stopSay();NP.hidden=true}});
 function stopSay(){try{if(curAudio){curAudio.pause();curAudio.currentTime=0}}catch(e){}curAudio=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(NP.classList.contains('on'))NP.hidden=true;NP.classList.remove('on')}
 function ttsFallback(id){
   const t=audInfo(id)&&audInfo(id)[1];
   if(noTTS(id)){if(!missWarned[id]){missWarned[id]=1;toast('Chưa có tệp ghi âm của giáo viên cho mục này. Nhờ giáo viên hoặc người hỗ trợ đọc mẫu.')}return}
   if(t&&viVoice&&'speechSynthesis' in window){
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.voice=viVoice;u.rate=.82;u.pitch=1.05;u.onstart=()=>npShow(id,true);u.onend=()=>npShow(id,false);speechSynthesis.speak(u);
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.voice=viVoice;u.rate=.82;u.pitch=1.05;u.onstart=()=>npShow(id,true,1);u.onend=()=>npShow(id,false,1);speechSynthesis.speak(u);
       if(!missWarned[id]){missWarned[id]=1;toast('Chưa có tệp ghi âm, đang dùng tạm giọng tiếng Việt của máy.')}return}catch(e){}
   }
   if(!warned){missWarned[id]=1;warned=true;toast('Chưa có tệp âm thanh cho lời hướng dẫn này. Hãy đọc chữ trên màn hình hoặc nhờ người hỗ trợ đọc. Nút ghi "chưa có âm thanh" là mục còn thiếu tệp.')}
 }
-function play(id){
+/* lanThu: lần phát lại khi tệp lỗi tạm thời (mạng chập chờn). Chỉ chuyển sang giọng máy khi tải lại vẫn lỗi,
+   để không bị đổi sang giọng máy (thường khác vùng miền) cả buổi học chỉ vì một lần mạng chập chờn. */
+function play(id,lanThu){
   stopSay();
   const src=audioPath(id);
   if(!src){toast('Không tìm thấy mục âm thanh này.');return}
   if(AST[id]==='thieu')return ttsFallback(id);
-  const a=new Audio(src);a.preload='auto';curAudio=a;
-  a.addEventListener('error',()=>{AST[id]='thieu';if(curAudio===a){curAudio=null;ttsFallback(id)}},{once:true});
+  const a=new Audio(lanThu?src+'?t='+Date.now():src);a.preload='auto';curAudio=a;
+  a.addEventListener('error',()=>{if(curAudio!==a)return;if(!lanThu&&navigator.onLine!==false){curAudio=null;return play(id,1)}AST[id]='thieu';curAudio=null;ttsFallback(id)},{once:true});
   a.addEventListener('playing',()=>{AST[id]='co';if(curAudio===a)npShow(id,true)});
   a.addEventListener('ended',()=>{if(curAudio===a){curAudio=null;npShow(id,false)}},{once:true});
   const pr=a.play();
