@@ -123,3 +123,18 @@ nav.main a{position:relative}
 .tk-an-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #amKQ,#anhKQ{margin-top:12px}
 .tk-chon-bai{font-weight:700}
+
+/* Soạn và đăng bài (09/12/2026) */
+.sb-buoc,.sb-cau{margin:0 0 14px;border:2px solid var(--line)}
+.sb-buoc legend,.sb-cau legend{font-weight:800;font-size:18px;padding:0 6px}
+.sb-anh{margin:10px 0}
+.sb-form,.sb-form fieldset{min-width:0;max-width:100%}
+#sbMa{width:100%;max-width:100%;text-overflow:ellipsis}
+.sb-anh img,.sb-xem-buoc img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block}
+.sb-file{position:relative;cursor:pointer}
+.sb-pa{display:flex;gap:10px;align-items:center;margin:6px 0}
+.tk-trang .sb-pa input[type=radio]{width:26px;height:26px;min-height:0;padding:0;flex:none;accent-color:var(--g)}
+.tk-trang .sb-pa input.sb-da{flex:1 1 0;min-width:0;width:auto}
+.sb-chan{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.sb-xem-bai ul{line-height:1.7}
+.sb-xem-buoc{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}

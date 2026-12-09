@@ -76,7 +76,7 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 |---|---|---|
 | `PORT` | `8080` | Cổng chạy |
 | `CHE_DO` | (thử nghiệm) | `chinh-thuc`: bắt buộc đổi mật khẩu thử nghiệm, mật khẩu tạm |
-| `DU_LIEU` | `may-chu/du-lieu` | Thư mục chứa CSDL `ban-lang-so.db` và tệp bài nộp `tep-nop/` |
+| `DU_LIEU` | `may-chu/du-lieu` | Thư mục chứa CSDL `ban-lang-so.db` (cả bài soạn trên ứng dụng), tệp bài nộp `tep-nop/`, ảnh bài soạn `anh-bai-soan/` |
 | `TIN_PROXY` | (tắt) | `1` khi chạy sau Nginx/Caddy/Cloudflare/dịch vụ đám mây: lấy đúng IP người dùng, bật cookie `Secure` |
 | `MK_ADMIN`, `MK_GIAOVIEN`, `MK_HOCVIEN` | (không) | Mật khẩu riêng cho 3 tài khoản ở **lần chạy đầu** |
 
@@ -84,8 +84,8 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 
 ## 5. Sao lưu, khôi phục, quên mật khẩu
 
-- **Sao lưu** (chạy được cả khi máy chủ đang chạy): `npm run sao-luu` → tạo thư mục `may-chu/du-lieu/sao-luu/<ngày-giờ>/` gồm CSDL và tệp bài nộp. Nên chép thư mục này ra USB hoặc ổ khác **mỗi tuần**.
-- **Khôi phục:** dừng máy chủ, chép `ban-lang-so.db` và thư mục `tep-nop` từ bản sao lưu vào `may-chu/du-lieu/` (thay bản cũ), chạy lại `npm start`.
+- **Sao lưu** (chạy được cả khi máy chủ đang chạy): `npm run sao-luu` → tạo thư mục `may-chu/du-lieu/sao-luu/<ngày-giờ>/` gồm CSDL (cả bài soạn), tệp bài nộp và ảnh bài soạn. Nên chép thư mục này ra USB hoặc ổ khác **mỗi tuần**.
+- **Khôi phục:** dừng máy chủ, chép `ban-lang-so.db`, thư mục `tep-nop` và `anh-bai-soan` từ bản sao lưu vào `may-chu/du-lieu/` (thay bản cũ), chạy lại `npm start`.
 - **Quên mật khẩu Admin:** trên máy chạy máy chủ, gõ `npm run dat-mat-khau -- admin`, nhập mật khẩu mới. Tài khoản được mở khóa và sẽ phải đổi mật khẩu khi đăng nhập.
 - Người dùng khác quên mật khẩu: Admin vào **Tài khoản → Đặt lại mật khẩu**.
 

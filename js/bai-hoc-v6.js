@@ -45,6 +45,7 @@ window.BLS_V6_PLAYER = function (A) {
   function markAudio(root) {
     $$('#lesson [data-audio]').forEach(b => {
       const id = b.dataset.audio;
+      if (/^sb-/.test(id)) { AST[id] = 'thieu'; return; }   /* bài soạn trên ứng dụng: chủ ý đọc bằng giọng máy, không có tệp ghi âm */
       const set = () => {
         if (AST[id] === 'thieu' && !b.classList.contains('noaud')) {
           b.classList.add('noaud');
@@ -286,7 +287,7 @@ window.BLS_V6_PLAYER = function (A) {
   const hinhSvg = (h, k) => `<svg class="thinh" viewBox="0 0 60 60" aria-hidden="true">${(HINHSVG[h] || HINHSVG.tron)(MAU[(k || 0) % MAU.length])}</svg>`;
   const dauTr = op => op === '-' ? '−' : '+';
   const hienPt = t => esc(String(t).replace(/ - /g, ' − '));
-  const TOANK = new Set(['dem', 'so-thieu', 'so-sanh', 'tinh', 'tranh-phep', 'lon-nhat', 'hinh-ten', 'chon-hinh', 'dem-hinh', 'chuc', 'chon-nhom', 'tinh2', 'so-o', 'chon-phep']);
+  const TOANK = new Set(['dem', 'so-thieu', 'so-sanh', 'tinh', 'tranh-phep', 'lon-nhat', 'hinh-ten', 'chon-hinh', 'dem-hinh', 'chuc', 'chon-nhom', 'tinh2', 'so-o', 'chon-phep', 'chon']);
   const GIU = new Set(['chon-nhom', 'so-sanh', 'lon-nhat']);   /* giữ thứ tự phương án: bên trái/phải, chậu 1-2-3, dấu > < =, số như trong đề */
   function hinhPhep(q) { return q.op === '-' ? `<div class="tphep">${nhom(q.a, q.vat, { gach: q.b })}</div>` : `<div class="tphep">${nhom(q.a, q.vat)}<span class="top" aria-hidden="true">+</span>${nhom(q.b, q.vat)}</div>` }
   function toanQ(q) {
@@ -297,6 +298,7 @@ window.BLS_V6_PLAYER = function (A) {
     if (q.kieu === 'tinh2') top = `<p class="v6formula">${q.a} ${dauTr(q.o1)} ${q.b} ${dauTr(q.o2)} ${q.c} = <span class="blank">?</span></p>`;
     if (q.kieu === 'so-o') top = `<p class="v6formula">${q.an === 'a' ? '<span class="blank">?</span>' : q.a} ${dauTr(q.op)} ${q.an === 'b' ? '<span class="blank">?</span>' : q.b} = ${q.r}</p>`;
     if (q.kieu === 'chon-phep') cls = 'c3';
+    if (q.kieu === 'chon' && q.opts.some(x => String(x).length > 14)) cls = 'c1';
     if (q.kieu === 'so-thieu') top = `<div class="tday">${q.day.map(x => x == null ? '<span class="o blank">?</span>' : `<span class="o">${x}</span>`).join('')}</div>`;
     if (q.kieu === 'so-sanh') top = (q.nhom ? `<div class="tss">${nhom(q.a, q.vat)}${nhom(q.b, q.vat)}</div>` : '') + `<p class="v6formula">${q.a} <span class="blank">?</span> ${q.b}</p>`;
     if (q.kieu === 'tinh') top = (q.nhom ? hinhPhep(q) : '') + `<p class="v6formula">${q.a} ${dauTr(q.op)} ${q.b} = <span class="blank">?</span></p>`;
@@ -347,6 +349,10 @@ window.BLS_V6_PLAYER = function (A) {
       $$('.tpt').forEach(x => x.addEventListener('click', () => x.classList.add('hien'))) } };
   R.vdtoan = { html: b => h2(b.ten) + coachRow('Thảo luận với bạn hoặc người trong nhà, nói to câu trả lời. Bước này không chấm điểm.', b.hd) +
     `<div class="stage"><ol class="tghi tvd">${b.y.map(x => `<li><span>${esc(x.t)}</span> ${spk(x.a, 'Nghe đọc câu này')}</li>`).join('')}</ol></div>` };
+  /* bài GV/Admin soạn trên ứng dụng (js/bai-dang.js): chữ, ảnh minh họa, nghe đọc từng câu */
+  R.soan = { html: b => h2(b.ten) + coachRow('Đọc từng câu. Bấm nút loa để nghe đọc.', b.hd) +
+    `<div class="stage">${b.anh ? `<figure class="sbanh"><img src="${esc(b.anh)}" alt="Ảnh minh họa: ${esc(b.ten)}" loading="lazy"></figure>` : ''}
+     <ul class="tghi sbdong">${b.dong.map(x => `<li><span>${esc(x.t)}</span> ${spk(x.a, 'Nghe đọc câu này')}</li>`).join('')}</ul></div>` };
   R.hinh = { html: b => h2(b.ten) + coachRow('Bấm vào từng hình để nghe tên hình.', b.hd) +
     `<div class="stage"><div class="v6grid">${b.items.map((x, k) => `<button class="v6tile" data-audio="${x.a}" aria-label="${esc(x.ten)}. Bấm để nghe">${hinhSvg(x.h, k)}<b>${esc(x.ten)}</b>${SPK}</button>`).join('')}</div>
      <p class="cap">Đồ vật quanh ta có dạng các hình này:</p><ul class="tghi">${b.vat.map(([h, t]) => `<li><b>${esc(TQ.HINH[h] || h)}:</b> ${esc(t)}.</li>`).join('')}</ul></div>` };
@@ -416,7 +422,7 @@ window.BLS_V6_PLAYER = function (A) {
     }
     renderQ(true);
   }
-  const TENKIEU = { 'nghe-chon': 'Nghe, chọn', 'hinh-chon': 'Nhìn hình, chọn', 'tao-tieng': 'Tạo tiếng', 'cau-tranh': 'Đọc câu, chọn tranh', 'chu-thieu': 'Chữ còn thiếu', 'chon-dau': 'Chọn dấu thanh', 'nghe-so': 'Nghe số', 'nghe-net': 'Nghe tên nét', dem: 'Đếm', 'so-thieu': 'Số còn thiếu', 'so-sanh': 'So sánh', tinh: 'Tính', 'tranh-phep': 'Tranh và phép tính', 'lon-nhat': 'Lớn nhất, bé nhất', 'hinh-ten': 'Tên hình', 'chon-hinh': 'Chọn hình', 'dem-hinh': 'Đếm hình', chuc: 'Chục và đơn vị', 'chon-nhom': 'Nhiều hơn, ít hơn', tinh2: 'Tính hai dấu', 'so-o': 'Số trong ô trống', 'chon-phep': 'Chọn phép tính' };
+  const TENKIEU = { 'nghe-chon': 'Nghe, chọn', 'hinh-chon': 'Nhìn hình, chọn', 'tao-tieng': 'Tạo tiếng', 'cau-tranh': 'Đọc câu, chọn tranh', 'chu-thieu': 'Chữ còn thiếu', 'chon-dau': 'Chọn dấu thanh', 'nghe-so': 'Nghe số', 'nghe-net': 'Nghe tên nét', dem: 'Đếm', 'so-thieu': 'Số còn thiếu', 'so-sanh': 'So sánh', tinh: 'Tính', 'tranh-phep': 'Tranh và phép tính', 'lon-nhat': 'Lớn nhất, bé nhất', 'hinh-ten': 'Tên hình', 'chon-hinh': 'Chọn hình', 'dem-hinh': 'Đếm hình', chuc: 'Chục và đơn vị', 'chon-nhom': 'Nhiều hơn, ít hơn', tinh2: 'Tính hai dấu', 'so-o': 'Số trong ô trống', 'chon-phep': 'Chọn phép tính', chon: 'Chọn đáp án' };
   const NETTEN = {}; Object.values(V6.BAI).forEach(b => b.buoc.forEach(s => { if (s.k === 'net') s.items.forEach(([id, t]) => NETTEN[t] = id) }));
   const DAUSYM = { 'không dấu (thanh ngang)': '–', 'huyền': '◌̀', 'sắc': '◌́', 'hỏi': '◌̉', 'ngã': '◌̃', 'nặng': '◌̣' };
   function qHtml(q) {
@@ -477,15 +483,15 @@ window.BLS_V6_PLAYER = function (A) {
   function sheet(ma) {
     const b = V6.BAI[ma], x = BYMA[ma], s = S(), stp = s.started[ma], k = (s.v6kq || {})[ma];
     const mt = b.muc_tieu;
-    openSheet(`<div class="kick">${ma} · DÙNG THỬ – CHỜ GV DUYỆT</div><h2>Bài ${b.so}. ${esc(tenBai(ma))}</h2>
-     <p style="font-size:17px"><span class="tag wait">${NHAN}</span> Bài học trên máy khoảng ${b.phut} phút, ${b.buoc.length} bước. Chỉ hỗ trợ ôn luyện, không thay thế 2 tiết học trên lớp. Không cần nhập tên.</p>
+    openSheet(`<div class="kick">${ma} · ${b.soan ? 'BÀI SOẠN TRÊN ỨNG DỤNG – ADMIN ĐÃ ĐĂNG' : 'DÙNG THỬ – CHỜ GV DUYỆT'}</div><h2>Bài ${b.so}. ${esc(tenBai(ma))}</h2>
+     <p style="font-size:17px">${b.soan ? '<span class="tag ok">Admin đã đăng</span>' : `<span class="tag wait">${NHAN}</span>`} Bài học trên máy khoảng ${b.phut} phút, ${b.buoc.length} bước. Chỉ hỗ trợ ôn luyện, không thay thế 2 tiết học trên lớp. Không cần nhập tên.</p>
      <div class="row" style="justify-content:flex-start;margin:8px 0"><button class="btn gold sm" data-audio="${x ? x.audio_ten_bai : ''}">${SPK}Nghe tên bài</button></div>
      <div class="modes">
       <button class="mode a" data-v6s="hoc"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#165C43"/><path d="M17 13v18l14-9z" fill="#fff"/></svg><b>${stp != null ? 'Học tiếp từ bước ' + (stp + 1) : s.done[ma] ? 'Học lại bài' : 'Học bài'}</b><span>${b.buoc.map(z => z.ten).slice(0, -1).join(', ')}.</span></button>
       <button class="mode" data-v6s="luyen"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3F1E8"/><path d="M14 23l6 6 11-13" fill="none" stroke="#165C43" stroke-width="4" stroke-linecap="round"/></svg><b>Luyện tập</b><span>Biết đúng, chưa đúng ngay sau mỗi câu.</span></button>
       <button class="mode c" data-v6s="kiem"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9BC56"/><path d="M14 12h16v20H14zM18 18h8M18 23h8M18 28h5" fill="none" stroke="#173B32" stroke-width="2.6"/></svg><b>Tự kiểm tra</b><span>${k ? 'Lần gần nhất: ' + k.r + '/' + k.n + '. ' : ''}Nộp bài rồi mới xem kết quả. Không tính giờ.</span></button>
      </div>
-     <details class="gvnote" style="margin-top:14px"><summary>Thông tin cho giáo viên</summary><table class="kv"><tr><th scope="row">Trang hướng dẫn GV</th><td>${esc(b.gv)}</td></tr><tr><th scope="row">Trang tài liệu học viên</th><td>${esc(b.hv)}</td></tr>${mt.toan ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.toan.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Bản soạn ngày 09/12/2026, chưa đối chiếu từng trang tài liệu Toán kỳ 1. Nội dung, câu hỏi, âm thanh: chờ giáo viên duyệt.</td></tr>` : `<tr><th scope="row">Mục tiêu đọc</th><td>${esc(mt.doc.join(' '))}</td></tr><tr><th scope="row">Mục tiêu viết</th><td>${esc(mt.viet.join(' '))}</td></tr><tr><th scope="row">Nói và nghe</th><td>${esc(mt.noi_nghe.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Ma trận được duyệt kèm ý kiến ngày ${V6.ngay_duyet_ma_tran}. Âm thanh, hình ảnh, câu hỏi, mẫu chữ: chờ giáo viên duyệt.</td></tr>`}</table>${b.ghi_chu.length ? '<ul>' + b.ghi_chu.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : ''}</details>`, 'Chọn cách học bài ' + ma);
+     <details class="gvnote" style="margin-top:14px"><summary>Thông tin cho giáo viên</summary><table class="kv"><tr><th scope="row">Trang hướng dẫn GV</th><td>${esc(b.gv)}</td></tr><tr><th scope="row">Trang tài liệu học viên</th><td>${esc(b.hv)}</td></tr>${mt.chung ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.chung.join(' ') || '–')}</td></tr><tr><th scope="row">Trạng thái</th><td>Bài do giáo viên hoặc quản trị viên soạn trên ứng dụng, Admin đã duyệt và đăng. Lời đọc dùng giọng máy.</td></tr>` : mt.toan ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.toan.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Bản soạn ngày 09/12/2026, chưa đối chiếu từng trang tài liệu Toán kỳ 1. Nội dung, câu hỏi, âm thanh: chờ giáo viên duyệt.</td></tr>` : `<tr><th scope="row">Mục tiêu đọc</th><td>${esc(mt.doc.join(' '))}</td></tr><tr><th scope="row">Mục tiêu viết</th><td>${esc(mt.viet.join(' '))}</td></tr><tr><th scope="row">Nói và nghe</th><td>${esc(mt.noi_nghe.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Ma trận được duyệt kèm ý kiến ngày ${V6.ngay_duyet_ma_tran}. Âm thanh, hình ảnh, câu hỏi, mẫu chữ: chờ giáo viên duyệt.</td></tr>`}</table>${b.ghi_chu.length ? '<ul>' + b.ghi_chu.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : ''}</details>`, 'Chọn cách học bài ' + ma);
     $$('[data-v6s]').forEach(x => x.onclick = () => { closeSheet(); const m = x.dataset.v6s; if (m === 'hoc') start(ma, stp != null ? stp : 0); else startQuiz(ma, m, null) });
   }
 

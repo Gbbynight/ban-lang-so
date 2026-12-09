@@ -1,6 +1,6 @@
 /* Bản Làng Số V8 – cơ sở dữ liệu SQLite (dùng node:sqlite có sẵn trong Node 22.13 trở lên).
    Tệp CSDL mặc định: may-chu/du-lieu/ban-lang-so.db (đổi bằng biến môi trường DU_LIEU).
-   Bảng: nguoi_dung, phien, phan_cong, tien_do, ket_qua, bai_nop, noi_dung_bai, cai_dat, nhat_ky. */
+   Bảng: nguoi_dung, phien, phan_cong, tien_do, ket_qua, bai_nop, noi_dung_bai, bai_soan, cai_dat, nhat_ky. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,7 +9,9 @@ const { bamMatKhau } = require('./bao-mat');
 
 const THU_MUC = path.resolve(process.env.DU_LIEU || path.join(__dirname, 'du-lieu'));
 const THU_MUC_TEP = path.join(THU_MUC, 'tep-nop');
+const THU_MUC_ANH_SOAN = path.join(THU_MUC, 'anh-bai-soan');   /* ảnh minh họa trong bài GV/Admin soạn trên ứng dụng */
 fs.mkdirSync(THU_MUC_TEP, { recursive: true });
+fs.mkdirSync(THU_MUC_ANH_SOAN, { recursive: true });
 
 const db = new DatabaseSync(path.join(THU_MUC, 'ban-lang-so.db'));
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
@@ -79,6 +81,21 @@ CREATE TABLE IF NOT EXISTS noi_dung_bai (
   nguoi_sua_id INTEGER REFERENCES nguoi_dung(id) ON DELETE SET NULL,
   sua_luc TEXT NOT NULL DEFAULT (datetime('now'))
 );
+/* Bài học soạn trên ứng dụng (09/12/2026). Giáo viên soạn nháp và gửi duyệt; chỉ Admin được đăng, trả lại, gỡ.
+   Mỗi mục bài trong lộ trình chỉ có tối đa 1 bài đang đăng; không soạn đè lên bài đã có học liệu sẵn. */
+CREATE TABLE IF NOT EXISTS bai_soan (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ma_bai TEXT NOT NULL,
+  noi_dung TEXT NOT NULL,          -- JSON: muc_tieu, phut, buoc[], cau_hoi[], ghi_chu
+  trang_thai TEXT NOT NULL DEFAULT 'nhap' CHECK (trang_thai IN ('nhap','cho-duyet','tra-lai','da-dang','da-go')),
+  tac_gia_id INTEGER REFERENCES nguoi_dung(id) ON DELETE SET NULL,
+  nhan_xet TEXT NOT NULL DEFAULT '',
+  nguoi_duyet_id INTEGER REFERENCES nguoi_dung(id) ON DELETE SET NULL,
+  gui_luc TEXT, dang_luc TEXT,
+  tao_luc TEXT NOT NULL DEFAULT (datetime('now')),
+  sua_luc TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS ix_bai_soan_tt ON bai_soan(trang_thai, ma_bai);
 CREATE TABLE IF NOT EXISTS cai_dat (khoa TEXT PRIMARY KEY, gia_tri TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS nhat_ky (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -129,4 +146,4 @@ function khoiTaoTaiKhoan() {
 
 const caiDat = () => Object.fromEntries(db.prepare('SELECT khoa, gia_tri FROM cai_dat').all().map(r => [r.khoa, r.gia_tri]));
 
-module.exports = { db, THU_MUC, THU_MUC_TEP, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH };
+module.exports = { db, THU_MUC, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH };

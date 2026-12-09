@@ -27,6 +27,7 @@
   <nav class="tk-tab" aria-label="Mục">
     <button class="on" data-tab="bai">Bài cần duyệt <span id="demCho" class="tk-dem"></span></button>
     <button data-tab="hv">Học viên của tôi</button>
+    <button data-tab="soan">Soạn bài</button>
   </nav>
 
   <section id="tab-bai">
@@ -38,6 +39,11 @@
     <div id="dsBai" class="tk-ds"></div>
   </section>
 
+  <section id="tab-soan" hidden>
+    <h1>Soạn bài học</h1>
+    <div id="soanBai"></div>
+  </section>
+
   <section id="tab-hv" hidden>
     <h1>Học viên của tôi</h1>
     <p class="tk-mut">Danh sách do quản trị viên phân công. Giáo viên không thêm, sửa hay khóa tài khoản.</p>
@@ -45,6 +51,7 @@
   </section>
 </main>
 <script src="js/api.js"></script>
+<script src="js/soan-bai.js"></script>
 <script src="js/giao-vien.js"></script>
 </body>
 </html>

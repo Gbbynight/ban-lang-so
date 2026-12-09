@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09T08:21:40.974Z",
+ "ngay": "2026-12-09T08:47:33.326Z",
  "tong": 82,
  "dat": 82,
  "ket_qua": [
@@ -196,7 +196,7 @@
   {
    "muc": "Admin xem báo cáo thống kê",
    "kq": "Đạt",
-   "ghi_chu": "{\"tai_khoan\":{\"admin\":1,\"giaovien\":1,\"hocvien\":2},\"bi_khoa\":0,\"tk_chua_doi_mk\":[\"admin\",\"giaovien\",\"user\",\"hocvien2\"],\"bai_nop\":{\"cho-duyet\":0,\"da-duyet\":2,\"lam-lai\":1},\"bai_nop_7_ngay\":3,\"luot_hoan_t"
+   "ghi_chu": "{\"tai_khoan\":{\"admin\":1,\"giaovien\":1,\"hocvien\":2},\"bi_khoa\":0,\"tk_chua_doi_mk\":[\"admin\",\"giaovien\",\"user\",\"hocvien2\"],\"bai_nop\":{\"cho-duyet\":0,\"da-duyet\":2,\"lam-lai\":1},\"bai_soan_cho_duyet\":0,\"bai_nop"
   },
   {
    "muc": "Admin khóa tài khoản: phiên đang mở bị hủy, không đăng nhập lại được",
@@ -251,7 +251,7 @@
   {
    "muc": "Mã nguồn (.js, .html, .css, .json) không chứa mật khẩu thử nghiệm dạng chữ",
    "kq": "Đạt",
-   "ghi_chu": "32 tệp đã quét"
+   "ghi_chu": "35 tệp đã quét"
   },
   {
    "muc": "Chế độ chính thức: tài khoản thử nghiệm bị buộc đổi mật khẩu trước khi dùng",

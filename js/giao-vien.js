@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const A = window.BLS_API, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = A.esc;
-  let loc = 'cho-duyet';
+  let loc = 'cho-duyet', soan = null;
 
   async function taiBai() {
     const ds = $('#dsBai'); ds.innerHTML = '<p class="tk-mut">Đang tải…</p>';
@@ -34,8 +34,8 @@
 
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-    $('#tab-bai').hidden = b.dataset.tab !== 'bai'; $('#tab-hv').hidden = b.dataset.tab !== 'hv';
-    if (b.dataset.tab === 'hv') taiHV(); else taiBai();
+    ['bai', 'hv', 'soan'].forEach(t => { $('#tab-' + t).hidden = b.dataset.tab !== t; });
+    if (b.dataset.tab === 'hv') taiHV(); else if (b.dataset.tab === 'soan') { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'giaovien'); else soan.taiLai(); } else taiBai();
   }));
   $$('[data-loc]').forEach(b => b.addEventListener('click', () => { loc = b.dataset.loc; $$('[data-loc]').forEach(x => x.classList.toggle('on', x === b)); taiBai(); }));
   A.ganDuyet($('#dsBai'), id => `api/gv/bai-nop/${id}/duyet`, () => { taiBai(); demCho(); });

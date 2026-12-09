@@ -13,12 +13,14 @@
     try {
       const t = await A.goi('GET', 'api/qt/thong-ke');
       $('#demCho').textContent = t.bai_nop['cho-duyet'] || '';
+      $('#demSoan').textContent = t.bai_soan_cho_duyet || '';
       el.innerHTML = `${t.tk_chua_doi_mk.length ? `<p class="tk-canh-bao">Tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: <b>${t.tk_chua_doi_mk.map(esc).join(', ')}</b>. Phải đổi trước khi dùng chính thức.</p>` : ''}
       <div class="tk-o">
         <div><b>${t.tai_khoan.hocvien}</b><span>học viên</span></div><div><b>${t.tai_khoan.giaovien}</b><span>giáo viên</span></div>
         <div><b>${t.tai_khoan.admin}</b><span>quản trị viên</span></div><div><b>${t.bi_khoa}</b><span>tài khoản bị khóa</span></div>
         <div><b>${t.bai_nop['cho-duyet']}</b><span>bài chờ duyệt</span></div><div><b>${t.bai_nop['da-duyet']}</b><span>bài đã duyệt</span></div>
         <div><b>${t.bai_nop['lam-lai']}</b><span>bài yêu cầu làm lại</span></div><div><b>${t.bai_nop_7_ngay}</b><span>bài nộp trong 7 ngày</span></div>
+        <div><b>${t.bai_soan_cho_duyet}</b><span>bài soạn chờ Admin duyệt</span></div>
         <div><b>${t.luot_hoan_thanh}</b><span>lượt học xong bài</span></div><div><b>${t.luot_tu_kiem_tra}</b><span>lượt tự kiểm tra</span></div>
         <div><b>${t.ti_le_dung == null ? '–' : String(t.ti_le_dung).replace('.', ',') + '%'}</b><span>tỉ lệ câu đúng khi tự kiểm tra</span></div><div><b>${t.hoc_vien_hoat_dong_7_ngay}</b><span>học viên đăng nhập trong 7 ngày</span></div>
       </div>
@@ -190,7 +192,9 @@
   });
 
   /* ---------- điều hướng ---------- */
-  const TAI = { 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
+  let soan = null;
+  const soanBai = () => { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'admin'); else soan.taiLai(); };
+  const TAI = { 'soan-bai': soanBai, 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
   function moTab(t) {
     if (!TAI[t]) t = 'tong-quan';
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === t));

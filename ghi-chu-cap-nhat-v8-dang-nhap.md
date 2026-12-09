@@ -54,6 +54,15 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 - Âm thanh: 218 lời đọc mới (đọc số 10–20, phép tính, so sánh, tên hình, tên dấu, hướng dẫn, tình huống). Chưa có tệp thì đọc tạm bằng giọng máy. Gói thu âm: `tai-lieu/v7/GOI-THU-AM-TOAN-10-BAI.csv` (Đ586–Đ803, 15 lô); đã thêm vào `DANH-MUC-AM-THANH-V7.csv` và `AM-THANH-CON-THIEU-V7.csv`. Câu “nghe cô đọc số 15” trong tự kiểm tra Bài 10 chỉ hiện khi đã có tệp ghi âm `so-15.mp3`.
 - Tệp: mới `js/hoc-lieu-toan.js`, `css/toan.css`; sửa `js/bai-hoc-v6.js` (vẽ đồ vật, hình, các dạng bài Toán), `js/app.js` (bảng tiến độ tách Tiếng Việt / Toán, bảng chức năng), `index.html` (nạp 2 tệp mới), `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-7`).
 
+## Bổ sung 09/12/2026: soạn và đăng bài ngay trên ứng dụng
+- **Giáo viên** (trang giáo viên → mục *Soạn bài*): chọn một mục bài trong lộ trình chưa có học liệu, soạn các bước (chữ, ảnh minh họa) và 2–12 câu hỏi trắc nghiệm, xem trước, lưu nháp, **gửi Admin duyệt**, rút lại khi chưa duyệt, sửa khi bị trả lại. Giáo viên **không đăng được** và **không sửa được bài đã đăng** (giữ đúng yêu cầu giáo viên không sửa nội dung bài học).
+- **Admin** (trang quản trị → mục *Soạn và đăng bài*): xem trước, **Đăng bài**, **Trả lại** (bắt buộc nhận xét), **Gỡ bài**, sửa, soạn bài. Đăng và gỡ phải bấm hai lần để xác nhận. Tổng quan có số bài soạn chờ duyệt.
+- **Học viên**: bài đã đăng hiện ngay trong lộ trình, học bằng trình học có sẵn (các bước, luyện tập, tự kiểm tra, tiến độ). Lời đọc bằng giọng máy. Mất mạng: dùng bản đã nhận lần gần nhất.
+- Phân quyền ở máy chủ (`may-chu/soan-bai.js`): học viên gọi API soạn bài → 403; giáo viên gọi API đăng → 403; không soạn đè 20 bài có học liệu sẵn; mỗi mục bài tối đa 1 bài đang đăng; mọi thao tác ghi Nhật ký.
+- Dữ liệu: bảng mới `bai_soan` trong CSDL; ảnh ở `DU_LIEU/anh-bai-soan/`; `npm run sao-luu` đã sao lưu cả hai.
+- Tệp: mới `may-chu/soan-bai.js`, `js/soan-bai.js`, `js/bai-dang.js`, `kiem-thu/kiem-thu-v8-soan-bai.js`, `HUONG-DAN-GIAO-VIEN.md`; sửa `may-chu/server.js`, `may-chu/csdl.js`, `may-chu/sao-luu.js`, `quan-tri.html`, `giao-vien.html`, `js/quan-tri.js`, `js/giao-vien.js`, `js/bai-hoc-v6.js`, `js/app.js`, `index.html`, `css/tai-khoan.css`, `css/toan.css`, `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-8`).
+- Kiểm thử: `kiem-thu/kiem-thu-v8-soan-bai.js` chạy cả luồng giáo viên soạn → Admin trả lại → sửa, gửi lại → Admin đăng → học viên học → Admin gỡ.
+
 ## Giới hạn (nói thật)
 - **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.
 - Kết quả tự kiểm tra do trình duyệt học viên gửi lên (dùng để theo dõi, không phải bài thi). Phần **duyệt bài** do giáo viên quyết định ở máy chủ.

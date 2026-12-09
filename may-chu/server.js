@@ -14,7 +14,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { db, THU_MUC_TEP, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH } = require('./csdl');
+const { db, THU_MUC_TEP, THU_MUC_ANH_SOAN, khoiTaoTaiKhoan, caiDat, CAI_DAT_MAC_DINH } = require('./csdl');
 const bm = require('./bao-mat');
 
 const GOC = path.resolve(__dirname, '..');
@@ -158,6 +158,9 @@ function nhanDangTep(buf, loai) {
 const DUOI = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic', 'image/avif': '.avif',
   'audio/webm': '.webm', 'audio/ogg': '.ogg', 'audio/wav': '.wav', 'audio/mp4': '.m4a', 'audio/3gpp': '.3gp', 'audio/mpeg': '.mp3', 'audio/amr': '.amr', 'audio/aac': '.aac' };
 
+/* ---------- soạn và đăng bài trên ứng dụng (may-chu/soan-bai.js) ---------- */
+const SB = require('./soan-bai')({ db, GOC, LT, THU_MUC_ANH_SOAN, json, loi, docJSON, docThan, chuoi, ghiNhatKy, guiTep, nhanDangTep, maNgauNhien: bm.maNgauNhien });
+
 /* ---------- dữ liệu bài nộp ---------- */
 const SQL_BAI_NOP = `SELECT b.id, b.hoc_vien_id, h.ho_ten AS hoc_vien, h.ten_dang_nhap AS hv_ten_dn, b.ma_bai, b.loai, b.ghi_chu, b.kieu_tep, b.co_tep,
   b.trang_thai, b.nhan_xet, b.duyet_luc, b.nop_luc, d.ho_ten AS nguoi_duyet
@@ -269,6 +272,8 @@ async function api(req, res, url, nd) {
     res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(khoiDongJS(nd));
   }
+  /* --- bài soạn: api/bai-dang.js, ảnh bài soạn, /api/soan/* (GV, Admin), /api/qt/soan/* (Admin) --- */
+  if (await SB.xuLy(req, res, url, nd)) return;
 
   /* --- tệp bài nộp: học viên chủ bài, giáo viên được phân công, admin --- */
   let k = ma(/^\/api\/tep\/(\d+)$/);
@@ -368,6 +373,7 @@ async function quanTri(req, res, url, nd) {
       bi_khoa: dem('SELECT COUNT(*) AS n FROM nguoi_dung WHERE bi_khoa = 1'),
       tk_chua_doi_mk: db.prepare('SELECT ten_dang_nhap FROM nguoi_dung WHERE phai_doi_mk = 1').all().map(r => r.ten_dang_nhap),
       bai_nop: Object.fromEntries(['cho-duyet', 'da-duyet', 'lam-lai'].map(t => [t, dem('SELECT COUNT(*) AS n FROM bai_nop WHERE trang_thai = ?', t)])),
+      bai_soan_cho_duyet: SB.demChoDuyet(),
       bai_nop_7_ngay: dem("SELECT COUNT(*) AS n FROM bai_nop WHERE nop_luc >= datetime('now','-7 days')"),
       luot_hoan_thanh: dem("SELECT COUNT(*) AS n FROM ket_qua WHERE loai = 'hoan-thanh'"),
       luot_tu_kiem_tra: dem("SELECT COUNT(*) AS n FROM ket_qua WHERE loai = 'tu-kiem-tra'"),
