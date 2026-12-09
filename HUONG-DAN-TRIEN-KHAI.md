@@ -25,6 +25,8 @@ Từ V8, ứng dụng có **máy chủ nhỏ** để đăng nhập, phân quyề
 
 Dừng máy chủ: bấm `Ctrl + C` trong Terminal. Dữ liệu vẫn còn trong `may-chu/du-lieu/`.
 
+> **Lưu ý:** không mở thẳng tệp `index.html` (bấm đúp) và không dùng máy chủ tĩnh như Live Server, GitHub Pages hay `python -m http.server`. Mở như vậy thì không có đăng nhập, góc trên trang sẽ hiện **“Chưa chạy máy chủ: chưa đăng nhập”**. Phải chạy `npm start` rồi mở `http://localhost:8080`.
+
 ---
 
 ## 2. Trước khi dùng chính thức (bắt buộc)

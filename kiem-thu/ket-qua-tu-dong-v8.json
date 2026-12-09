@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-08",
+ "ngay": "2026-12-09",
  "ket_qua": [
   [
    "Chấm điểm: «cọ» / máy nghe «cọ» (đọc đúng) → 100 điểm",
@@ -202,7 +202,7 @@
    ""
   ],
   [
-   "Service worker: bộ nhớ đệm banlangso-shell-v8-dn-2 có js/phat-am-v8.js (mở được mục Phát âm khi mất mạng; chấm điểm vẫn cần mạng)",
+   "Service worker: bộ nhớ đệm banlangso-shell-v8-dn-3 có js/phat-am-v8.js (mở được mục Phát âm khi mất mạng; chấm điểm vẫn cần mạng)",
    "Đạt",
    ""
   ]

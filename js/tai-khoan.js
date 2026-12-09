@@ -62,7 +62,9 @@
     else document.querySelector('nav.tabs').classList.add('co-nop');
     const vung = document.createElement('div'); vung.className = 'tk-chip';
     if (!P) {
-      vung.innerHTML = '<span class="tk-ngoai">Đang học khi mất mạng</span>';
+      kiemTraKetNoi(vung);
+      window.addEventListener('online', () => kiemTraKetNoi(vung));
+      window.addEventListener('offline', () => kiemTraKetNoi(vung));
     } else {
       const nd = P.nguoi_dung;
       vung.innerHTML = `<button class="tk-chip-nut" aria-expanded="false" aria-controls="tkMenu"><span class="tk-av" aria-hidden="true">${esc((nd.ho_ten || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><span class="tk-chip-ten"><b>${esc(nd.ho_ten)}</b><small>${esc(nd.ten_vai_tro)}</small></span></button>
@@ -83,6 +85,29 @@
     document.querySelector('header.top .wrap').appendChild(vung);
     if (laHV) ganNopBai();
   }
+
+  /* Không có phiên đăng nhập (api/khoi-dong.js không nạp được): tìm đúng lý do, không mặc định là "mất mạng".
+     - Máy báo mất mạng, hoặc gọi máy chủ bị lỗi kết nối      -> "Đang học khi mất mạng"
+     - Máy chủ trả 401 (hết phiên) / 403 (phải đổi mật khẩu)  -> chuyển sang trang đăng nhập
+     - Máy chủ trả 200 (trang cũ lấy từ bộ nhớ đệm lúc mất mạng) -> tải lại trang một lần
+     - Không có máy chủ tài khoản (mở tệp trực tiếp, máy chủ tĩnh) -> báo rõ "chưa chạy máy chủ" */
+  async function kiemTraKetNoi(vung) {
+    const hien = (chu, giaiThich) => { vung.innerHTML = '<span class="tk-ngoai"' + (giaiThich ? ' title="' + esc(giaiThich) + '"' : '') + '>' + esc(chu) + '</span>'; };
+    if (location.protocol === 'file:') return hien('Chưa chạy máy chủ: chưa đăng nhập', 'Bạn đang mở tệp index.html trực tiếp. Hãy chạy máy chủ (npm start) rồi mở http://localhost:8080 để đăng nhập.');
+    if (navigator.onLine === false) return hien('Đang học khi mất mạng');
+    let r;
+    try { r = await fetch('api/toi', { credentials: 'same-origin', cache: 'no-store' }); }
+    catch (e) { return hien('Đang học khi mất mạng', 'Không kết nối được máy chủ. Có mạng trở lại, hãy tải lại trang.'); }
+    let d = null; try { d = await r.json(); } catch (e) { /* không phải máy chủ Bản Làng Số */ }
+    if (r.status === 401 && d) { location.replace('dang-nhap.html'); return; }
+    if (r.status === 403 && d && d.phai_doi_mk) { location.replace('dang-nhap.html?doi-mat-khau=1'); return; }
+    if (r.ok && d && d.nguoi_dung) {
+      let daTai = null; try { daTai = sessionStorage.getItem('bls-tai-lai'); } catch (e) { /* bỏ qua */ }
+      if (!daTai) { try { sessionStorage.setItem('bls-tai-lai', '1'); } catch (e) { /* bỏ qua */ } location.reload(); return; }
+    }
+    hien('Chưa chạy máy chủ: chưa đăng nhập', 'Trang đang được mở bằng máy chủ tĩnh, không có phần đăng nhập và lưu tiến độ. Hãy chạy máy chủ của ứng dụng (npm start), xem HUONG-DAN-TRIEN-KHAI.md.');
+  }
+  if (P) { try { sessionStorage.removeItem('bls-tai-lai'); } catch (e) { /* bỏ qua */ } }
 
   /* ---------- 3. Nộp bài cho giáo viên ---------- */
   function ganNopBai() {
