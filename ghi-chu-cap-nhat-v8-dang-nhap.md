@@ -46,6 +46,14 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 - Khi phải dùng giọng máy, thanh "Đang phát" ghi rõ "(giọng máy tạm thời, chưa có tệp ghi âm)" để giáo viên phân biệt với tệp ghi âm.
 - `sw.js`: bộ nhớ đệm `banlangso-shell-v8-dn-5`.
 
+## Bổ sung 09/12/2026: 10 bài đầu Toán kỳ 1 (TOAN-K1-B01 … B10)
+- Soạn bám **Tài liệu hướng dẫn GV môn Toán – Kỳ 1**, tr.39–69 (Bài 1 Các số từ 1 đến 9 … Bài 10 Các số trong phạm vi 20). Mỗi bài theo đúng trình tự của tài liệu: khởi động, hình thành kiến thức, luyện tập (Bài 1, 2, 3…), vận dụng; cuối bài có luyện tập (biết đúng sai ngay) và tự kiểm tra 8 câu.
+- Dùng đúng ví dụ của tài liệu: 6 dê, 3 vịt, 2 cây (Bài 1); hai đĩa 5 và 0 quả (Bài 2); ca, thìa, đĩa, bát so với 6 người (Bài 3); hạt ngô, que tính, nhím, gà con, thỏ (Bài 4); anh Lâm 6 + 4 con bò (Bài 5); 5 chú mèo bớt 1, chị Lan 10 − 3 con gà (Bài 6); anh Lâm 6 − 4 (Bài 7); phép tính hai dấu 3 + 2 − 1 (Bài 8); mặt đồng hồ, gạch hoa, khung ảnh, biển báo, ghép hình (Bài 9); 10 là 1 chục, “mười lăm” không đọc “mười năm” (Bài 10).
+- **Chưa có tài liệu học viên Toán**: số đồ vật trong tranh là số minh họa; hình vẽ bằng máy (SVG), không dùng ảnh. Bài để trạng thái “Dùng thử – chờ GV duyệt”.
+- Dạng bài: đếm, số còn thiếu, so sánh (> < =), chọn bên/chậu nhiều hơn ít hơn, tính, tính hai dấu, số trong ô trống, chọn phép tính cùng kết quả, tranh và phép tính, lớn nhất bé nhất, tên hình, chọn hình, đếm hình, tìm hình, chục và đơn vị; bảng cộng, bảng trừ có nút “Che kết quả”; bước vận dụng không chấm điểm.
+- Âm thanh: 218 lời đọc mới (đọc số 10–20, phép tính, so sánh, tên hình, tên dấu, hướng dẫn, tình huống). Chưa có tệp thì đọc tạm bằng giọng máy. Gói thu âm: `tai-lieu/v7/GOI-THU-AM-TOAN-10-BAI.csv` (Đ586–Đ803, 15 lô); đã thêm vào `DANH-MUC-AM-THANH-V7.csv` và `AM-THANH-CON-THIEU-V7.csv`. Câu “nghe cô đọc số 15” trong tự kiểm tra Bài 10 chỉ hiện khi đã có tệp ghi âm `so-15.mp3`.
+- Tệp: mới `js/hoc-lieu-toan.js`, `css/toan.css`; sửa `js/bai-hoc-v6.js` (vẽ đồ vật, hình, các dạng bài Toán), `js/app.js` (bảng tiến độ tách Tiếng Việt / Toán, bảng chức năng), `index.html` (nạp 2 tệp mới), `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-7`).
+
 ## Giới hạn (nói thật)
 - **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.
 - Kết quả tự kiểm tra do trình duyệt học viên gửi lên (dùng để theo dõi, không phải bài thi). Phần **duyệt bài** do giáo viên quyết định ở máy chủ.

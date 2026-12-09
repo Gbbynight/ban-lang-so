@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09T04:16:08.835Z",
+ "ngay": "2026-12-09T08:21:40.974Z",
  "tong": 82,
  "dat": 82,
  "ket_qua": [
@@ -251,7 +251,7 @@
   {
    "muc": "Mã nguồn (.js, .html, .css, .json) không chứa mật khẩu thử nghiệm dạng chữ",
    "kq": "Đạt",
-   "ghi_chu": "30 tệp đã quét"
+   "ghi_chu": "32 tệp đã quét"
   },
   {
    "muc": "Chế độ chính thức: tài khoản thử nghiệm bị buộc đổi mật khẩu trước khi dùng",
@@ -291,7 +291,7 @@
   {
    "muc": "Lộ trình 341 mục bài vẫn đầy đủ",
    "kq": "Đạt",
-   "ghi_chu": "Chương trình xóa mù chữ giai đoạn 1: 341 mục bàiCó học liệu: 10/341Đã hoàn thành"
+   "ghi_chu": "Chương trình xóa mù chữ giai đoạn 1: 341 mục bàiCó học liệu: 20/341Đã hoàn thành"
   },
   {
    "muc": "Học bài như V7.1, tiến độ tự gửi lên máy chủ",
