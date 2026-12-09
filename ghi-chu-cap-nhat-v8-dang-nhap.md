@@ -32,19 +32,19 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 |---|---|
 | `index.html` | Thêm `css/tai-khoan.css`; mục menu và tab **Nộp bài**; biểu tượng `i-nop`; khung `#v-bai-nop`; 3 thẻ `<script>` trước `app.js` (`api/khoi-dong.js`, `js/api.js`, `js/tai-khoan.js`); sửa vài câu “không đăng nhập / chỉ lưu trên máy” cho đúng thực tế |
 | `js/app.js` | `save()` gọi `BLS_DONG_BO`; `hlState` tôn trọng bài Admin tạm ẩn (`BLS_AN`); thêm `bai-nop` vào `ROUTES`; sửa câu chữ trang Tiến độ, ô Dành cho GV, bảng chức năng |
-| `sw.js` | Đổi tên bộ nhớ đệm `banlangso-shell-v8-dn-4`; lưu sẵn tệp mới; **không** lưu đệm `/api/` và trang quản trị/giáo viên/đăng nhập |
+| `sw.js` | Đổi tên bộ nhớ đệm `banlangso-shell-v8-dn-5`; lưu sẵn tệp mới; **không** lưu đệm `/api/` và trang quản trị/giáo viên/đăng nhập |
 | Tệp mới | `may-chu/*`, `package.json`, `Dockerfile`, `.dockerignore`, `.gitignore`, `dang-nhap.html`, `quan-tri.html`, `giao-vien.html`, `js/api.js`, `js/tai-khoan.js`, `js/dang-nhap.js`, `js/quan-tri.js`, `js/giao-vien.js`, `css/tai-khoan.css`, `kiem-thu/kiem-thu-v8-dang-nhap.js`, `HUONG-DAN-TRIEN-KHAI.md` |
 | Không đổi | Toàn bộ học liệu, `js/bai-hoc-v6.js`, `js/phat-am-v8.js`, `js/hoc-lieu-*.js`, `js/lo-trinh.js`, `css/style.css`, ảnh, âm thanh |
 
 ## Sửa lỗi 09/12/2026: báo “Đang học khi mất mạng” khi vẫn có mạng
 - Nguyên nhân: thanh tài khoản hiện chữ “Đang học khi mất mạng” mỗi khi trang không lấy được phiên đăng nhập, kể cả khi máy có mạng nhưng trang được mở **không qua máy chủ của ứng dụng** (bấm đúp `index.html`, Live Server, GitHub Pages, `python -m http.server`) hoặc phiên vừa hết hạn.
 - Sửa (`js/tai-khoan.js`): kiểm tra đúng lý do. Mất mạng thật thì giữ chữ “Đang học khi mất mạng”. Hết phiên thì chuyển về trang đăng nhập. Phải đổi mật khẩu thì chuyển sang trang đổi mật khẩu. Không có máy chủ thì hiện “Chưa chạy máy chủ: chưa đăng nhập”. Có mạng trở lại thì tự kiểm tra lại.
-- `sw.js`: đổi tên bộ nhớ đệm sang `banlangso-shell-v8-dn-4` để máy đã cài bản cũ nhận tệp mới.
+- `sw.js`: đổi tên bộ nhớ đệm sang `banlangso-shell-v8-dn-5` để máy đã cài bản cũ nhận tệp mới.
 
 ## Sửa 09/12/2026: giọng đọc có lúc đổi vùng miền
 - Khi một tệp MP3 tải lỗi (kể cả lỗi mạng chập chờn), bản cũ đánh dấu tệp là "thiếu" và đọc bằng giọng máy của điện thoại cho đến hết buổi. Giọng máy tùy điện thoại, nhiều máy là giọng miền Nam. Bản mới tải lại tệp một lần trước khi dùng giọng máy (`js/app.js`, hàm `play`).
 - Khi phải dùng giọng máy, thanh "Đang phát" ghi rõ "(giọng máy tạm thời, chưa có tệp ghi âm)" để giáo viên phân biệt với tệp ghi âm.
-- `sw.js`: bộ nhớ đệm `banlangso-shell-v8-dn-4`.
+- `sw.js`: bộ nhớ đệm `banlangso-shell-v8-dn-5`.
 
 ## Giới hạn (nói thật)
 - **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.

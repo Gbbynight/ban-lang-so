@@ -3,7 +3,7 @@
    - Lưu sẵn phần giao diện (app shell) khi mở lần đầu.
    - Âm thanh, hình ảnh: lưu khi đã phát/hiển thị, hoặc khi bấm "Tải bài về máy" (cache banlangso-media-v4).
    - Chỉ xóa cache cũ của Bản Làng Số. Không trả index.html cho tệp MP3/ảnh/CSS/JS bị thiếu. */
-const SHELL = 'banlangso-shell-v8-dn-4';
+const SHELL = 'banlangso-shell-v8-dn-5';
 const MEDIA = 'banlangso-media-v4';
 const KEEP = [SHELL, MEDIA];
 const FILES = ['./index.html', './css/style.css', './css/tai-khoan.css', './js/api.js', './js/tai-khoan.js', './js/data.js', './js/media.js', './js/lo-trinh.js', './js/hoc-lieu-v6.js', './js/hoc-lieu-v7.js', './js/bai-hoc-v6.js', './js/phat-am-v8.js', './js/app.js', './manifest.webmanifest', './assets/logo.svg', './assets/icon-192.png', './assets/icon-512.png'];
