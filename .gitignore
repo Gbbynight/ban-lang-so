@@ -5,3 +5,8 @@ node_modules/
 *.db
 *.db-shm
 *.db-wal
+
+# Tệp do DUA-LEN-MANG.bat tạo ra
+.chay-tren-mang/
+MAT-KHAU-BAN-DAU.txt
+DUONG-LINK-HIEN-TAI.txt
