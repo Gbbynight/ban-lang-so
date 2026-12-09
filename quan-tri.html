@@ -26,7 +26,7 @@
 <main class="tk-noi-dung">
   <nav class="tk-tab" aria-label="Mục quản trị">
     <button class="on" data-tab="tong-quan">Tổng quan</button>
-    <button data-tab="tai-khoan">Tài khoản</button>
+    <button data-tab="tai-khoan">Tài khoản <span id="demDK" class="tk-dem" title="Đăng ký chờ duyệt"></span></button>
     <button data-tab="phan-cong">Phân công</button>
     <button data-tab="bai-nop">Bài nộp <span id="demCho" class="tk-dem"></span></button>
     <button data-tab="ket-qua">Kết quả học tập</button>
@@ -53,7 +53,7 @@
         <div class="tk-full"><button class="tk-nut xanh" type="submit">Thêm tài khoản</button></div>
       </form>
     </details>
-    <div class="tk-loc" role="group" aria-label="Lọc theo vai trò"><button class="on" data-vt="">Tất cả</button><button data-vt="hocvien">Học viên</button><button data-vt="giaovien">Giáo viên</button><button data-vt="admin">Quản trị viên</button></div>
+    <div class="tk-loc" role="group" aria-label="Lọc theo vai trò"><button class="on" data-vt="">Tất cả</button><button data-vt="hocvien">Học viên</button><button data-vt="giaovien">Giáo viên</button><button data-vt="admin">Quản trị viên</button><button data-vt="cho-duyet">Chờ duyệt</button></div>
     <div id="dsTK" class="tk-ds"></div>
   </section>
 
@@ -93,6 +93,7 @@
     <form id="fCD" class="tk-luoi tk-the" novalidate>
       <div class="tk-full"><label class="tk-lab" for="cdTen">Tên đơn vị</label><input id="cdTen" maxlength="120"></div>
       <div><label class="tk-lab"><input type="checkbox" id="cdNop"> Cho phép học viên nộp bài</label></div>
+      <div><label class="tk-lab"><input type="checkbox" id="cdDK"> Cho phép học viên tự đăng ký</label><p class="tk-mut tk-nho">Tài khoản tự đăng ký là Học viên, phải được duyệt trong mục Tài khoản mới đăng nhập được.</p></div>
       <div><label class="tk-lab" for="cdHV">Thời gian giữ đăng nhập của học viên (giờ)</label><input id="cdHV" type="number" min="1" max="2160"></div>
       <div><label class="tk-lab" for="cdCB">Thời gian giữ đăng nhập của giáo viên, quản trị (giờ)</label><input id="cdCB" type="number" min="1" max="168"></div>
       <div><label class="tk-lab" for="cdAm">Dung lượng tối đa bản ghi âm (MB)</label><input id="cdAm" type="number" min="1" max="50"></div>

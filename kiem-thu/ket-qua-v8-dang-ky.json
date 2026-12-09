@@ -1,0 +1,307 @@
+{
+ "ngay": "2026-12-09T14:47:07.247Z",
+ "tong": 60,
+ "dat": 60,
+ "ket_qua": [
+  {
+   "muc": "Admin đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Mặc định đang mở đăng ký (GET api/dang-ky không cần đăng nhập)",
+   "kq": "Đạt",
+   "ghi_chu": "{\"mo\":true}"
+  },
+  {
+   "muc": "Đăng ký hợp lệ được nhận (201)",
+   "kq": "Đạt",
+   "ghi_chu": "201"
+  },
+  {
+   "muc": "Gửi đăng ký thiếu tiêu đề X-BLS (trang lạ gửi hộ) bị chặn",
+   "kq": "Đạt",
+   "ghi_chu": "403"
+  },
+  {
+   "muc": "Trùng tên đăng nhập bị từ chối (409), báo tiếng Việt",
+   "kq": "Đạt",
+   "ghi_chu": "Tên đăng nhập này đã có người dùng. Hãy chọn tên khác, ví dụ thêm số vào cuối."
+  },
+  {
+   "muc": "Không đăng ký đè tên tài khoản có sẵn (user)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Tên đăng nhập có dấu/cách bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": "Tên đăng nhập 3–40 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch ngang. Ví dụ: nguyenvana"
+  },
+  {
+   "muc": "Mật khẩu yếu bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": "Mật khẩu cần ít nhất 8 ký tự."
+  },
+  {
+   "muc": "Hai lần nhập mật khẩu lệch bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": "Hai lần nhập mật khẩu chưa giống nhau."
+  },
+  {
+   "muc": "Thiếu họ tên bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": "Hãy nhập họ và tên."
+  },
+  {
+   "muc": "Ô bẫy máy tự điền: trả 201 nhưng không tạo tài khoản",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Tài khoản đăng ký là Học viên, đang chờ duyệt, đánh dấu tự đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": "{\"id\":4,\"ten_dang_nhap\":\"hv.moi1\",\"ho_ten\":\"A\",\"vai_tro\":\"hocvien\",\"bi_khoa\":0,\"cho_duyet\":1,\"tu_dang_ky\":1,\"phai_doi_mk\":0,\"la_tk_thu\":0,\"ghi_chu\":\"\",\"tao_luc\":\"2026-12-09 14:46:57\",\"dang_nhap_cuoi\":null,\"giao_vien\":null,\"so_hoc_vien\":0}"
+  },
+  {
+   "muc": "Gửi kèm vai_tro=admin vẫn chỉ là Học viên (không tự nâng quyền)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Mật khẩu đăng ký được băm, không lưu dạng chữ thường",
+   "kq": "Đạt",
+   "ghi_chu": "scrypt$16384…"
+  },
+  {
+   "muc": "Chưa duyệt: đăng nhập đúng mật khẩu vẫn bị chặn, báo chờ duyệt",
+   "kq": "Đạt",
+   "ghi_chu": "Tài khoản đang chờ quản trị viên duyệt. Khi được duyệt, bạn đăng nhập lại bằng mật khẩu đã đặt."
+  },
+  {
+   "muc": "Chưa duyệt: không được cấp phiên đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Chưa duyệt + sai mật khẩu: chỉ báo sai mật khẩu (không lộ trạng thái)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Thống kê có số đăng ký chờ duyệt",
+   "kq": "Đạt",
+   "ghi_chu": "2"
+  },
+  {
+   "muc": "Giáo viên không duyệt được đăng ký (chỉ Admin)",
+   "kq": "Đạt",
+   "ghi_chu": "403"
+  },
+  {
+   "muc": "Học viên không duyệt được đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": "403"
+  },
+  {
+   "muc": "Admin duyệt và giao giáo viên phụ trách",
+   "kq": "Đạt",
+   "ghi_chu": "{\"ok\":true}"
+  },
+  {
+   "muc": "Duyệt lại tài khoản đã duyệt bị từ chối",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Sau khi duyệt: học viên đăng nhập được, vào ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "/index.html"
+  },
+  {
+   "muc": "Giáo viên phụ trách thấy học viên mới trong lớp mình",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin từ chối đăng ký (xóa tài khoản chờ duyệt)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Nhật ký ghi đăng ký, đăng nhập khi chờ duyệt, duyệt, từ chối",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Một máy đăng ký quá 3 lần trong 10 phút thì bị tạm chặn (429)",
+   "kq": "Đạt",
+   "ghi_chu": "201,201,201,429"
+  },
+  {
+   "muc": "Máy khác vẫn đăng ký được bình thường",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Tự ghi thêm địa chỉ giả vào X-Forwarded-For không lách được giới hạn",
+   "kq": "Đạt",
+   "ghi_chu": "429"
+  },
+  {
+   "muc": "Giáo viên không đổi được cài đặt đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Admin tắt đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đã tắt: GET api/dang-ky báo đóng",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đã tắt: gửi đăng ký bị từ chối (403), báo tiếng Việt",
+   "kq": "Đạt",
+   "ghi_chu": "Hiện chưa nhận đăng ký mới. Hãy nhờ giáo viên hoặc quản trị viên tạo tài khoản."
+  },
+  {
+   "muc": "Admin mở lại đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Trang đăng nhập có nút \"Đăng ký học viên\" khi đang mở đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Bấm Đăng ký: hiện biểu mẫu, ẩn khung đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Ô bẫy không hiện cho người dùng",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Trang đăng ký 390px không tràn ngang",
+   "kq": "Đạt",
+   "ghi_chu": "390"
+  },
+  {
+   "muc": "Tên đăng nhập gõ hoa tự đổi thành chữ thường",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Nhập lại mật khẩu lệch: báo lỗi ngay trên trang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Gửi đăng ký: hiện \"Đã gửi đăng ký\", chờ quản trị viên duyệt",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Về trang đăng nhập: điền sẵn tên vừa đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đăng nhập khi chưa duyệt: báo đang chờ duyệt, vẫn ở trang đăng nhập",
+   "kq": "Đạt",
+   "ghi_chu": "Tài khoản đang chờ quản trị viên duyệt. Khi được duyệt, bạn đăng nhập lại bằng mật khẩu đã đặt."
+  },
+  {
+   "muc": "Tổng quan: có thông báo và ô đếm đăng ký chờ duyệt",
+   "kq": "Đạt",
+   "ghi_chu": "5"
+  },
+  {
+   "muc": "Bấm \"Xem và duyệt\": mở Tài khoản, lọc Chờ duyệt",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Thẻ chờ duyệt hiện họ tên, ghi chú, nhãn \"Chờ duyệt (tự đăng ký)\"",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Bấm Duyệt: thẻ biến khỏi danh sách chờ",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Từ chối bấm lần 1 chỉ hỏi xác nhận",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Từ chối bấm lần 2: xóa đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": "hv.loat1"
+  },
+  {
+   "muc": "Danh sách Tất cả: tài khoản đã duyệt ghi \"tự đăng ký\" và GV phụ trách",
+   "kq": "Đạt",
+   "ghi_chu": "\n        Hoàng Thị Mai (hoang.mai)Học viên · GV: Giáo viên thử nghiệm · tự đăng ký\n          Hoạt động \n        Bản Nà Cạn · Đăng nhập gần nhất: chưa\n        \n          Sửa, phân quyền\n          Đặt lại mật khẩu\n          KhóaXóa\n        "
+  },
+  {
+   "muc": "Sau khi Admin duyệt: học viên đăng nhập vào ứng dụng học",
+   "kq": "Đạt",
+   "ghi_chu": "http://localhost:8794/index.html"
+  },
+  {
+   "muc": "Cài đặt có ô \"Cho phép học viên tự đăng ký\" đang bật",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đã tắt: trang đăng nhập không hiện nút Đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Đã tắt: mở thẳng ?dang-ky=1 chỉ báo chưa nhận đăng ký",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Bật lại: ?dang-ky=1 mở thẳng biểu mẫu đăng ký (gửi đường link cho học viên)",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Trang quản trị (Tài khoản) 360px không tràn ngang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Không có lỗi JavaScript trên các trang",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "CSDL cũ tự thêm cột chờ duyệt khi khởi động, giữ nguyên 3 tài khoản cũ",
+   "kq": "Đạt",
+   "ghi_chu": "cột 14, 3 tài khoản, 0 chờ duyệt"
+  },
+  {
+   "muc": "Sau nâng cấp: tài khoản cũ vẫn đăng nhập bình thường",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  },
+  {
+   "muc": "Sau nâng cấp: đăng ký mặc định bật",
+   "kq": "Đạt",
+   "ghi_chu": ""
+  }
+ ]
+}

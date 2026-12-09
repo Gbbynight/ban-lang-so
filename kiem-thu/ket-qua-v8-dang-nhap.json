@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-09T08:47:33.326Z",
+ "ngay": "2026-12-09T14:47:21.034Z",
  "tong": 82,
  "dat": 82,
  "ket_qua": [
@@ -196,7 +196,7 @@
   {
    "muc": "Admin xem báo cáo thống kê",
    "kq": "Đạt",
-   "ghi_chu": "{\"tai_khoan\":{\"admin\":1,\"giaovien\":1,\"hocvien\":2},\"bi_khoa\":0,\"tk_chua_doi_mk\":[\"admin\",\"giaovien\",\"user\",\"hocvien2\"],\"bai_nop\":{\"cho-duyet\":0,\"da-duyet\":2,\"lam-lai\":1},\"bai_soan_cho_duyet\":0,\"bai_nop"
+   "ghi_chu": "{\"tai_khoan\":{\"admin\":1,\"giaovien\":1,\"hocvien\":2},\"bi_khoa\":0,\"cho_duyet_dang_ky\":0,\"tk_chua_doi_mk\":[\"admin\",\"giaovien\",\"user\",\"hocvien2\"],\"bai_nop\":{\"cho-duyet\":0,\"da-duyet\":2,\"lam-lai\":1},\"bai_soan"
   },
   {
    "muc": "Admin khóa tài khoản: phiên đang mở bị hủy, không đăng nhập lại được",
@@ -251,7 +251,7 @@
   {
    "muc": "Mã nguồn (.js, .html, .css, .json) không chứa mật khẩu thử nghiệm dạng chữ",
    "kq": "Đạt",
-   "ghi_chu": "35 tệp đã quét"
+   "ghi_chu": "36 tệp đã quét"
   },
   {
    "muc": "Chế độ chính thức: tài khoản thử nghiệm bị buộc đổi mật khẩu trước khi dùng",
@@ -291,7 +291,7 @@
   {
    "muc": "Lộ trình 341 mục bài vẫn đầy đủ",
    "kq": "Đạt",
-   "ghi_chu": "Chương trình xóa mù chữ giai đoạn 1: 341 mục bàiCó học liệu: 20/341Đã hoàn thành"
+   "ghi_chu": "Chương trình xóa mù chữ giai đoạn 1: 341 mục bàiCó học liệu: 30/341Đã hoàn thành"
   },
   {
    "muc": "Học bài như V7.1, tiến độ tự gửi lên máy chủ",

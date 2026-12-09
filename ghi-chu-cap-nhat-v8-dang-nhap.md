@@ -63,9 +63,30 @@ Không tạo lại dự án, không xóa học liệu. Toàn bộ giao diện, l
 - Tệp: mới `may-chu/soan-bai.js`, `js/soan-bai.js`, `js/bai-dang.js`, `kiem-thu/kiem-thu-v8-soan-bai.js`, `HUONG-DAN-GIAO-VIEN.md`; sửa `may-chu/server.js`, `may-chu/csdl.js`, `may-chu/sao-luu.js`, `quan-tri.html`, `giao-vien.html`, `js/quan-tri.js`, `js/giao-vien.js`, `js/bai-hoc-v6.js`, `js/app.js`, `index.html`, `css/tai-khoan.css`, `css/toan.css`, `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-8`).
 - Kiểm thử: `kiem-thu/kiem-thu-v8-soan-bai.js` chạy cả luồng giáo viên soạn → Admin trả lại → sửa, gửi lại → Admin đăng → học viên học → Admin gỡ.
 
+## Bổ sung 09/12/2026: học viên tự đăng ký (sign up)
+- **Trang đăng nhập** có thêm nút **Đăng ký học viên** (chỉ hiện khi Admin đang cho phép). Học viên điền họ tên, tên đăng nhập, mật khẩu (nhập 2 lần), thôn/bản hoặc lớp (không bắt buộc). Có thể gửi thẳng đường link `…/dang-nhap.html?dang-ky=1` cho học viên để mở ngay biểu mẫu.
+- Tài khoản tự đăng ký **luôn là Học viên** (gửi kèm vai trò khác cũng bị bỏ qua) và ở trạng thái **Chờ duyệt**: đúng mật khẩu vẫn chưa đăng nhập được, không được cấp phiên. Sai mật khẩu thì chỉ báo sai mật khẩu, không lộ tài khoản có đang chờ duyệt hay không.
+- **Admin** (trang quản trị): Tổng quan có thông báo và ô đếm đăng ký chờ duyệt, nút *Xem và duyệt*; mục *Tài khoản* có số đếm trên tab, bộ lọc **Chờ duyệt**, mỗi thẻ có ô chọn **giáo viên phụ trách**, nút **Duyệt**, **Sửa thông tin**, **Từ chối** (bấm hai lần, xóa đăng ký). Duyệt xong học viên đăng nhập được ngay, không phải đổi mật khẩu (mật khẩu do chính họ đặt). Chỉ Admin duyệt được; giáo viên, học viên gọi API duyệt → 403.
+- **Cài đặt**: ô *Cho phép học viên tự đăng ký* (mặc định bật). Tắt thì nút Đăng ký biến mất và máy chủ từ chối mọi đăng ký mới (403).
+- **Chống đăng ký ồ ạt** (vì app mở ra mạng qua Cloudflare): mỗi máy tối đa 3 lần đăng ký trong 10 phút; ô bẫy ẩn để loại máy tự điền; tối đa 300 tài khoản cùng chờ duyệt; mọi thao tác (đăng ký, đăng nhập khi chờ duyệt, duyệt, từ chối) ghi Nhật ký. Khi chạy sau Cloudflare cần `TIN_PROXY=1` (DUA-LEN-MANG đã đặt sẵn) để tính đúng theo từng máy. Máy chủ lấy địa chỉ cuối trong `X-Forwarded-For` (do Cloudflare thêm vào), nên máy khách không lách được giới hạn đăng nhập, đăng ký bằng cách tự ghi địa chỉ giả.
+- Mật khẩu đăng ký băm scrypt như mọi tài khoản khác, không lưu dạng chữ.
+- **CSDL cũ tự nâng cấp** khi khởi động: thêm cột `cho_duyet`, `tu_dang_ky` vào bảng `nguoi_dung` (tài khoản cũ giữ nguyên, không bị chuyển sang chờ duyệt) và cài đặt `cho_phep_dang_ky`. Không mất dữ liệu.
+- Tệp: mới `kiem-thu/kiem-thu-v8-dang-ky.js`; sửa `may-chu/server.js`, `may-chu/csdl.js`, `dang-nhap.html`, `js/dang-nhap.js`, `quan-tri.html`, `js/quan-tri.js`, `css/tai-khoan.css`, `package.json` (lệnh `npm run kiem-thu-dang-ky`), `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-9`).
+- Kiểm thử: `kiem-thu/kiem-thu-v8-dang-ky.js` 60/60 mục đạt (đăng ký → chặn khi chờ duyệt → Admin duyệt, giao giáo viên → đăng nhập được; từ chối; giới hạn số lần; ô bẫy; tắt/bật đăng ký; quyền; nâng cấp CSDL cũ; màn hình 390px và 360px; không lỗi JavaScript).
+
+## Bổ sung 09/12/2026: 10 bài đầu Tự nhiên và Xã hội kỳ 3 (TNXH-K3-B01 … B10)
+- Soạn bám **Tài liệu hướng dẫn dạy học xóa mù chữ Tự nhiên và Xã hội – Kỳ 3**, tr.11–50: Bài 1 Các thế hệ trong gia đình và họ hàng nội ngoại … Bài 10 Ôn tập chủ đề Cộng đồng địa phương. Mỗi bài theo đúng trình tự của tài liệu: mở đầu, khám phá, thực hành, vận dụng, hướng dẫn về nhà; cuối bài có luyện tập (biết đúng sai ngay) và tự kiểm tra 8 câu.
+- Dùng đúng ví dụ, kết luận của tài liệu: gia đình bạn A Chứ (2 thế hệ), bạn Lan (3 thế hệ), họ nội – họ ngoại, “cô/o” (Bài 1); lễ mừng thọ, lễ hội có phần lễ và phần hội (Bài 2); 4 nguyên nhân gây cháy, cách thoát hiểm, úp chum vại tránh muỗi (Bài 3); ngày hội an toàn giao thông (Bài 5); 3 cột sản phẩm nông nghiệp của trò chơi “Ai nhanh, ai đúng” (Bài 6); 2 bảng hoạt động – sản phẩm công nghiệp, thủ công (Bài 7); việc làm tiết kiệm (Bài 8); Kinh thành Huế, Văn Miếu, nhà tù Phú Quốc, bến Nhà Rồng, vịnh Hạ Long (Bài 9).
+- **Chưa có sách học viên TN&XH**: không dựng lại tranh trong sách; bài học bằng chữ, sơ đồ (thế hệ, họ nội – họ ngoại, bảng hoạt động – sản phẩm), câu hỏi chọn đáp án, câu gợi ý thảo luận (không chấm). Bài để trạng thái “Dùng thử – chờ GV duyệt”.
+- **GV cần xem kỹ** (ghi trong “Thông tin cho giáo viên” của từng bài): Bài 3 tài liệu ghi gọi hỗ trợ số 115, ứng dụng ghi **114 báo cháy, 115 cấp cứu**; những tình huống ứng dụng tự đặt (đánh dấu trong ghi chú); tên tỉnh của các di tích Bài 9; chưa có di tích, sản phẩm của Tràng Định – Lạng Sơn (GV gửi để bổ sung).
+- Âm thanh: 571 lời đọc mới (lời dẫn, câu đọc, câu gợi ý, đọc sơ đồ, câu hỏi, lời giải); lời đọc trùng nhau dùng chung một tệp. Chưa có tệp thì đọc tạm bằng giọng máy. Gói thu âm: `tai-lieu/v7/GOI-THU-AM-TNXH-K3-10-BAI.csv` (**Đ804–Đ1374**, 10 lô X1–X10 theo bài, thư mục `assets/audio/tnxh/`); đã thêm vào `DANH-MUC-AM-THANH-V7.csv` và `AM-THANH-CON-THIEU-V7.csv`.
+- Đối chiếu tài liệu: `tai-lieu/v7/DOI-CHIEU-TNXH-K3-10-BAI.md` (ghi chép từng bài, số trang).
+- Tệp: mới `js/hoc-lieu-tnxh.js`; sửa `js/bai-hoc-v6.js` (bước sơ đồ, nút nghe câu hỏi trong trò chơi, đáp án dài xếp một hàng), `js/app.js` (bảng tiến độ có TN&XH, bảng học liệu), `index.html`, `css/toan.css`, `sw.js` (bộ nhớ đệm `banlangso-shell-v8-dn-10`).
+- Đã chạy thử cả 10 bài trên Chromium màn hình 390px và 360px: học hết các bước, giải đúng mọi trò chơi, luyện tập 8/8 mỗi bài, không tràn ngang, không lỗi JavaScript.
+
 ## Giới hạn (nói thật)
 - **Chưa thử trên điện thoại thật** và trên máy chủ thật có HTTPS; đã thử tự động bằng Chromium ở màn hình 360px và 1280px, micro giả lập.
 - Kết quả tự kiểm tra do trình duyệt học viên gửi lên (dùng để theo dõi, không phải bài thi). Phần **duyệt bài** do giáo viên quyết định ở máy chủ.
 - “Tạm ẩn bài” chỉ ẩn với học viên trong ứng dụng; tệp học liệu tĩnh vẫn nằm trên máy chủ (người đã đăng nhập vẫn tải được nếu biết đường dẫn).
-- Chưa có tự phục hồi mật khẩu qua điện thoại/email.
+- Chưa có tự phục hồi mật khẩu qua điện thoại/email. Đăng ký không xác minh số điện thoại/email: Admin nhận diện học viên qua họ tên và ghi chú thôn/bản, lớp trước khi duyệt.
 - Ảnh HEIC của iPhone: ứng dụng tự đổi sang JPG khi trình duyệt đọc được; nếu không đổi được, ảnh HEIC vẫn nộp được nhưng chỉ xem được trên Safari.

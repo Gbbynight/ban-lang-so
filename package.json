@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node --no-warnings may-chu/server.js",
     "kiem-thu": "node --no-warnings kiem-thu/kiem-thu-v8-dang-nhap.js",
+    "kiem-thu-dang-ky": "node --no-warnings kiem-thu/kiem-thu-v8-dang-ky.js",
     "sao-luu": "node --no-warnings may-chu/sao-luu.js",
     "dat-mat-khau": "node --no-warnings may-chu/dat-mat-khau.js"
   }

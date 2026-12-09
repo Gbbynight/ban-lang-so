@@ -138,3 +138,10 @@ nav.main a{position:relative}
 .sb-chan{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
 .sb-xem-bai ul{line-height:1.7}
 .sb-xem-buoc{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+
+/* Đăng ký học viên (09/12/2026) */
+.tk-dk-mo{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
+.tk-dk-mo[hidden]{display:none}
+.tk-bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tk-tt.dk{background:var(--wait);color:var(--waitt)}
+.tk-o .can-xem{outline:3px solid var(--waitt);outline-offset:-3px}

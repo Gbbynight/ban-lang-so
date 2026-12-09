@@ -34,6 +34,39 @@
       <button class="tk-nut xanh to" id="nutDN" type="submit">ĐĂNG NHẬP</button>
     </form>
     <p class="tk-mut tk-nho">Quên mật khẩu? Hãy nhờ giáo viên hoặc quản trị viên đặt lại.</p>
+    <p id="moDK" class="tk-dk-mo" hidden>Chưa có tài khoản? <button type="button" class="tk-nut" id="nutMoDK">Đăng ký học viên</button></p>
+  </section>
+
+  <!-- Học viên tự đăng ký: tài khoản mới chờ quản trị viên duyệt -->
+  <section id="khungDK" class="tk-the" hidden aria-labelledby="tdDK">
+    <h1 id="tdDK">Đăng ký học viên</h1>
+    <p class="tk-mut">Đăng ký xong, quản trị viên sẽ duyệt và giao giáo viên phụ trách. Khi được duyệt, bạn đăng nhập bằng tên và mật khẩu đã đặt ở đây.</p>
+    <form id="fDK" novalidate>
+      <label class="tk-lab" for="dkHo">Họ và tên</label>
+      <input id="dkHo" name="ho_ten" autocomplete="name" maxlength="80" required>
+      <label class="tk-lab" for="dkTen">Tên đăng nhập</label>
+      <input id="dkTen" name="ten_dang_nhap" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required>
+      <p class="tk-mut tk-nho">Viết liền, không dấu, ví dụ: <i>lananh</i> hoặc <i>hoang.van.a</i></p>
+      <label class="tk-lab" for="dkMk">Mật khẩu</label>
+      <div class="tk-mk"><input id="dkMk" type="password" autocomplete="new-password" required><button type="button" class="tk-hien" data-hien="dkMk" aria-pressed="false">Hiện</button></div>
+      <p class="tk-mut tk-nho">Ít nhất 8 ký tự, có cả chữ và số. Ví dụ: <i>Lua2Mua@Ban</i></p>
+      <label class="tk-lab" for="dkMk2">Nhập lại mật khẩu</label>
+      <input id="dkMk2" type="password" autocomplete="new-password" required>
+      <label class="tk-lab" for="dkGhiChu">Thôn, bản hoặc lớp <span class="tk-mut tk-nho">(không bắt buộc)</span></label>
+      <input id="dkGhiChu" name="ghi_chu" maxlength="200" placeholder="Ví dụ: Bản Nà Cạn, lớp tối thứ 3">
+      <div class="tk-bay" aria-hidden="true"><label for="dkWeb">Trang web</label><input id="dkWeb" name="trang_web" tabindex="-1" autocomplete="off"></div>
+      <p id="loiDK" class="tk-loi" role="alert"></p>
+      <button class="tk-nut xanh to" id="nutDK" type="submit">GỬI ĐĂNG KÝ</button>
+    </form>
+    <div class="tk-hang"><button class="tk-nut" id="nutVeDN" type="button">← Đã có tài khoản? Đăng nhập</button></div>
+  </section>
+
+  <!-- Đăng ký xong -->
+  <section id="khungDKXong" class="tk-the" hidden aria-labelledby="tdDKXong">
+    <h1 id="tdDKXong">Đã gửi đăng ký</h1>
+    <p class="tk-canh-bao">Tài khoản <b id="dkTenXong"></b> đang chờ quản trị viên duyệt.</p>
+    <p class="tk-mut">Hãy nhớ tên đăng nhập và mật khẩu vừa đặt. Khi được duyệt (thường trong buổi học tới), bạn vào trang này và đăng nhập như bình thường.</p>
+    <button class="tk-nut xanh to" id="nutXongDN" type="button">VỀ TRANG ĐĂNG NHẬP</button>
   </section>
 
   <!-- Đổi mật khẩu -->

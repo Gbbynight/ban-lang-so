@@ -14,13 +14,15 @@
       const t = await A.goi('GET', 'api/qt/thong-ke');
       $('#demCho').textContent = t.bai_nop['cho-duyet'] || '';
       $('#demSoan').textContent = t.bai_soan_cho_duyet || '';
-      el.innerHTML = `${t.tk_chua_doi_mk.length ? `<p class="tk-canh-bao">Tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: <b>${t.tk_chua_doi_mk.map(esc).join(', ')}</b>. Phải đổi trước khi dùng chính thức.</p>` : ''}
+      $('#demDK').textContent = t.cho_duyet_dang_ky || '';
+      el.innerHTML = `${t.cho_duyet_dang_ky ? `<p class="tk-canh-bao">Có <b>${t.cho_duyet_dang_ky}</b> học viên tự đăng ký đang chờ duyệt. <button class="tk-nut nho" id="nutXemDK" type="button">Xem và duyệt</button></p>` : ''}${t.tk_chua_doi_mk.length ? `<p class="tk-canh-bao">Tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: <b>${t.tk_chua_doi_mk.map(esc).join(', ')}</b>. Phải đổi trước khi dùng chính thức.</p>` : ''}
       <div class="tk-o">
         <div><b>${t.tai_khoan.hocvien}</b><span>học viên</span></div><div><b>${t.tai_khoan.giaovien}</b><span>giáo viên</span></div>
         <div><b>${t.tai_khoan.admin}</b><span>quản trị viên</span></div><div><b>${t.bi_khoa}</b><span>tài khoản bị khóa</span></div>
         <div><b>${t.bai_nop['cho-duyet']}</b><span>bài chờ duyệt</span></div><div><b>${t.bai_nop['da-duyet']}</b><span>bài đã duyệt</span></div>
         <div><b>${t.bai_nop['lam-lai']}</b><span>bài yêu cầu làm lại</span></div><div><b>${t.bai_nop_7_ngay}</b><span>bài nộp trong 7 ngày</span></div>
         <div><b>${t.bai_soan_cho_duyet}</b><span>bài soạn chờ Admin duyệt</span></div>
+        <div${t.cho_duyet_dang_ky ? ' class="can-xem"' : ''}><b>${t.cho_duyet_dang_ky || 0}</b><span>đăng ký học viên chờ duyệt</span></div>
         <div><b>${t.luot_hoan_thanh}</b><span>lượt học xong bài</span></div><div><b>${t.luot_tu_kiem_tra}</b><span>lượt tự kiểm tra</span></div>
         <div><b>${t.ti_le_dung == null ? '–' : String(t.ti_le_dung).replace('.', ',') + '%'}</b><span>tỉ lệ câu đúng khi tự kiểm tra</span></div><div><b>${t.hoc_vien_hoat_dong_7_ngay}</b><span>học viên đăng nhập trong 7 ngày</span></div>
       </div>
@@ -29,6 +31,7 @@
       <p class="tk-mut">Chế độ máy chủ: <b>${t.che_do === 'chinh-thuc' ? 'Chính thức (bắt buộc đổi mật khẩu tạm)' : 'Thử nghiệm'}</b>.</p>`;
     } catch (e) { loiHop(el, e); }
   }
+  $('#tongQuan').addEventListener('click', e => { if (e.target.closest('#nutXemDK')) datLoc('cho-duyet', true); });
 
   /* ---------- Tài khoản ---------- */
   const giaoVienOpts = (chon) => '<option value="">(chưa phân công)</option>' + dsTK.filter(u => u.vai_tro === 'giaovien').map(g => `<option value="${g.id}"${g.id === chon ? ' selected' : ''}>${esc(g.ho_ten)} (${esc(g.ten_dang_nhap)})</option>`).join('');
@@ -37,17 +40,34 @@
     try {
       dsTK = (await A.goi('GET', 'api/qt/tai-khoan')).tai_khoan;
       $('#tGV').innerHTML = giaoVienOpts();
-      const ds = dsTK.filter(u => !locVT || u.vai_tro === locVT);
-      el.innerHTML = ds.map(u => `<article class="tk-bai" data-u="${u.id}">
-        <header><div><b>${esc(u.ho_ten)}</b> <span class="tk-mut">(${esc(u.ten_dang_nhap)})</span><div class="tk-mut">${VT[u.vai_tro]}${u.vai_tro === 'hocvien' ? ' · GV: ' + esc(u.giao_vien || 'chưa phân công') : ''}${u.vai_tro === 'giaovien' ? ' · ' + u.so_hoc_vien + ' học viên' : ''}</div></div>
+      const soCho = dsTK.filter(u => u.cho_duyet).length;
+      $('#demDK').textContent = soCho || '';
+      const ds = dsTK.filter(u => !locVT || (locVT === 'cho-duyet' ? u.cho_duyet : u.vai_tro === locVT))
+        .sort((a, b) => (b.cho_duyet || 0) - (a.cho_duyet || 0));
+      el.innerHTML = ds.map(u => u.cho_duyet ? theChoDuyet(u) : `<article class="tk-bai" data-u="${u.id}">
+        <header><div><b>${esc(u.ho_ten)}</b> <span class="tk-mut">(${esc(u.ten_dang_nhap)})</span><div class="tk-mut">${VT[u.vai_tro]}${u.vai_tro === 'hocvien' ? ' · GV: ' + esc(u.giao_vien || 'chưa phân công') : ''}${u.vai_tro === 'giaovien' ? ' · ' + u.so_hoc_vien + ' học viên' : ''}${u.tu_dang_ky ? ' · tự đăng ký' : ''}</div></div>
           <span>${u.bi_khoa ? '<span class="tk-tt redo">Đang khóa</span>' : '<span class="tk-tt ok">Hoạt động</span>'} ${u.phai_doi_mk ? '<span class="tk-tt wait">Chưa đổi MK</span>' : ''}</span></header>
         <div class="tk-mut">${u.ghi_chu ? esc(u.ghi_chu) + ' · ' : ''}Đăng nhập gần nhất: ${u.dang_nhap_cuoi ? esc(A.ngay(u.dang_nhap_cuoi)) : 'chưa'}</div>
         <div class="tk-hang">
           <button class="tk-nut nho" data-act="sua">Sửa, phân quyền</button>
           <button class="tk-nut nho" data-act="mk">Đặt lại mật khẩu</button>
           ${u.id === toi.id ? '' : `<button class="tk-nut nho" data-act="khoa">${u.bi_khoa ? 'Mở khóa' : 'Khóa'}</button><button class="tk-nut nho do" data-act="xoa">Xóa</button>`}
-        </div><div class="tk-mo"></div></article>`).join('') || '<p class="tk-trong">Không có tài khoản.</p>';
+        </div><div class="tk-mo"></div></article>`).join('') || `<p class="tk-trong">${locVT === 'cho-duyet' ? 'Không có đăng ký nào đang chờ duyệt.' : 'Không có tài khoản.'}</p>`;
     } catch (e) { loiHop(el, e); }
+  }
+  /* Thẻ đăng ký chờ duyệt: chọn giáo viên phụ trách rồi Duyệt, hoặc Từ chối (xóa đăng ký) */
+  function theChoDuyet(u) {
+    return `<article class="tk-bai tk-cho-dk" data-u="${u.id}">
+      <header><div><b>${esc(u.ho_ten)}</b> <span class="tk-mut">(${esc(u.ten_dang_nhap)})</span><div class="tk-mut">${VT[u.vai_tro]} · đăng ký lúc ${esc(A.ngay(u.tao_luc))}</div></div>
+        <span class="tk-tt dk">Chờ duyệt (tự đăng ký)</span></header>
+      ${u.ghi_chu ? `<div class="tk-mut">Ghi chú: ${esc(u.ghi_chu)}</div>` : ''}
+      <div class="tk-luoi">${u.vai_tro === 'hocvien' ? `<div><label class="tk-lab" for="dGV${u.id}">Giáo viên phụ trách</label><select id="dGV${u.id}">${giaoVienOpts()}</select></div>` : ''}
+        <div class="tk-full tk-hang"><button class="tk-nut xanh" data-act="duyet">Duyệt</button><button class="tk-nut nho" data-act="sua">Sửa thông tin</button><button class="tk-nut nho do" data-act="tuchoi">Từ chối</button></div></div>
+      <div class="tk-mo"></div></article>`;
+  }
+  function datLoc(vt, moTabTK) {
+    locVT = vt; $$('[data-vt]').forEach(x => x.classList.toggle('on', x.dataset.vt === vt));
+    if (moTabTK) { history.replaceState(null, '', '#tai-khoan'); moTab('tai-khoan'); } else taiKhoan();
   }
   $('#tVT').addEventListener('change', () => { $('#oGV').hidden = $('#tVT').value !== 'hocvien'; });
   $('#fThem').addEventListener('submit', async e => {
@@ -58,7 +78,7 @@
       A.thongBao('Đã thêm tài khoản.', 'ok'); $('#fThem').reset(); $('#oGV').hidden = false; taiKhoan();
     } catch (er) { out.textContent = er.message; }
   });
-  $$('[data-vt]').forEach(b => b.addEventListener('click', () => { locVT = b.dataset.vt; $$('[data-vt]').forEach(x => x.classList.toggle('on', x === b)); taiKhoan(); }));
+  $$('[data-vt]').forEach(b => b.addEventListener('click', () => datLoc(b.dataset.vt)));
   $('#dsTK').addEventListener('click', async e => {
     const b = e.target.closest('[data-act],[data-luu]'); if (!b) return;
     const the = b.closest('[data-u]'), id = +the.dataset.u, u = dsTK.find(x => x.id === id), mo = the.querySelector('.tk-mo');
@@ -85,6 +105,15 @@
         A.thongBao(`Đã đặt lại mật khẩu cho ${u.ten_dang_nhap}.`, 'ok'); return taiKhoan();
       }
       if (act === 'khoa') { await A.goi('POST', `api/qt/tai-khoan/${id}/khoa`, { khoa: !u.bi_khoa }); A.thongBao(u.bi_khoa ? 'Đã mở khóa.' : 'Đã khóa tài khoản.', 'ok'); return taiKhoan(); }
+      if (act === 'duyet') {
+        const sel = $(`#dGV${id}`), gv = sel ? +sel.value || null : null;
+        await A.goi('POST', `api/qt/tai-khoan/${id}/duyet`, { giao_vien_id: gv });
+        A.thongBao(`Đã duyệt ${u.ten_dang_nhap}${gv ? ', đã giao giáo viên phụ trách' : ''}. Học viên đăng nhập được ngay.`, 'ok'); return taiKhoan();
+      }
+      if (act === 'tuchoi') {
+        if (b.dataset.xacNhan !== '1') { b.dataset.xacNhan = '1'; b.textContent = 'Bấm lần nữa để từ chối'; setTimeout(() => { b.dataset.xacNhan = ''; b.textContent = 'Từ chối'; }, 5000); return; }
+        await A.goi('DELETE', `api/qt/tai-khoan/${id}`); A.thongBao(`Đã từ chối đăng ký ${u.ten_dang_nhap}.`, 'ok'); return taiKhoan();
+      }
       if (act === 'xoa') {
         if (b.dataset.xacNhan !== '1') { b.dataset.xacNhan = '1'; b.textContent = 'Bấm lần nữa để xóa hẳn'; setTimeout(() => { b.dataset.xacNhan = ''; b.textContent = 'Xóa'; }, 5000); return; }
         await A.goi('DELETE', `api/qt/tai-khoan/${id}`); A.thongBao(`Đã xóa ${u.ten_dang_nhap}.`, 'ok'); return taiKhoan();
@@ -169,7 +198,8 @@
   const HD = { 'dang-nhap': 'Đăng nhập', 'dang-nhap-sai': 'Đăng nhập sai', 'dang-nhap-bi-khoa': 'Tài khoản khóa thử đăng nhập', 'dang-xuat': 'Đăng xuất', 'doi-mat-khau': 'Đổi mật khẩu',
     'nop-bai': 'Nộp bài', 'rut-bai': 'Rút bài', 'duyet-bai': 'Duyệt bài', 'yeu-cau-lam-lai': 'Yêu cầu làm lại', 'tu-choi-truy-cap': 'Bị từ chối truy cập', 'tu-choi-xem-tep': 'Bị từ chối xem tệp',
     'them-tai-khoan': 'Thêm tài khoản', 'sua-tai-khoan': 'Sửa tài khoản', 'xoa-tai-khoan': 'Xóa tài khoản', 'khoa-tai-khoan': 'Khóa tài khoản', 'mo-khoa-tai-khoan': 'Mở khóa tài khoản',
-    'dat-lai-mat-khau': 'Đặt lại mật khẩu', 'phan-quyen': 'Phân quyền', 'phan-cong': 'Phân công', 'xoa-bai-nop': 'Xóa bài nộp', 'sua-noi-dung': 'Sửa nội dung bài', 'sua-cai-dat': 'Sửa cài đặt', 'khoi-tao': 'Khởi tạo hệ thống' };
+    'dat-lai-mat-khau': 'Đặt lại mật khẩu', 'phan-quyen': 'Phân quyền', 'phan-cong': 'Phân công', 'xoa-bai-nop': 'Xóa bài nộp', 'sua-noi-dung': 'Sửa nội dung bài', 'sua-cai-dat': 'Sửa cài đặt', 'khoi-tao': 'Khởi tạo hệ thống',
+    'dang-ky': 'Học viên tự đăng ký', 'dang-nhap-cho-duyet': 'Đăng nhập khi chưa được duyệt', 'duyet-dang-ky': 'Duyệt đăng ký', 'tu-choi-dang-ky': 'Từ chối đăng ký' };
   async function nhatKy() {
     const el = $('#nhatKy');
     try { const r = await A.goi('GET', 'api/qt/nhat-ky');
@@ -180,13 +210,13 @@
   /* ---------- Cài đặt ---------- */
   async function caiDat() {
     try { const c = (await A.goi('GET', 'api/qt/cai-dat')).cai_dat;
-      $('#cdTen').value = c.ten_don_vi; $('#cdNop').checked = c.cho_phep_nop_bai === '1'; $('#cdHV').value = c.gio_phien_hoc_vien;
+      $('#cdTen').value = c.ten_don_vi; $('#cdNop').checked = c.cho_phep_nop_bai === '1'; $('#cdDK').checked = c.cho_phep_dang_ky === '1'; $('#cdHV').value = c.gio_phien_hoc_vien;
       $('#cdCB').value = c.gio_phien_can_bo; $('#cdAm').value = c.dung_luong_ghi_am_mb; $('#cdAnh').value = c.dung_luong_anh_mb;
     } catch (e) { A.thongBao(e.message, 'loi'); }
   }
   $('#fCD').addEventListener('submit', async e => {
     e.preventDefault();
-    try { await A.goi('PUT', 'api/qt/cai-dat', { ten_don_vi: $('#cdTen').value, cho_phep_nop_bai: $('#cdNop').checked, gio_phien_hoc_vien: $('#cdHV').value,
+    try { await A.goi('PUT', 'api/qt/cai-dat', { ten_don_vi: $('#cdTen').value, cho_phep_nop_bai: $('#cdNop').checked, cho_phep_dang_ky: $('#cdDK').checked, gio_phien_hoc_vien: $('#cdHV').value,
       gio_phien_can_bo: $('#cdCB').value, dung_luong_ghi_am_mb: $('#cdAm').value, dung_luong_anh_mb: $('#cdAnh').value });
       A.thongBao('Đã lưu cài đặt.', 'ok'); caiDat(); } catch (er) { A.thongBao(er.message, 'loi'); }
   });

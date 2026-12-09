@@ -105,10 +105,17 @@ CREATE TABLE IF NOT EXISTS nhat_ky (
 );
 `);
 
+/* Nâng cấp CSDL cũ (không mất dữ liệu): thêm cột còn thiếu vào bảng đã có.
+   cho_duyet = 1: tài khoản học viên tự đăng ký, chờ Admin duyệt mới đăng nhập được (09/12/2026). */
+const cotCo = (bang, cot) => db.prepare(`PRAGMA table_info(${bang})`).all().some(c => c.name === cot);
+if (!cotCo('nguoi_dung', 'cho_duyet')) db.exec('ALTER TABLE nguoi_dung ADD COLUMN cho_duyet INTEGER NOT NULL DEFAULT 0');
+if (!cotCo('nguoi_dung', 'tu_dang_ky')) db.exec('ALTER TABLE nguoi_dung ADD COLUMN tu_dang_ky INTEGER NOT NULL DEFAULT 0');
+
 /* Cài đặt mặc định (Admin sửa được ở trang Quản trị → Cài đặt) */
 const CAI_DAT_MAC_DINH = {
   ten_don_vi: 'Xã Tràng Định – tỉnh Lạng Sơn',
   cho_phep_nop_bai: '1',
+  cho_phep_dang_ky: '1',          // học viên tự đăng ký trên trang đăng nhập; tài khoản mới chờ Admin duyệt
   gio_phien_hoc_vien: '720',     // 30 ngày
   gio_phien_can_bo: '12',
   dung_luong_ghi_am_mb: '10',

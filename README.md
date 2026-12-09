@@ -35,6 +35,8 @@ Một trang đăng nhập chung. Sau khi đăng nhập, máy chủ tự đưa m�
 
 > ⚠️ **Phải đổi cả 3 mật khẩu trước khi dùng chính thức.** Trong mã nguồn chỉ có **chuỗi băm scrypt** của các mật khẩu này, không có mật khẩu dạng chữ. Khi chạy với `CHE_DO=chinh-thuc`, máy chủ **bắt buộc** đổi mật khẩu thử nghiệm trước khi làm bất cứ việc gì khác. Có thể đặt mật khẩu riêng ngay từ lần chạy đầu bằng biến môi trường `MK_ADMIN`, `MK_GIAOVIEN`, `MK_HOCVIEN` (xem [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)).
 
+**Học viên tự đăng ký:** trang đăng nhập có nút *Đăng ký học viên*. Tài khoản mới luôn là Học viên và phải được Admin duyệt (mục *Tài khoản* → *Chờ duyệt*, chọn giáo viên phụ trách) mới đăng nhập được. Admin bật, tắt đăng ký trong *Cài đặt*. Mỗi máy tối đa 3 lần đăng ký trong 10 phút.
+
 **Bảo mật:** mật khẩu băm scrypt có muối riêng; phiên đăng nhập bằng cookie `HttpOnly`, `SameSite=Lax` (thêm `Secure` khi chạy HTTPS); nhập sai 5 lần thì tạm khóa 10 phút; mọi thao tác ghi cần tiêu đề chống giả mạo; tệp nộp được kiểm tra loại bằng nội dung, đặt tên ngẫu nhiên, chỉ chủ bài, giáo viên được phân công và Admin mở được; máy chủ chỉ phục vụ các thư mục giao diện, không lộ mã máy chủ hay CSDL; có nhật ký thao tác và truy cập bị từ chối.
 
 ## Chức năng chính
@@ -42,6 +44,7 @@ Một trang đăng nhập chung. Sau khi đăng nhập, máy chủ tự đưa m�
 | Nhóm | Chức năng |
 |---|---|
 | Lộ trình | 341 mục bài, tìm bài gõ không dấu, nút **Học tiếp**, **Nghe hướng dẫn** |
+| Học liệu dùng thử | 30 bài: 10 bài đầu Học vần, 10 bài đầu Toán kỳ 1, 10 bài đầu Tự nhiên và Xã hội kỳ 3 (chờ GV duyệt) |
 | Trình học | Thanh bước, Bước trước / Tiếp tục / Thoát, ghi nhớ bước đang học, nút **Bài tiếp** |
 | Hoạt động | Đánh vần, tạo tiếng, ghép thẻ với tranh, ghép câu với tranh, chọn dấu thanh, đọc từ/câu chọn tranh đúng |
 | Phát âm (V8) | Đọc vào micro, chấm 0–100 điểm, tô màu từng tiếng, chỉ lỗi âm đầu/vần/dấu thanh; nút micro ngay trong bài; dự phòng ghi âm – nghe lại khi trình duyệt không hỗ trợ |

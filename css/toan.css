@@ -64,3 +64,16 @@ button.tv[aria-pressed=true]::after{content:"✓";position:absolute;right:-4px;t
 /* bài soạn trên ứng dụng */
 .sbanh{margin:0 0 14px;text-align:center}.sbanh img{max-width:100%;max-height:420px;border-radius:16px;border:2px solid var(--line);background:#fff}
 .sbdong li{margin:0 0 10px}.sbdong .say{vertical-align:middle}
+
+/* TN&XH kỳ 3 (js/hoc-lieu-tnxh.js): sơ đồ thế hệ, họ nội – họ ngoại, bảng hoạt động – sản phẩm */
+.sodo{display:grid;gap:14px}
+.sodo.ho,.sodo.bang{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sdnhom{background:var(--soft);border-radius:18px;padding:12px 14px;min-width:0}
+.sdnhom h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:20px;margin:0 0 8px;line-height:1.35}
+.sdhang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0}
+.sdhang>b{font-size:17px;min-width:9.5em}
+.sdo{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.sdo span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.sodo.the-he .sdhang{flex-direction:column;align-items:center;text-align:center}
+.sodo.the-he .sdhang>b{min-width:0}
+.sodo.the-he .sdhang+.sdhang::before{content:"↓";display:block;font-size:22px;font-weight:800;color:var(--g);line-height:1}

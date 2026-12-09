@@ -10,7 +10,17 @@ Học viên học bài và nộp bài. Giáo viên duyệt bài nộp và soạn
 | --- | --- | --- | --- |
 | Học viên | Ứng dụng học (lộ trình, bài học) | Học bài, luyện tập, tự kiểm tra; nộp bài đọc (ghi âm) hoặc bài viết (ảnh) | Không thấy bài của người khác, không vào trang giáo viên hay trang quản trị |
 | Giáo viên | Trang giáo viên: Bài cần duyệt, Học viên của tôi, Soạn bài | Duyệt bài của học viên được phân công; soạn bài mới và gửi Admin duyệt | Không đăng bài, không sửa bài đã đăng, không quản lý tài khoản |
-| Quản trị viên (Admin) | Trang quản trị: Tổng quan, Tài khoản, Phân công, Bài nộp, Kết quả học tập, Nội dung bài học, Soạn và đăng bài, Nhật ký, Cài đặt | Tạo tài khoản, phân công học viên, duyệt bài nộp, soạn bài, đăng, trả lại, gỡ bài | – |
+| Quản trị viên (Admin) | Trang quản trị: Tổng quan, Tài khoản, Phân công, Bài nộp, Kết quả học tập, Nội dung bài học, Soạn và đăng bài, Nhật ký, Cài đặt | Tạo tài khoản, duyệt học viên tự đăng ký, phân công học viên, duyệt bài nộp, soạn bài, đăng, trả lại, gỡ bài | – |
+
+## Học viên tự đăng ký tài khoản
+
+1. Học viên mở trang đăng nhập, bấm **Đăng ký học viên** (hoặc mở đường link `…/dang-nhap.html?dang-ky=1` do giáo viên gửi).
+2. Điền họ và tên, tên đăng nhập viết liền không dấu (ví dụ `lananh`), mật khẩu ít nhất 8 ký tự có chữ và số, thôn/bản hoặc lớp. Bấm **Gửi đăng ký**.
+3. Tài khoản ở trạng thái **Chờ duyệt**, chưa đăng nhập được.
+4. Admin vào trang quản trị → **Tài khoản** → lọc **Chờ duyệt**, xem họ tên và ghi chú, chọn **giáo viên phụ trách**, bấm **Duyệt**. Nếu không đúng người thì bấm **Từ chối** hai lần.
+5. Học viên đăng nhập bằng tên và mật khẩu đã tự đặt, vào học ngay. Giáo viên được giao sẽ thấy học viên trong mục *Học viên của tôi*.
+
+Giáo viên không duyệt được đăng ký: hãy báo Admin khi có học viên mới đăng ký. Admin có thể tắt đăng ký trong **Cài đặt** (bỏ chọn *Cho phép học viên tự đăng ký*); khi đó chỉ Admin tạo tài khoản như trước.
 
 ## Học viên nộp bài
 

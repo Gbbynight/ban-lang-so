@@ -99,7 +99,9 @@ async function docJSON(req) {
   try { return JSON.parse(b.toString('utf8') || '{}'); } catch (e) { throw Object.assign(new Error('Dữ liệu gửi lên không hợp lệ.'), { code: 400 }); }
 }
 const chuoi = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
-const ipCua = req => (TIN_PROXY && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '';
+/* Sau proxy (Cloudflare, Nginx, Render…): lấy địa chỉ CUỐI trong X-Forwarded-For – do proxy gần nhất thêm vào, máy khách không giả được
+   (địa chỉ đầu tiên có thể do chính máy khách tự ghi để lách giới hạn số lần đăng nhập, đăng ký). */
+const ipCua = req => (TIN_PROXY && String(req.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean).pop()) || req.socket.remoteAddress || '';
 const laHTTPS = req => !!req.socket.encrypted || (TIN_PROXY && req.headers['x-forwarded-proto'] === 'https');
 
 function ghiNhatKy(nd, hanhDong, chiTiet, req) {
@@ -119,7 +121,7 @@ function nguoiDungTuPhien(req) {
   const t = docCookie(req)[COOKIE]; if (!t) return null;
   const r = db.prepare(`SELECT u.*, p.het_han FROM phien p JOIN nguoi_dung u ON u.id = p.nguoi_dung_id WHERE p.ma_bam = ?`).get(bm.bamMaPhien(t));
   if (!r) return null;
-  if (r.het_han < Date.now() || r.bi_khoa) { db.prepare('DELETE FROM phien WHERE ma_bam = ?').run(bm.bamMaPhien(t)); return null; }
+  if (r.het_han < Date.now() || r.bi_khoa || r.cho_duyet) { db.prepare('DELETE FROM phien WHERE ma_bam = ?').run(bm.bamMaPhien(t)); return null; }
   return r;
 }
 const congKhai = u => ({ id: u.id, ten_dang_nhap: u.ten_dang_nhap, ho_ten: u.ho_ten, vai_tro: u.vai_tro, ten_vai_tro: VAI_TRO[u.vai_tro],
@@ -237,6 +239,7 @@ async function api(req, res, url, nd) {
     if (!dung) { ghiSai('ip|' + ip + '|' + ten); ghiSai('tk|' + ten); ghiNhatKy(null, 'dang-nhap-sai', 'Tên: ' + ten, req);
       return loi(res, 401, 'Tên đăng nhập hoặc mật khẩu chưa đúng. Hãy thử lại.'); }
     if (u.bi_khoa) { ghiNhatKy(u, 'dang-nhap-bi-khoa', '', req); return loi(res, 403, 'Tài khoản này đang bị khóa. Hãy liên hệ quản trị viên.'); }
+    if (u.cho_duyet) { ghiNhatKy(u, 'dang-nhap-cho-duyet', '', req); return loi(res, 403, 'Tài khoản đang chờ quản trị viên duyệt. Khi được duyệt, bạn đăng nhập lại bằng mật khẩu đã đặt.', { cho_duyet: true }); }
     SAI.delete('ip|' + ip + '|' + ten); SAI.delete('tk|' + ten);
     const cd = caiDat(), gio = +(u.vai_tro === 'hocvien' ? cd.gio_phien_hoc_vien : cd.gio_phien_can_bo) || 12;
     const t = bm.taoMaPhien();
@@ -245,6 +248,30 @@ async function api(req, res, url, nd) {
     datCookie(req, res, t, gio * 3600);
     ghiNhatKy(u, 'dang-nhap', '', req);
     return json(res, 200, { ok: true, nguoi_dung: congKhai(u), chuyen_den: TRANG_CHU[u.vai_tro], che_do: CHINH_THUC ? 'chinh-thuc' : 'thu-nghiem' });
+  }
+
+  /* Học viên tự đăng ký (09/12/2026): tài khoản mới là Học viên, chờ Admin duyệt mới đăng nhập được */
+  if (p === '/api/dang-ky' && m === 'GET') return json(res, 200, { mo: caiDat().cho_phep_dang_ky === '1' });
+  if (p === '/api/dang-ky' && m === 'POST') {
+    const cd = caiDat();
+    if (cd.cho_phep_dang_ky !== '1') return loi(res, 403, 'Hiện chưa nhận đăng ký mới. Hãy nhờ giáo viên hoặc quản trị viên tạo tài khoản.');
+    const b = await docJSON(req), ip = ipCua(req);
+    if (chuoi(b.trang_web, 200)) return json(res, 201, { ok: true });   /* ô bẫy máy tự điền: bỏ qua, không báo lỗi */
+    const cho = biChan('dk|' + ip);
+    if (cho) return loi(res, 429, `Máy này vừa đăng ký nhiều lần. Hãy đợi ${cho} phút rồi thử lại.`);
+    const ten = chuoi(b.ten_dang_nhap, 40).toLowerCase(), ho = chuoi(b.ho_ten, 80);
+    if (!ho) return loi(res, 400, 'Hãy nhập họ và tên.');
+    if (!/^[a-z0-9._-]{3,40}$/.test(ten)) return loi(res, 400, 'Tên đăng nhập 3–40 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, gạch ngang. Ví dụ: nguyenvana');
+    const l = bm.loiMatKhau(b.mat_khau); if (l) return loi(res, 400, l);
+    if (b.mat_khau_2 !== undefined && String(b.mat_khau_2) !== String(b.mat_khau)) return loi(res, 400, 'Hai lần nhập mật khẩu chưa giống nhau.');
+    if (db.prepare('SELECT 1 FROM nguoi_dung WHERE ten_dang_nhap = ?').get(ten)) return loi(res, 409, 'Tên đăng nhập này đã có người dùng. Hãy chọn tên khác, ví dụ thêm số vào cuối.');
+    if (db.prepare('SELECT COUNT(*) AS n FROM nguoi_dung WHERE cho_duyet = 1').get().n >= 300) return loi(res, 503, 'Đang có nhiều đăng ký chờ duyệt. Hãy thử lại sau hoặc nhờ giáo viên tạo tài khoản.');
+    const gc = chuoi(b.ghi_chu, 200);
+    db.prepare(`INSERT INTO nguoi_dung(ten_dang_nhap, ho_ten, vai_tro, mat_khau_bam, phai_doi_mk, cho_duyet, tu_dang_ky, ghi_chu) VALUES (?, ?, 'hocvien', ?, 0, 1, 1, ?)`)
+      .run(ten, ho, bm.bamMatKhau(b.mat_khau), gc);
+    for (let i = 0; i < 2; i++) ghiSai('dk|' + ip);   /* tối đa 3 lần đăng ký trong 10 phút cho mỗi máy */
+    ghiNhatKy(null, 'dang-ky', `${ten} – ${ho}${gc ? ' – ' + gc : ''}`, req);
+    return json(res, 201, { ok: true });
   }
 
   if (!nd) return loi(res, 401, 'Bạn cần đăng nhập.', { can_dang_nhap: true });
@@ -359,7 +386,7 @@ function xoaBaiNop(b) {
   db.prepare('DELETE FROM bai_nop WHERE id = ?').run(b.id);
 }
 const soAdminConHoatDong = (truId) => db.prepare("SELECT COUNT(*) AS n FROM nguoi_dung WHERE vai_tro = 'admin' AND bi_khoa = 0 AND id <> ?").get(truId || 0).n;
-const SQL_TK = `SELECT u.id, u.ten_dang_nhap, u.ho_ten, u.vai_tro, u.bi_khoa, u.phai_doi_mk, u.la_tk_thu, u.ghi_chu, u.tao_luc, u.dang_nhap_cuoi,
+const SQL_TK = `SELECT u.id, u.ten_dang_nhap, u.ho_ten, u.vai_tro, u.bi_khoa, u.cho_duyet, u.tu_dang_ky, u.phai_doi_mk, u.la_tk_thu, u.ghi_chu, u.tao_luc, u.dang_nhap_cuoi,
   (SELECT group_concat(g.ho_ten, ', ') FROM phan_cong pc JOIN nguoi_dung g ON g.id = pc.giao_vien_id WHERE pc.hoc_vien_id = u.id) AS giao_vien,
   (SELECT COUNT(*) FROM phan_cong pc WHERE pc.giao_vien_id = u.id) AS so_hoc_vien FROM nguoi_dung u`;
 
@@ -371,6 +398,7 @@ async function quanTri(req, res, url, nd) {
     return json(res, 200, {
       tai_khoan: Object.fromEntries(['admin', 'giaovien', 'hocvien'].map(v => [v, dem('SELECT COUNT(*) AS n FROM nguoi_dung WHERE vai_tro = ?', v)])),
       bi_khoa: dem('SELECT COUNT(*) AS n FROM nguoi_dung WHERE bi_khoa = 1'),
+      cho_duyet_dang_ky: dem('SELECT COUNT(*) AS n FROM nguoi_dung WHERE cho_duyet = 1'),
       tk_chua_doi_mk: db.prepare('SELECT ten_dang_nhap FROM nguoi_dung WHERE phai_doi_mk = 1').all().map(r => r.ten_dang_nhap),
       bai_nop: Object.fromEntries(['cho-duyet', 'da-duyet', 'lam-lai'].map(t => [t, dem('SELECT COUNT(*) AS n FROM bai_nop WHERE trang_thai = ?', t)])),
       bai_soan_cho_duyet: SB.demChoDuyet(),
@@ -401,7 +429,7 @@ async function quanTri(req, res, url, nd) {
     ghiNhatKy(nd, 'them-tai-khoan', `${ten} (${VAI_TRO[vt]})`, req);
     return json(res, 201, { ok: true, tai_khoan: db.prepare(SQL_TK + ' WHERE u.id = ?').get(id) });
   }
-  k = /^\/api\/qt\/tai-khoan\/(\d+)(?:\/(khoa|dat-lai-mat-khau))?$/.exec(p);
+  k = /^\/api\/qt\/tai-khoan\/(\d+)(?:\/(khoa|dat-lai-mat-khau|duyet))?$/.exec(p);
   if (k) {
     const id = +k[1], u = db.prepare('SELECT * FROM nguoi_dung WHERE id = ?').get(id);
     if (!u) return loi(res, 404, 'Không tìm thấy tài khoản.');
@@ -427,7 +455,16 @@ async function quanTri(req, res, url, nd) {
       if (u.vai_tro === 'admin' && !soAdminConHoatDong(u.id)) return loi(res, 400, 'Phải còn ít nhất một quản trị viên.');
       db.prepare('SELECT * FROM bai_nop WHERE hoc_vien_id = ?').all(id).forEach(xoaBaiNop);
       db.prepare('DELETE FROM nguoi_dung WHERE id = ?').run(id);
-      ghiNhatKy(nd, 'xoa-tai-khoan', `${u.ten_dang_nhap} (${VAI_TRO[u.vai_tro]})`, req);
+      ghiNhatKy(nd, u.cho_duyet ? 'tu-choi-dang-ky' : 'xoa-tai-khoan', `${u.ten_dang_nhap} (${VAI_TRO[u.vai_tro]})`, req);
+      return json(res, 200, { ok: true });
+    }
+    if (k[2] === 'duyet' && m === 'POST') {
+      if (!u.cho_duyet) return loi(res, 400, 'Tài khoản này không chờ duyệt.');
+      const b = await docJSON(req);
+      db.prepare("UPDATE nguoi_dung SET cho_duyet = 0, sua_luc = datetime('now') WHERE id = ?").run(id);
+      const gv = +b.giao_vien_id ? db.prepare("SELECT id, ten_dang_nhap FROM nguoi_dung WHERE id = ? AND vai_tro = 'giaovien'").get(+b.giao_vien_id) : null;
+      if (gv) db.prepare('INSERT OR IGNORE INTO phan_cong VALUES (?, ?)').run(gv.id, id);
+      ghiNhatKy(nd, 'duyet-dang-ky', `${u.ten_dang_nhap}${gv ? ' – phân công cho ' + gv.ten_dang_nhap : ''}`, req);
       return json(res, 200, { ok: true });
     }
     if (k[2] === 'khoa' && m === 'POST') {
@@ -496,6 +533,7 @@ async function quanTri(req, res, url, nd) {
     const chuan = {
       ten_don_vi: v => chuoi(v, 120) || cu.ten_don_vi,
       cho_phep_nop_bai: v => (v === true || v === '1' || v === 1) ? '1' : '0',
+      cho_phep_dang_ky: v => (v === true || v === '1' || v === 1) ? '1' : '0',
       gio_phien_hoc_vien: v => String(Math.min(2160, Math.max(1, Math.round(+v) || 720))),
       gio_phien_can_bo: v => String(Math.min(168, Math.max(1, Math.round(+v) || 12))),
       dung_luong_ghi_am_mb: v => String(Math.min(50, Math.max(1, Math.round(+v) || 10))),

@@ -290,7 +290,7 @@ window.BLS_V6_PLAYER = function (A) {
   const TOANK = new Set(['dem', 'so-thieu', 'so-sanh', 'tinh', 'tranh-phep', 'lon-nhat', 'hinh-ten', 'chon-hinh', 'dem-hinh', 'chuc', 'chon-nhom', 'tinh2', 'so-o', 'chon-phep', 'chon']);
   const GIU = new Set(['chon-nhom', 'so-sanh', 'lon-nhat']);   /* giữ thứ tự phương án: bên trái/phải, chậu 1-2-3, dấu > < =, số như trong đề */
   function hinhPhep(q) { return q.op === '-' ? `<div class="tphep">${nhom(q.a, q.vat, { gach: q.b })}</div>` : `<div class="tphep">${nhom(q.a, q.vat)}<span class="top" aria-hidden="true">+</span>${nhom(q.b, q.vat)}</div>` }
-  function toanQ(q) {
+  function toanQ(q, trongBai) {
     let top = '', cls = '';
     if (q.kieu === 'dem') top = nhom(q.n, q.vat);
     if (q.kieu === 'chuc') top = nhom(q.n, q.vat || 'que', { chuc: true });
@@ -298,7 +298,7 @@ window.BLS_V6_PLAYER = function (A) {
     if (q.kieu === 'tinh2') top = `<p class="v6formula">${q.a} ${dauTr(q.o1)} ${q.b} ${dauTr(q.o2)} ${q.c} = <span class="blank">?</span></p>`;
     if (q.kieu === 'so-o') top = `<p class="v6formula">${q.an === 'a' ? '<span class="blank">?</span>' : q.a} ${dauTr(q.op)} ${q.an === 'b' ? '<span class="blank">?</span>' : q.b} = ${q.r}</p>`;
     if (q.kieu === 'chon-phep') cls = 'c3';
-    if (q.kieu === 'chon' && q.opts.some(x => String(x).length > 14)) cls = 'c1';
+    if (q.kieu === 'chon' && q.opts.some(x => String(x).length > (q.opts.length > 2 ? 8 : 16))) cls = 'c1';   /* đáp án dài: mỗi đáp án một hàng cho dễ đọc */
     if (q.kieu === 'so-thieu') top = `<div class="tday">${q.day.map(x => x == null ? '<span class="o blank">?</span>' : `<span class="o">${x}</span>`).join('')}</div>`;
     if (q.kieu === 'so-sanh') top = (q.nhom ? `<div class="tss">${nhom(q.a, q.vat)}${nhom(q.b, q.vat)}</div>` : '') + `<p class="v6formula">${q.a} <span class="blank">?</span> ${q.b}</p>`;
     if (q.kieu === 'tinh') top = (q.nhom ? hinhPhep(q) : '') + `<p class="v6formula">${q.a} ${dauTr(q.op)} ${q.b} = <span class="blank">?</span></p>`;
@@ -309,7 +309,7 @@ window.BLS_V6_PLAYER = function (A) {
     if (q.kieu === 'chon-hinh') { top = `<div class="row">${spk(q.a_dap, 'Nghe tên hình', 'lg')}</div>`; cls = 'imgs' }
     const o = (x, k) => q.kieu === 'chon-hinh' ? `<button class="opt img" data-o="${esc(x)}" aria-label="Hình thứ ${k + 1}">${hinhSvg(x, k + 2)}</button>`
       : `<button class="opt ${String(x).length > 2 ? 'w' : ''}" data-o="${esc(x)}" aria-label="${esc(x === '>' ? 'dấu lớn hơn' : x === '<' ? 'dấu bé hơn' : x === '=' ? 'dấu bằng' : x)}">${hienPt(x)}</button>`;
-    return `${top}<p class="qtext">${esc(q.cau)}</p><div class="opts ${cls} ${q.opts.length === 2 ? 'c2' : ''}">${q.opts.map(o).join('')}</div><div class="fb" role="status"></div>`;
+    return `${top}<p class="qtext">${esc(q.cau)}${trongBai && q.kieu === 'chon' && q.hd ? ' ' + spk(q.hd, 'Nghe đọc câu hỏi') : ''}</p><div class="opts ${cls} ${q.opts.length === 2 ? 'c2' : ''}">${q.opts.map(o).join('')}</div><div class="fb" role="status"></div>`;
   }
   R.demso = { html: b => h2(b.ten) + coachRow('Bấm vào từng hình để đếm. Đếm xong, bấm nút loa để nghe đọc số.', b.hd) +
     `<div class="stage">${b.items.map((x, k) => `<div class="tcard" data-k="${k}">${nhom(x.n, x.vat, { dem: true })}<div class="tso"><span class="g" aria-hidden="true">${x.n}</span>
@@ -323,7 +323,7 @@ window.BLS_V6_PLAYER = function (A) {
     bind: b => { let k = 0; const box = $('#troBox'), tiep = $('#troTiep');
       const draw = () => { tiep.hidden = true;
         if (k >= b.vong.length) { $('#troN').textContent = ''; box.innerHTML = `<div class="fb ok" role="status">Giỏi lắm! Bạn đã làm xong ${b.vong.length} lượt. Bấm Tiếp tục để học bước sau.</div>`; play('gioi-lam'); return }
-        const q = { ...b.vong[k], opts: GIU.has(b.vong[k].kieu) ? b.vong[k].opts : shuf(b.vong[k].opts, k + 3) }; $('#troN').textContent = `Lượt ${k + 1}/${b.vong.length}`; box.innerHTML = toanQ(q); markAudio();
+        const q = { ...b.vong[k], opts: GIU.has(b.vong[k].kieu) ? b.vong[k].opts : shuf(b.vong[k].opts, k + 3) }; $('#troN').textContent = `Lượt ${k + 1}/${b.vong.length}`; box.innerHTML = toanQ(q, true); markAudio();
         choice(box, q.dap, (o, ok) => { if (!ok) return; box.querySelectorAll('[data-o]').forEach(z => z.disabled = true); if (q.a_dap && q.kieu !== 'chon-hinh') setTimeout(() => play(q.a_dap), 1300); tiep.hidden = false; tiep.focus() }) };
       tiep.onclick = () => { k++; draw() }; $('#troLai').onclick = () => { k = 0; draw() }; draw() } };
   R.ghichu = { html: b => h2(b.ten) + coachRow('Nghe cô giảng, rồi đọc to theo cô.', b.hd) +
@@ -349,6 +349,9 @@ window.BLS_V6_PLAYER = function (A) {
       $$('.tpt').forEach(x => x.addEventListener('click', () => x.classList.add('hien'))) } };
   R.vdtoan = { html: b => h2(b.ten) + coachRow('Thảo luận với bạn hoặc người trong nhà, nói to câu trả lời. Bước này không chấm điểm.', b.hd) +
     `<div class="stage"><ol class="tghi tvd">${b.y.map(x => `<li><span>${esc(x.t)}</span> ${spk(x.a, 'Nghe đọc câu này')}</li>`).join('')}</ol></div>` };
+  /* TN&XH (js/hoc-lieu-tnxh.js): sơ đồ thế hệ trong gia đình, họ nội – họ ngoại, bảng hoạt động – sản phẩm */
+  R.sodo = { html: b => h2(b.ten) + coachRow('Bấm nút loa để nghe đọc từng sơ đồ, rồi đọc to theo cô.', b.hd) +
+    `<div class="stage"><div class="sodo ${esc(b.kieu || '')}">${b.nhom.map(g => `<section class="sdnhom"><h3>${esc(g.ten)} ${spk(g.a, 'Nghe đọc: ' + g.ten)}</h3>${g.hang.map(([n, o]) => `<div class="sdhang"><b>${esc(n)}</b><div class="sdo">${o.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}</section>`).join('')}</div></div>` };
   /* bài GV/Admin soạn trên ứng dụng (js/bai-dang.js): chữ, ảnh minh họa, nghe đọc từng câu */
   R.soan = { html: b => h2(b.ten) + coachRow('Đọc từng câu. Bấm nút loa để nghe đọc.', b.hd) +
     `<div class="stage">${b.anh ? `<figure class="sbanh"><img src="${esc(b.anh)}" alt="Ảnh minh họa: ${esc(b.ten)}" loading="lazy"></figure>` : ''}
@@ -491,7 +494,7 @@ window.BLS_V6_PLAYER = function (A) {
       <button class="mode" data-v6s="luyen"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E3F1E8"/><path d="M14 23l6 6 11-13" fill="none" stroke="#165C43" stroke-width="4" stroke-linecap="round"/></svg><b>Luyện tập</b><span>Biết đúng, chưa đúng ngay sau mỗi câu.</span></button>
       <button class="mode c" data-v6s="kiem"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#E9BC56"/><path d="M14 12h16v20H14zM18 18h8M18 23h8M18 28h5" fill="none" stroke="#173B32" stroke-width="2.6"/></svg><b>Tự kiểm tra</b><span>${k ? 'Lần gần nhất: ' + k.r + '/' + k.n + '. ' : ''}Nộp bài rồi mới xem kết quả. Không tính giờ.</span></button>
      </div>
-     <details class="gvnote" style="margin-top:14px"><summary>Thông tin cho giáo viên</summary><table class="kv"><tr><th scope="row">Trang hướng dẫn GV</th><td>${esc(b.gv)}</td></tr><tr><th scope="row">Trang tài liệu học viên</th><td>${esc(b.hv)}</td></tr>${mt.chung ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.chung.join(' ') || '–')}</td></tr><tr><th scope="row">Trạng thái</th><td>Bài do giáo viên hoặc quản trị viên soạn trên ứng dụng, Admin đã duyệt và đăng. Lời đọc dùng giọng máy.</td></tr>` : mt.toan ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.toan.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Bản soạn ngày 09/12/2026, chưa đối chiếu từng trang tài liệu Toán kỳ 1. Nội dung, câu hỏi, âm thanh: chờ giáo viên duyệt.</td></tr>` : `<tr><th scope="row">Mục tiêu đọc</th><td>${esc(mt.doc.join(' '))}</td></tr><tr><th scope="row">Mục tiêu viết</th><td>${esc(mt.viet.join(' '))}</td></tr><tr><th scope="row">Nói và nghe</th><td>${esc(mt.noi_nghe.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Ma trận được duyệt kèm ý kiến ngày ${V6.ngay_duyet_ma_tran}. Âm thanh, hình ảnh, câu hỏi, mẫu chữ: chờ giáo viên duyệt.</td></tr>`}</table>${b.ghi_chu.length ? '<ul>' + b.ghi_chu.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : ''}</details>`, 'Chọn cách học bài ' + ma);
+     <details class="gvnote" style="margin-top:14px"><summary>Thông tin cho giáo viên</summary><table class="kv"><tr><th scope="row">Trang hướng dẫn GV</th><td>${esc(b.gv)}</td></tr><tr><th scope="row">Trang tài liệu học viên</th><td>${esc(b.hv)}</td></tr>${mt.chung ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.chung.join(' ') || '–')}</td></tr><tr><th scope="row">Trạng thái</th><td>Bài do giáo viên hoặc quản trị viên soạn trên ứng dụng, Admin đã duyệt và đăng. Lời đọc dùng giọng máy.</td></tr>` : mt.tnxh ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.tnxh.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Bản soạn ngày 09/12/2026 bám HD GV TN&amp;XH kỳ 3. Chưa có sách học viên nên chưa có tranh. Nội dung, câu hỏi, âm thanh: chờ giáo viên duyệt.</td></tr>` : mt.toan ? `<tr><th scope="row">Mục tiêu</th><td>${esc(mt.toan.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Bản soạn ngày 09/12/2026, chưa đối chiếu từng trang tài liệu Toán kỳ 1. Nội dung, câu hỏi, âm thanh: chờ giáo viên duyệt.</td></tr>` : `<tr><th scope="row">Mục tiêu đọc</th><td>${esc(mt.doc.join(' '))}</td></tr><tr><th scope="row">Mục tiêu viết</th><td>${esc(mt.viet.join(' '))}</td></tr><tr><th scope="row">Nói và nghe</th><td>${esc(mt.noi_nghe.join(' '))}</td></tr><tr><th scope="row">Trạng thái</th><td>Ma trận được duyệt kèm ý kiến ngày ${V6.ngay_duyet_ma_tran}. Âm thanh, hình ảnh, câu hỏi, mẫu chữ: chờ giáo viên duyệt.</td></tr>`}</table>${b.ghi_chu.length ? '<ul>' + b.ghi_chu.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : ''}</details>`, 'Chọn cách học bài ' + ma);
     $$('[data-v6s]').forEach(x => x.onclick = () => { closeSheet(); const m = x.dataset.v6s; if (m === 'hoc') start(ma, stp != null ? stp : 0); else startQuiz(ma, m, null) });
   }
 

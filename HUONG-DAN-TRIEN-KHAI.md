@@ -95,7 +95,7 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 
 1. Sao lưu (`npm run sao-luu`).
 2. Thay mã nguồn bằng bản mới, **giữ nguyên** thư mục `may-chu/du-lieu/`.
-3. Chạy lại `npm start`. CSDL tự giữ dữ liệu cũ.
+3. Chạy lại `npm start` (hoặc `DUA-LEN-MANG.bat`). CSDL tự giữ dữ liệu cũ và tự thêm phần còn thiếu (ví dụ bản có đăng ký học viên thêm cột *chờ duyệt*; tài khoản cũ không bị ảnh hưởng).
 
 ---
 
@@ -106,3 +106,5 @@ npx playwright install chromium     # chỉ lần đầu
 MK_ADMIN='Admin@2026' MK_GIAOVIEN='GiaoVien@2026' MK_HOCVIEN='HocVien@2026' npm run kiem-thu
 ```
 Kịch bản tự chạy 2 máy chủ tạm với CSDL riêng (không đụng dữ liệu thật), kiểm tra quyền của cả 3 vai trò ở máy chủ và trên giao diện điện thoại, máy tính. Kết quả ghi vào `kiem-thu/ket-qua-v8-dang-nhap.json`.
+
+Kiểm thử học viên tự đăng ký và Admin duyệt: `npm run kiem-thu-dang-ky` (cùng 3 biến mật khẩu như trên), kết quả ở `kiem-thu/ket-qua-v8-dang-ky.json`.
