@@ -1,10 +1,26 @@
-# Danh sách chức năng – Bản Làng Số V7.1
+# Danh sách chức năng – Bản Làng Số V8
 
 Quy ước:
 - **Đã hoàn thiện**: chạy được và đã kiểm thử tự động.
 - **Dùng thử – chờ GV duyệt**: chạy được, nội dung theo sách nhưng chưa được giáo viên duyệt.
 - **Sẵn cơ chế, thiếu tệp/nội dung**: mã đã chạy, còn cần tệp hoặc học liệu thật.
 - **Đang phát triển / Chưa triển khai**: chưa có. Giao diện ghi rõ, không có nút giả.
+
+## Mới ở V8 – Đăng nhập và phân quyền (đã kiểm thử tự động)
+- Trang đăng nhập chung; tự chuyển giao diện theo vai trò; đổi mật khẩu; bắt buộc đổi mật khẩu thử nghiệm ở chế độ chính thức.
+- **Admin:** thêm, sửa, xóa, khóa/mở khóa, phân quyền, đặt lại mật khẩu; phân công học viên cho giáo viên; giám sát, duyệt, xóa bài nộp; kết quả học tập, thống kê, nhật ký; đổi tên/tạm ẩn bài; cài đặt (nhận bài, thời gian đăng nhập, dung lượng tệp).
+- **Giáo viên:** bài nộp của học viên được phân công; nghe ghi âm, xem ảnh; nhận xét; **Duyệt bài**, **Yêu cầu làm lại**; tiến độ, điểm phát âm học viên.
+- **Học viên:** mục **Nộp bài** (ghi âm bằng micro hoặc chọn tệp; chụp/chọn ảnh bài viết, tự thu nhỏ ảnh); xem trạng thái và nhận xét; rút bài chưa duyệt; tiến độ lưu theo tài khoản.
+- **Chưa triển khai:** quên mật khẩu tự phục hồi qua điện thoại/email (hiện nhờ Admin đặt lại), giao bài từ xa, thông báo đẩy.
+
+## Mới ở V8 – Dùng thử
+- **Luyện phát âm có chấm điểm** (mục "Phát âm", `#phat-am`):
+  - Nghe mẫu, bấm micro, đọc tiếng/từ/câu của Bài 2–10; máy chấm 0–100 điểm, tô màu từng tiếng.
+  - Chỉ ra lỗi âm đầu, vần, dấu thanh; gợi ý cách đọc thanh.
+  - Nút "Đọc, chấm điểm" trong bài ở bước Đánh vần, Đọc từ, Đọc câu.
+  - Lưu điểm cao nhất trên máy; trang Tiến độ có dòng Luyện phát âm.
+  - Dự phòng: ghi âm, nghe lại, tự so sánh khi trình duyệt không hỗ trợ.
+  - Giới hạn: cần HTTPS + mạng; Chrome/Edge/Safari; không chấm âm/chữ cái đứng riêng; điểm chỉ tham khảo. Xem `ghi-chu-cap-nhat-v8.md`.
 
 ## Đã hoàn thiện
 - **Lộ trình 341 mục bài** (giữ nguyên V5):

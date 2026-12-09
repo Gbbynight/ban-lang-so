@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị – Bản Làng Số</title>
+<meta name="theme-color" content="#165C43">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tai-khoan.css">
+</head>
+<body class="tk-trang">
+<header class="tk-dau">
+  <div class="tk-dau-in">
+    <a class="tk-thuong-hieu" href="quan-tri.html"><img src="assets/logo.svg" alt="" width="44" height="40"><span><b>BẢN LÀNG SỐ</b><small>Trang quản trị</small></span></a>
+    <div class="tk-ai"><span id="tenToi"></span>
+      <a class="tk-nut nho" href="index.html">Xem bài học</a>
+      <a class="tk-nut nho" href="dang-nhap.html?doi-mat-khau=1">Đổi mật khẩu</a>
+      <button class="tk-nut nho" id="nutDX">Đăng xuất</button></div>
+  </div>
+</header>
+<div id="bannerMk" class="tk-banner" hidden></div>
+<main class="tk-noi-dung">
+  <nav class="tk-tab" aria-label="Mục quản trị">
+    <button class="on" data-tab="tong-quan">Tổng quan</button>
+    <button data-tab="tai-khoan">Tài khoản <span id="demDK" class="tk-dem" title="Đăng ký chờ duyệt"></span></button>
+    <button data-tab="phan-cong">Phân công</button>
+    <button data-tab="bai-nop">Bài nộp <span id="demCho" class="tk-dem"></span></button>
+    <button data-tab="ket-qua">Kết quả học tập</button>
+    <button data-tab="noi-dung">Nội dung bài học</button>
+    <button data-tab="soan-bai">Soạn và đăng bài <span id="demSoan" class="tk-dem"></span></button>
+    <button data-tab="nhat-ky">Nhật ký</button>
+    <button data-tab="cai-dat">Cài đặt</button>
+  </nav>
+
+  <section data-khung="tong-quan"><h1>Tổng quan và thống kê</h1><div id="tongQuan"></div></section>
+
+  <section data-khung="tai-khoan" hidden>
+    <h1>Tài khoản</h1>
+    <details class="tk-the" id="khungThem"><summary><b>+ Thêm tài khoản</b></summary>
+      <form id="fThem" class="tk-luoi" novalidate>
+        <div><label class="tk-lab" for="tHo">Họ và tên</label><input id="tHo" required maxlength="80"></div>
+        <div><label class="tk-lab" for="tTen">Tên đăng nhập</label><input id="tTen" required maxlength="40" autocapitalize="none" spellcheck="false" placeholder="ví dụ: nguyenvana"></div>
+        <div><label class="tk-lab" for="tVT">Vai trò</label><select id="tVT"><option value="hocvien">Học viên</option><option value="giaovien">Giáo viên</option><option value="admin">Quản trị viên</option></select></div>
+        <div id="oGV"><label class="tk-lab" for="tGV">Giáo viên phụ trách</label><select id="tGV"></select></div>
+        <div><label class="tk-lab" for="tMK">Mật khẩu ban đầu</label><input id="tMK" type="text" autocomplete="off" required placeholder="ít nhất 8 ký tự, có chữ và số"></div>
+        <div><label class="tk-lab" for="tGC">Ghi chú (không bắt buộc)</label><input id="tGC" maxlength="200" placeholder="ví dụ: thôn Nà Pàn"></div>
+        <p class="tk-mut tk-full">Người dùng sẽ được yêu cầu đổi mật khẩu khi đăng nhập lần đầu.</p>
+        <p id="loiThem" class="tk-loi tk-full" role="alert"></p>
+        <div class="tk-full"><button class="tk-nut xanh" type="submit">Thêm tài khoản</button></div>
+      </form>
+    </details>
+    <div class="tk-loc" role="group" aria-label="Lọc theo vai trò"><button class="on" data-vt="">Tất cả</button><button data-vt="hocvien">Học viên</button><button data-vt="giaovien">Giáo viên</button><button data-vt="admin">Quản trị viên</button><button data-vt="cho-duyet">Chờ duyệt</button></div>
+    <div id="dsTK" class="tk-ds"></div>
+  </section>
+
+  <section data-khung="phan-cong" hidden>
+    <h1>Phân công học viên cho giáo viên</h1>
+    <p class="tk-mut">Giáo viên chỉ xem và duyệt được bài của học viên được phân công ở đây.</p>
+    <label class="tk-lab" for="pcGV">Chọn giáo viên</label><select id="pcGV"></select>
+    <div id="pcDS" class="tk-chon"></div>
+    <button class="tk-nut xanh" id="pcLuu">Lưu phân công</button>
+  </section>
+
+  <section data-khung="bai-nop" hidden>
+    <h1>Giám sát và duyệt bài nộp</h1>
+    <div class="tk-loc" role="group" aria-label="Lọc theo trạng thái"><button class="on" data-loc="cho-duyet">Chờ duyệt</button><button data-loc="lam-lai">Yêu cầu làm lại</button><button data-loc="da-duyet">Đã duyệt</button><button data-loc="">Tất cả</button></div>
+    <div id="dsBai" class="tk-ds"></div>
+  </section>
+
+  <section data-khung="ket-qua" hidden><h1>Kết quả học tập của học viên</h1><div id="ketQua" class="tk-ds"></div></section>
+
+  <section data-khung="noi-dung" hidden>
+    <h1>Nội dung bài học</h1>
+    <p class="tk-mut">Đổi tên hiển thị hoặc tạm ẩn một bài trong lộ trình 341 mục bài. Học liệu gốc (chữ, âm thanh, hình ảnh) không bị xóa; bỏ ô trống và chọn “Mặc định” để trở về như cũ.</p>
+    <label class="tk-lab" for="ndTim">Tìm bài</label><input id="ndTim" type="search" placeholder="Gõ mã hoặc tên bài, ví dụ: TV-K1-HV-B03">
+    <label class="tk-lab"><input type="checkbox" id="ndChiSua"> Chỉ hiện bài đã chỉnh</label>
+    <div id="dsND" class="tk-ds"></div>
+  </section>
+
+  <section data-khung="soan-bai" hidden>
+    <h1>Soạn và đăng bài học</h1>
+    <div id="soanBai"></div>
+  </section>
+
+  <section data-khung="nhat-ky" hidden><h1>Nhật ký hoạt động</h1><p class="tk-mut">300 thao tác gần nhất: đăng nhập, nộp bài, duyệt bài, thay đổi tài khoản, truy cập bị từ chối.</p><div id="nhatKy"></div></section>
+
+  <section data-khung="cai-dat" hidden>
+    <h1>Cài đặt hệ thống</h1>
+    <form id="fCD" class="tk-luoi tk-the" novalidate>
+      <div class="tk-full"><label class="tk-lab" for="cdTen">Tên đơn vị</label><input id="cdTen" maxlength="120"></div>
+      <div><label class="tk-lab"><input type="checkbox" id="cdNop"> Cho phép học viên nộp bài</label></div>
+      <div><label class="tk-lab"><input type="checkbox" id="cdDK"> Cho phép học viên tự đăng ký</label><p class="tk-mut tk-nho">Tài khoản tự đăng ký là Học viên, phải được duyệt trong mục Tài khoản mới đăng nhập được.</p></div>
+      <div><label class="tk-lab" for="cdHV">Thời gian giữ đăng nhập của học viên (giờ)</label><input id="cdHV" type="number" min="1" max="2160"></div>
+      <div><label class="tk-lab" for="cdCB">Thời gian giữ đăng nhập của giáo viên, quản trị (giờ)</label><input id="cdCB" type="number" min="1" max="168"></div>
+      <div><label class="tk-lab" for="cdAm">Dung lượng tối đa bản ghi âm (MB)</label><input id="cdAm" type="number" min="1" max="50"></div>
+      <div><label class="tk-lab" for="cdAnh">Dung lượng tối đa ảnh (MB)</label><input id="cdAnh" type="number" min="1" max="30"></div>
+      <div class="tk-full"><button class="tk-nut xanh" type="submit">Lưu cài đặt</button></div>
+    </form>
+  </section>
+</main>
+<script src="js/lo-trinh.js"></script>
+<script src="js/api.js"></script>
+<script src="js/soan-bai.js"></script>
+<script src="js/quan-tri.js"></script>
+</body>
+</html>

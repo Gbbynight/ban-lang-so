@@ -1,0 +1,12 @@
+# Dữ liệu thật (CSDL, bài học viên nộp) – KHÔNG đưa lên GitHub
+may-chu/du-lieu/
+node_modules/
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# Tệp do DUA-LEN-MANG.bat tạo ra
+.chay-tren-mang/
+MAT-KHAU-BAN-DAU.txt
+DUONG-LINK-HIEN-TAI.txt

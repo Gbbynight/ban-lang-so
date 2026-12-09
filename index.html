@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản Làng Số</title>
-<meta name="description" content="Bản Làng Số – Học chữ mỗi ngày. Nguyên mẫu V7.1 hỗ trợ người lớn học chữ tại Lạng Sơn.">
+<meta name="description" content="Bản Làng Số – Học chữ mỗi ngày. Nguyên mẫu V8 hỗ trợ người lớn học chữ tại Lạng Sơn.">
 <meta name="theme-color" content="#165C43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -13,10 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tai-khoan.css">
+<link rel="stylesheet" href="css/toan.css">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung chính</a>
-<div class="proto"><b>Nguyên mẫu V7.1.</b> Lộ trình 341 mục bài; 10 bài đầu Học vần dùng thử, chờ GV duyệt; Bài 1–3 đã có ảnh. <a href="#gioi-thieu">Xem chi tiết</a></div>
+<div class="proto"><span><b>Nguyên mẫu V8 (có đăng nhập).</b> Mới: <a href="#phat-am">Luyện phát âm có chấm điểm</a>. Lộ trình 341 mục bài; 10 bài đầu Học vần, Toán kỳ 1, Tự nhiên – Xã hội kỳ 2 và kỳ 3 dùng thử, chờ GV duyệt. <a href="#gioi-thieu">Xem chi tiết</a></span></div>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#trang-chu" aria-label="Bản Làng Số – về trang chủ">
@@ -28,7 +30,9 @@
     <a href="#trang-chu" data-r="trang-chu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a>
     <a href="#lo-trinh" data-r="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg>Lộ trình học</a>
     <a href="#luyen-tap" data-r="luyen-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>Luyện tập</a>
+    <a href="#phat-am" data-r="phat-am"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg>Phát âm</a>
     <a href="#tien-do" data-r="tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg>Tiến độ</a>
+    <a href="#bai-nop" data-r="bai-nop"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nop"/></svg>Nộp bài<span class="tk-dem tk-dem-nop"></span></a>
     <a href="#danh-cho-gv" data-r="danh-cho-gv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg>Dành cho GV</a>
     <a href="#gioi-thieu" data-r="gioi-thieu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg>Giới thiệu</a>
     <a href="#tro-giup" data-r="tro-giup" class="help"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-help"/></svg>Trợ giúp</a>
@@ -158,9 +162,21 @@
   <div class="note" style="margin-top:18px"><b>Luyện tập:</b> biết đúng hay chưa đúng ngay sau mỗi câu, được thử lại. <b>Tự kiểm tra:</b> làm hết rồi bấm Nộp bài mới xem kết quả; sau đó có thể ôn lại câu chưa đúng.</div>
 </div></section>
 
+<!-- ================= LUYỆN PHÁT ÂM (V8) ================= -->
+<section class="view" id="v-phat-am"><div class="wrap sec">
+  <div class="sech"><h2>Luyện phát âm</h2><p>Nghe cô đọc mẫu, bấm micro rồi đọc to. Máy chấm điểm từng tiếng và chỉ ra chỗ đọc chưa đúng: âm đầu, vần hay dấu thanh. Tiếng, từ, câu lấy từ 10 bài đầu Học vần (dùng thử, chờ GV duyệt).</p></div>
+  <div id="paView"></div>
+  <details class="gvnote" style="margin-top:22px"><summary>Máy chấm điểm như thế nào? (cho giáo viên, người hỗ trợ)</summary>
+    <p>Trình duyệt chuyển giọng đọc thành chữ (nhận dạng giọng nói tiếng Việt). Ứng dụng so từng tiếng máy nghe được với chữ mẫu theo 3 phần: <b>âm đầu</b> (30 điểm), <b>vần</b> (45 điểm), <b>dấu thanh</b> (25 điểm), rồi lấy trung bình. Từ 85 điểm: Rất tốt; 60–84: Gần đúng; dưới 60: Cần luyện thêm.</p>
+    <p>Những cặp đọc giống nhau ở giọng miền Bắc (d/gi/r, ch/tr, s/x) và cách viết khác nhau của cùng một âm (c/k, g/gh, ng/ngh) <b>không</b> tính là lỗi. Lẫn l/n vẫn tính là lỗi.</p>
+    <p>Đây là cách chấm dựa trên chữ máy nghe được, không phải phân tích âm thanh chuyên sâu. Máy có thể nghe nhầm khi ồn, khi đọc quá nhỏ hoặc giọng địa phương đậm. Điểm chỉ để học viên tự luyện; giáo viên vẫn là người nghe và sửa chính. Âm, chữ cái đứng riêng (ví dụ "bờ", "cờ") không chấm được nên không có trong danh sách.</p>
+    <p>Trình duyệt hỗ trợ: Chrome, Edge (Android, máy tính), Safari (iPhone, iPad, Mac). Cần mở qua đường link HTTPS và có mạng. Firefox, hoặc mở bằng tệp trên máy: chỉ ghi âm, nghe lại để tự so sánh.</p>
+  </details>
+</div></section>
+
 <!-- ================= TIẾN ĐỘ ================= -->
 <section class="view" id="v-tien-do"><div class="wrap sec">
-  <div class="sech"><h2>Tiến độ của tôi</h2><p>Chỉ lưu trên máy đang dùng, không gửi lên mạng. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ sẽ mất.</p></div>
+  <div class="sech"><h2>Tiến độ của tôi</h2><p>Lưu theo tài khoản của bạn: đổi máy, đăng nhập lại vẫn thấy. Khi mất mạng vẫn học được, có mạng sẽ tự gửi lên.</p></div>
   <div id="prog"></div>
 </div></section>
 
@@ -179,10 +195,10 @@
       </ol>
     </div>
     <div>
-      <h3 class="sub" style="margin-top:0">Xem tiến độ trên máy học viên</h3>
-      <div class="note">Mở mục <a href="#tien-do">Tiến độ</a> trên chính điện thoại của học viên: số bài đã học xong, bài đang học dở, lịch sử tự kiểm tra. Ứng dụng không gửi dữ liệu đi đâu, nên giáo viên chỉ xem được khi cầm máy đó. Có thể ghi lại vào phiếu theo dõi giấy, dùng mã học viên ẩn danh.</div>
+      <h3 class="sub" style="margin-top:0">Xem tiến độ và duyệt bài (V8)</h3>
+      <div class="note">Giáo viên đăng nhập bằng tài khoản giáo viên để vào <a href="giao-vien.html">Trang giáo viên</a>: nghe bài đọc ghi âm, xem ảnh bài viết, nhận xét, bấm <b>Duyệt bài</b> hoặc <b>Yêu cầu làm lại</b>, xem tiến độ của học viên được phân công. Quản trị viên phân công học viên cho giáo viên.</div>
       <h3 class="sub">Chưa triển khai ở bản này</h3>
-      <div class="note">Quản lý học viên, giao bài từ xa, đồng bộ đám mây, thống kê lớp: <span class="tag dev">Chưa triển khai</span>. Đây không phải nút bấm; các tính năng này chỉ cân nhắc sau khi chốt SRS và bảo đảm bảo vệ dữ liệu cá nhân.</div>
+      <div class="note">Giao bài từ xa, AI chấm chữ viết và phát âm: <span class="tag dev">Chưa triển khai</span>. Chỉ thu thông tin cần cho học tập (họ tên, bài nộp); không ghi số điện thoại, địa chỉ của người học.</div>
       <div class="note">Tiếng Tày, tiếng Nùng: chưa có. Chỉ bổ sung khi có bản dịch và giọng đọc đã được người am hiểu kiểm chứng.</div>
     </div>
   </div>
@@ -194,7 +210,7 @@
   <h3 class="sub" style="font-size:20px">Hình ảnh</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Tệp</th><th>Kích thước</th><th>Dùng ở</th><th>Tình trạng</th></tr></thead><tbody id="itab"></tbody></table></div>
   <h3 class="sub" id="hoc-lieu">Danh mục học liệu cần chuẩn bị</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Học liệu</th><th>Hiện có trong V7.1</th><th>Cần cung cấp</th></tr></thead><tbody id="mtab"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Học liệu</th><th>Hiện có trong V8</th><th>Cần cung cấp</th></tr></thead><tbody id="mtab"></tbody></table></div>
   <h3 class="sub">Mẫu ma trận một bài (để GV điền và duyệt)</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Trường</th><th>Nội dung cần điền</th></tr></thead><tbody id="xtab"></tbody></table></div>
 </div></section>
@@ -217,7 +233,7 @@
   <div class="flow"><span>Trang chủ</span><i>→</i><span>Lộ trình</span><i>→</i><span>Môn, kỳ</span><i>→</i><span>Chọn bài</span><i>→</i><span>Chọn cách học</span><i>→</i><span>Nghe – nói</span><i>→</i><span>Làm quen chữ, âm</span><i>→</i><span>Đánh vần</span><i>→</i><span>Tạo tiếng</span><i>→</i><span>Đọc từ, câu</span><i>→</i><span>Tập viết</span><i>→</i><span>Vận dụng</span><i>→</i><span>Kết quả</span><i>→</i><span>Luyện tập / Tự kiểm tra / Bài tiếp</span></div>
   <details><summary>Thông tin kỹ thuật và trạng thái chức năng</summary>
     <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Chức năng</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody id="ftab"></tbody></table></div>
-    <p style="margin-top:12px;font-size:15.5px;color:var(--mut)">Mã nguồn: HTML, CSS, JavaScript thuần, đường dẫn tương đối, sẵn sàng đưa lên GitHub Pages. Không đăng nhập, không API key, không thu dữ liệu cá nhân. Dữ liệu bài học tách riêng (js/lo-trinh.js sinh từ du-lieu/lo-trinh-v5.json; 10 bài đầu Học vần ở js/hoc-lieu-v6.js, sinh từ cong-cu/hoc_lieu_v6.py; bài minh họa ở js/data.js). Ảnh minh họa do ChatGPT tạo (06/12/2026), hình vẽ dự phòng tự thiết kế, không dùng tài sản của sản phẩm tham khảo. Có sử dụng công cụ AI (Claude) hỗ trợ thiết kế và lập trình, cần khai báo theo Điều 16 Thể lệ.</p>
+    <p style="margin-top:12px;font-size:15.5px;color:var(--mut)">Mã nguồn: HTML, CSS, JavaScript thuần, đường dẫn tương đối, V8 thêm máy chủ Node.js + SQLite (thư mục may-chu/) để đăng nhập, phân quyền 3 vai trò và lưu bài nộp; mật khẩu băm scrypt. Không API key. Dữ liệu bài học tách riêng (js/lo-trinh.js sinh từ du-lieu/lo-trinh-v5.json; 10 bài đầu Học vần ở js/hoc-lieu-v6.js, sinh từ cong-cu/hoc_lieu_v6.py; bài minh họa ở js/data.js). Ảnh minh họa do ChatGPT tạo (06/12/2026), hình vẽ dự phòng tự thiết kế, không dùng tài sản của sản phẩm tham khảo. Có sử dụng công cụ AI (Claude) hỗ trợ thiết kế và lập trình, cần khai báo theo Điều 16 Thể lệ.</p>
   </details>
 </div></section>
 
@@ -237,6 +253,7 @@
         <li class="li"><span><b>Bước trước</b>: quay lại làm lại bước trước.</span></li>
         <li class="li"><span><b>Thoát</b>: về lộ trình; lần sau bấm Học tiếp để làm tiếp.</span></li>
         <li class="li"><span><b>Xóa, viết lại</b>: xóa bảng tập viết.</span></li>
+        <li class="li"><span><b>Nút micro</b> (Đọc, chấm điểm): bấm rồi đọc to; máy chấm điểm và chỉ chỗ đọc chưa đúng. Lần đầu trình duyệt hỏi quyền dùng micro: chọn Cho phép.</span></li>
       </ul>
     </div>
     <div>
@@ -248,17 +265,49 @@
   </div>
 </div></section>
 
+<!-- ================= NỘP BÀI (V8, chỉ học viên) ================= -->
+<section class="view" id="v-bai-nop"><div class="wrap sec" id="nopBai">
+  <div class="sech"><h2>Nộp bài cho giáo viên</h2><p>Ghi âm khi bạn đọc bài, hoặc chụp ảnh bài viết trong vở. Giáo viên sẽ nghe, xem và nhận xét.</p></div>
+  <p id="nbTamDung" class="tk-canh-bao" hidden>Quản trị viên đang tạm dừng nhận bài nộp. Bạn vẫn học bình thường.</p>
+  <label class="tk-lab to" for="nbBai">1. Chọn bài học</label>
+  <select id="nbBai" class="tk-chon-bai"></select>
+  <div class="tk-hai">
+    <div class="tk-the tk-nop">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg>2a. Ghi âm bài đọc</h3>
+      <p class="tk-mut">Bấm nút đỏ, đọc to bài của mình, đọc xong bấm lại để dừng.</p>
+      <button type="button" class="tk-nut-ghi" id="amGhi"><span class="tk-cham" aria-hidden="true"></span><span id="amGhiChu">Bắt đầu ghi âm</span></button>
+      <div id="amDuPhong" hidden><label class="tk-nut to" for="amTep">Chọn tệp ghi âm</label><input id="amTep" type="file" accept="audio/*" capture class="tk-an-input"></div>
+      <div id="amKQ" hidden><p><b>Nghe lại bài vừa ghi:</b></p><audio id="amNghe" controls></audio></div>
+      <button type="button" class="tk-nut xanh to" id="amNop" disabled>Nộp bài đọc</button>
+    </div>
+    <div class="tk-the tk-nop">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>2b. Chụp ảnh bài viết</h3>
+      <p class="tk-mut">Đặt vở ở chỗ sáng, chụp thẳng, thấy rõ chữ.</p>
+      <label class="tk-nut vang to" for="anhChup">Chụp ảnh</label><input id="anhChup" type="file" accept="image/*" capture="environment" class="tk-an-input">
+      <label class="tk-nut to" for="anhChon">Chọn ảnh có sẵn</label><input id="anhChon" type="file" accept="image/*" class="tk-an-input">
+      <div id="anhKQ" hidden><img id="anhXem" class="tk-anh-nho" alt="Ảnh bài viết sắp nộp"></div>
+      <button type="button" class="tk-nut xanh to" id="anhNop" disabled>Nộp ảnh bài viết</button>
+    </div>
+  </div>
+  <label class="tk-lab" for="nbLoiNhan">Lời nhắn cho giáo viên (không bắt buộc)</label>
+  <input id="nbLoiNhan" maxlength="300" placeholder="Ví dụ: Em đọc chưa trôi chữ ngh">
+  <h3 class="sub">Bài đã nộp và nhận xét của giáo viên</h3>
+  <div id="nbDS" class="tk-ds"></div>
+</div></section>
+
 <!-- ================= BÀI HỌC / CÂU HỎI ================= -->
 <section class="view" id="v-hoc"><div class="wrap" id="lesson"></div></section>
 </main>
 
-<footer><div class="wrap"><span>Bản Làng Số – Học chữ mỗi ngày · Nguyên mẫu V7.1, 12/2026 · Tràng Định, Lạng Sơn</span><span>Ảnh minh họa tạo bằng ChatGPT cho dự án (06/12/2026), không phải ảnh chụp thực địa; trang phục và địa danh chờ kiểm duyệt văn hóa.</span></div></footer>
+<footer><div class="wrap"><span>Bản Làng Số – Học chữ mỗi ngày · Nguyên mẫu V8, 12/2026 · Tràng Định, Lạng Sơn</span><span>Ảnh minh họa tạo bằng ChatGPT cho dự án (06/12/2026), không phải ảnh chụp thực địa; trang phục và địa danh chờ kiểm duyệt văn hóa.</span></div></footer>
 
 <nav class="tabs" aria-label="Điều hướng nhanh">
   <a href="#trang-chu" data-r="trang-chu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Trang chủ</a>
   <a href="#lo-trinh" data-r="lo-trinh"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-path"/></svg>Lộ trình</a>
   <a href="#luyen-tap" data-r="luyen-tap"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>Luyện tập</a>
+  <a href="#phat-am" data-r="phat-am"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg>Phát âm</a>
   <a href="#tien-do" data-r="tien-do"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg>Tiến độ</a>
+  <a href="#bai-nop" data-r="bai-nop"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nop"/></svg>Nộp bài<span class="tk-dem tk-dem-nop"></span></a>
   <button id="moreBtn" data-r2="more"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg>Thêm</button>
 </nav>
 
@@ -268,6 +317,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="currentColor"/></symbol>
     <symbol id="i-path" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3" fill="currentColor"/><circle cx="18" cy="12" r="3" fill="currentColor"/><circle cx="6" cy="19" r="3" fill="currentColor"/><path d="M8 6l8 5M16 13l-8 5" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="currentColor"/></symbol>
@@ -286,6 +336,7 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="currentColor"/></symbol>
+    <symbol id="i-nop" viewBox="0 0 24 24"><path d="M12 15V3.5M7 8.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13.5v5.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 
     <!-- Logo riêng: núi đá, mái nhà sàn, quyển sách mở -->
@@ -338,7 +389,17 @@
 <script src="js/lo-trinh.js"></script>
 <script src="js/hoc-lieu-v6.js"></script>
 <script src="js/hoc-lieu-v7.js"></script>
+<script src="js/hoc-lieu-toan.js"></script>
+<script src="js/hoc-lieu-tnxh-k2.js"></script>
+<script src="js/hoc-lieu-tnxh.js"></script>
+<script src="api/bai-dang.js"></script>
+<script src="js/bai-dang.js"></script>
 <script src="js/bai-hoc-v6.js"></script>
+<script src="js/phat-am-v8.js"></script>
+<!-- V8: thông tin tài khoản (máy chủ cấp, không lưu vào bộ nhớ đệm), tiện ích API, phần tài khoản. Mất mạng thì bỏ qua và học như V7.1 -->
+<script src="api/khoi-dong.js"></script>
+<script src="js/api.js"></script>
+<script src="js/tai-khoan.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
