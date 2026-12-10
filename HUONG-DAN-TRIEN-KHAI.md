@@ -80,13 +80,18 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 | `TIN_PROXY` | (tắt) | `1` khi chạy sau Nginx/Caddy/Cloudflare/dịch vụ đám mây: lấy đúng IP người dùng, bật cookie `Secure`, HSTS. **Từ 10/12/2026: bật `TIN_PROXY` thì tự áp dụng chế độ chính thức**, và tài khoản còn mật khẩu thử nghiệm công khai không đăng nhập qua mạng được (chỉ đăng nhập được trên chính máy chủ, `http://localhost:8080`, để đổi mật khẩu) |
 | `BLS_HOST` | (mọi địa chỉ) | `127.0.0.1`: chỉ nhận kết nối từ chính máy này. `DUA-LEN-MANG.bat` đặt sẵn để máy khác trong mạng LAN không vào thẳng cổng 8080 (bỏ qua Cloudflare) |
 | `MK_ADMIN`, `MK_GIAOVIEN`, `MK_HOCVIEN` | (không) | Mật khẩu riêng cho 3 tài khoản ở **lần chạy đầu** |
+| `GEMINI_API_KEY` | (không) | Khóa Gemini (thay cho nhập trên trang Quản trị). Dùng chung cho *Tự soạn từ PDF* và *Ảnh học liệu*. Khóa chỉ ở máy chủ, không bao giờ gửi ra trình duyệt |
 
 ---
 
 ## 5. Sao lưu, khôi phục, quên mật khẩu
 
-- **Sao lưu** (chạy được cả khi máy chủ đang chạy): `npm run sao-luu` → tạo thư mục `may-chu/du-lieu/sao-luu/<ngày-giờ>/` gồm CSDL (cả bài soạn), tệp bài nộp và ảnh bài soạn. Nên chép thư mục này ra USB hoặc ổ khác **mỗi tuần**.
-- **Khôi phục:** dừng máy chủ, chép `ban-lang-so.db`, thư mục `tep-nop` và `anh-bai-soan` từ bản sao lưu vào `may-chu/du-lieu/` (thay bản cũ), chạy lại `npm start`.
+- **Sao lưu tự động (bản 26):** máy chủ tự sao lưu mỗi ngày một lần vào `may-chu/du-lieu/sao-luu/tu-dong-<ngày-giờ>/`, giữ 7 bản mới nhất. Tắt bằng `SAO_LUU_TU_DONG=0`, đổi số bản giữ bằng `SAO_LUU_GIU`. Bản tự động nằm cùng ổ đĩa với dữ liệu nên **vẫn phải chép ra USB mỗi tuần**.
+- **Sao lưu bấm tay** (chạy được cả khi máy chủ đang chạy): `npm run sao-luu` → tạo thư mục `may-chu/du-lieu/sao-luu/<ngày-giờ>/` gồm CSDL (cả bài soạn), tệp bài nộp và ảnh bài soạn. Nên chép thư mục này ra USB hoặc ổ khác **mỗi tuần**.
+- **Khôi phục (bản 25 có lệnh riêng):** dừng máy chủ, rồi gõ `npm run khoi-phuc` để xem danh sách bản sao lưu, `npm run khoi-phuc -- <tên bản>` để khôi phục (hoặc đường dẫn tới thư mục sao lưu chép từ USB về). Lệnh tự kiểm tra bản sao lưu còn nguyên vẹn, **tự giữ lại dữ liệu hiện tại** vào `sao-luu/truoc-khoi-phuc-<giờ>/`, và từ chối chạy khi máy chủ còn đang chạy. Chạy lại `npm start`.
+  Làm tay (như trước) vẫn được: chép `ban-lang-so.db`, thư mục `tep-nop` và `anh-bai-soan` từ bản sao lưu vào `may-chu/du-lieu/`.
+- **Bản 27:** sao lưu và khôi phục có thêm `anh-duyet/` (ảnh AI Admin đã duyệt, phục vụ ở đúng đường dẫn `assets/images/…`) và `anh-ai-nhap/` (ảnh nháp). Muốn đưa ảnh đã duyệt vào mã nguồn vĩnh viễn: chép `may-chu/du-lieu/anh-duyet/assets/images/…` vào thư mục `assets/images/…` tương ứng.
+- Tệp khóa API Gemini (`may-chu/du-lieu/khoa-gemini.txt`) và các tệp PDF đã tải lên để AI soạn bài (`may-chu/du-lieu/tai-lieu-pdf/`) **không** nằm trong bản sao lưu và không bị lệnh khôi phục động tới. Chuyển sang máy mới thì Admin nhập lại khóa, tải lại PDF khi cần.
 - **Quên mật khẩu Admin:** trên máy chạy máy chủ, gõ `npm run dat-mat-khau -- admin`, nhập mật khẩu mới. Tài khoản được mở khóa và sẽ phải đổi mật khẩu khi đăng nhập.
 - Người dùng khác quên mật khẩu: Admin vào **Tài khoản → Đặt lại mật khẩu**.
 
@@ -94,9 +99,29 @@ Phù hợp khi có một máy tính để bật thường xuyên.
 
 ## 6. Cập nhật lên bản mới
 
+**Tạo ảnh bằng AI (bản 27):** Google thường chỉ cho tạo ảnh khi dự án Google Cloud của khóa đã **bật thanh toán** (giá tham khảo khoảng 0,03–0,13 USD/ảnh tùy mô hình, tháng 12/2026; xem bảng giá Gemini API trước khi dùng). Đặt *Tối đa số ảnh mỗi ngày* để khống chế chi phí; nên đặt thêm hạn mức chi tiêu trong Google Cloud. Hết hạn mức thì lô tạo ảnh tự dừng, không thử lại liên tục.
+
 1. Sao lưu (`npm run sao-luu`).
 2. Thay mã nguồn bằng bản mới, **giữ nguyên** thư mục `may-chu/du-lieu/`.
 3. Chạy lại `npm start` (hoặc `DUA-LEN-MANG.bat`). CSDL tự giữ dữ liệu cũ và tự thêm phần còn thiếu (ví dụ bản có đăng ký học viên thêm cột *chờ duyệt*; tài khoản cũ không bị ảnh hưởng).
+
+---
+
+## 6b. Kiểm tra sau khi đưa lên mạng (làm một lần, khoảng 15 phút)
+
+| # | Việc | Đạt khi |
+|---|---|---|
+| 1 | Mở đường link `https://…` trên máy tính | Hiện trang đăng nhập, có ổ khóa HTTPS |
+| 2 | Đăng nhập `admin` bằng mật khẩu thử nghiệm qua đường link | **Bị từ chối** (đúng thiết kế); đổi mật khẩu trên chính máy chủ `http://localhost:8080` |
+| 3 | Đăng nhập Admin bằng mật khẩu mới | Vào Trang quản trị; Tổng quan ghi "Chế độ máy chủ: Chính thức" |
+| 4 | Tạo 1 giáo viên, 1 học viên, phân công | Giáo viên thấy học viên trong *Học viên của tôi* |
+| 5 | Trên điện thoại Android (Chrome) và iPhone (Safari): học viên đăng nhập, học Bài 2, nghe âm thanh | Có tiếng, không lỗi |
+| 6 | Học viên ghi âm và nộp bài | Giáo viên nghe được, duyệt được; học viên thấy nhận xét |
+| 7 | Học viên bật chế độ máy bay, mở lại ứng dụng, học tiếp 1 bước; tắt chế độ máy bay, mở lại | Học được khi mất mạng; Giáo viên thấy tiến độ mới |
+| 8 | Admin tải báo cáo kết quả | Tệp CSV mở bằng Excel, đúng tiếng Việt |
+| 9 | `npm run sao-luu` trên máy chủ | Có thư mục sao lưu mới |
+
+Ghi kết quả vào cột "Kết quả thực tế" của `tai-lieu/v25/BANG-KIEM-THU-V25.md`.
 
 ---
 
@@ -109,3 +134,12 @@ MK_ADMIN='Admin@2026' MK_GIAOVIEN='GiaoVien@2026' MK_HOCVIEN='HocVien@2026' npm 
 Kịch bản tự chạy 2 máy chủ tạm với CSDL riêng (không đụng dữ liệu thật), kiểm tra quyền của cả 3 vai trò ở máy chủ và trên giao diện điện thoại, máy tính. Kết quả ghi vào `kiem-thu/ket-qua-v8-dang-nhap.json`.
 
 Kiểm thử học viên tự đăng ký và Admin duyệt: `npm run kiem-thu-dang-ky` (cùng 3 biến mật khẩu như trên), kết quả ở `kiem-thu/ket-qua-v8-dang-ky.json`.
+
+Bản 25 thêm (cùng 3 biến mật khẩu như trên):
+- `npm run kiem-thu-v25`: giao diện Android 360 px, iPhone 390 px (giả lập trên Chromium), máy tính 1366 px; học khi mất mạng và đồng bộ khi có mạng lại.
+- `npm run kiem-thu-v25-bao-cao`: xuất báo cáo CSV theo quyền, dữ liệu mô phỏng, sao lưu và khôi phục.
+- `npm run kiem-thu-soan-bai`: giáo viên soạn bài, Admin duyệt và đăng.
+Tổng hợp kết quả: `tai-lieu/v25/BANG-KIEM-THU-V25.md`.
+- Bản 26: `npm run kiem-thu-v26` (nộp bài khi mất mạng, sao lưu tự động, trang báo cáo in được).
+- Bản 27: `npm run kiem-thu-v27` (AI tạo ảnh với máy chủ Gemini giả, kiểm duyệt âm thanh, chống gửi trùng, biểu đồ, 1.290 đường dẫn MP3, âm thanh ngoại tuyến). Kết quả: `tai-lieu/v27/BANG-KIEM-THU-27.md`.
+- `npm run danh-muc-hoc-lieu`: lập lại danh mục học liệu còn thiếu vào `tai-lieu/v27/`.

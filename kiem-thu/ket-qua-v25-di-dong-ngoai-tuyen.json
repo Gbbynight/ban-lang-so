@@ -1,0 +1,719 @@
+{
+ "ngay": "2026-12-10T17:10:55.600Z",
+ "ket_qua": [
+  [
+   "android-360: không trang nào của học viên bị tràn ngang",
+   "Đạt",
+   ""
+  ],
+  [
+   "iphone-390: không trang nào của học viên bị tràn ngang",
+   "Đạt",
+   ""
+  ],
+  [
+   "may-tinh-1366: không trang nào của học viên bị tràn ngang",
+   "Đạt",
+   ""
+  ],
+  [
+   "android-360: giaovien vào đúng trang giao-vien.html",
+   "Đạt",
+   "http://localhost:8795/giao-vien.html"
+  ],
+  [
+   "android-360: trang giaovien không tràn ngang",
+   "Đạt",
+   "0px"
+  ],
+  [
+   "may-tinh-1366: giaovien vào đúng trang giao-vien.html",
+   "Đạt",
+   "http://localhost:8795/giao-vien.html"
+  ],
+  [
+   "may-tinh-1366: trang giaovien không tràn ngang",
+   "Đạt",
+   "0px"
+  ],
+  [
+   "android-360: admin vào đúng trang quan-tri.html",
+   "Đạt",
+   "http://localhost:8795/quan-tri.html"
+  ],
+  [
+   "android-360: trang admin không tràn ngang",
+   "Đạt",
+   "0px"
+  ],
+  [
+   "may-tinh-1366: admin vào đúng trang quan-tri.html",
+   "Đạt",
+   "http://localhost:8795/quan-tri.html"
+  ],
+  [
+   "may-tinh-1366: trang admin không tràn ngang",
+   "Đạt",
+   "0px"
+  ],
+  [
+   "Ngoại tuyến: service worker đã điều khiển trang",
+   "Đạt",
+   ""
+  ],
+  [
+   "Ngoại tuyến: mất mạng vẫn mở được ứng dụng học từ bộ nhớ máy",
+   "Đạt",
+   "{\"chang\":6,\"chip\":\"Đang học khi mất mạng\"}"
+  ],
+  [
+   "Ngoại tuyến: báo rõ \"Đang học khi mất mạng\"",
+   "Đạt",
+   "Đang học khi mất mạng"
+  ],
+  [
+   "Ngoại tuyến: tiến độ lúc mất mạng được lưu trên máy",
+   "Đạt",
+   ""
+  ],
+  [
+   "Ngoại tuyến: tiến độ lúc mất mạng được đánh dấu \"chưa đồng bộ\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Ngoại tuyến: tệp âm thanh chưa lưu thì báo lỗi mạng, không trả nhầm trang HTML",
+   "Đạt",
+   "loi-mang"
+  ],
+  [
+   "Đồng bộ: có mạng trở lại, bài học xong lúc mất mạng được gửi lên máy chủ",
+   "Đạt",
+   "{\"TV-K1-HV-B01\":\"08/12/2026\",\"TV-K1-HV-B05\":\"10/12/2026\"}"
+  ],
+  [
+   "Đồng bộ: tiến độ cũ trên máy chủ không bị mất (bài 1)",
+   "Đạt",
+   "{\"TV-K1-HV-B01\":\"08/12/2026\",\"TV-K1-HV-B05\":\"10/12/2026\"}"
+  ],
+  [
+   "Đồng bộ: hết cờ \"chưa đồng bộ\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Không có lỗi JavaScript trên các trang",
+   "Đạt",
+   ""
+  ]
+ ],
+ "do_giao_dien": {
+  "android-360 | Đăng nhập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [],
+   "soChuNho": 0
+  },
+  "android-360 | Trang chủ": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"CHẶNG 01\"",
+    "13px \"Tiếng Việt · Kỳ 1\"",
+    "14px \"CHẶNG 02\"",
+    "14px \"CHẶNG 03\"",
+    "14px \"CHẶNG 04\"",
+    "13px \"Toán · Kỳ 1\"",
+    "14px \"CHẶNG 05\"",
+    "13px \"Đang phát triển\"",
+    "13px \"Bổ trợ\"",
+    "14px \"CHẶNG 06\"",
+    "13px \"114 bài\"",
+    "13px \"35 bài\"",
+    "13px \"34 bài\"",
+    "13px \"30 bài\"",
+    "13px \"41 bài\"",
+    "13px \"38 bài\"",
+    "13px \"22 bài\"",
+    "13px \"27 bài\"",
+    "14px \"Đang phát triển\"",
+    "10px \"hoàn thành\"",
+    "12px \"A\"",
+    "12px \"B\"",
+    "13px \"Lộ trình: 40/341 mục bài có họ\"",
+    "14px \"Hướng dẫn kèm học\"",
+    "14px \"Học liệu cần chuẩn bị\"",
+    "14px \"Xem tiến độ\"",
+    "14px \"Duyệt bài học viên (đăng nhập \"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 35
+  },
+  "android-360 | Lộ trình": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"(114 bài)\"",
+    "14px \"(35 bài)\"",
+    "14px \"(34 bài)\"",
+    "14px \"(82 bài)\"",
+    "14px \"(32 bài)\"",
+    "14px \"Chưa học\"",
+    "14px \"Dùng thử\"",
+    "14px \"Đang phát triển\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 16
+  },
+  "android-360 | Luyện tập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 8
+  },
+  "android-360 | Phát âm": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Tiếng\"",
+    "14px \"Từ\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 10
+  },
+  "android-360 | Tiến độ": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "10px \"hoàn thành\"",
+    "13px \"TV-K1-HV-B01\"",
+    "13px \"TV-K1-HV-B02\"",
+    "13px \"TV-K1-HV-B03\"",
+    "13px \"TV-K1-HV-B04\"",
+    "13px \"TV-K1-HV-B05\"",
+    "13px \"TV-K1-HV-B06\"",
+    "13px \"TV-K1-HV-B07\"",
+    "13px \"TV-K1-HV-B08\"",
+    "13px \"TV-K1-HV-B09\"",
+    "13px \"TV-K1-HV-B10\"",
+    "13px \"TOAN-K1-B01\"",
+    "13px \"TOAN-K1-B02\"",
+    "13px \"TOAN-K1-B03\"",
+    "13px \"TOAN-K1-B04\"",
+    "13px \"TOAN-K1-B05\"",
+    "13px \"TOAN-K1-B06\"",
+    "13px \"TOAN-K1-B07\"",
+    "13px \"TOAN-K1-B08\"",
+    "13px \"TOAN-K1-B09\"",
+    "13px \"TOAN-K1-B10\"",
+    "13px \"TNXH-K2-B01\"",
+    "13px \"TNXH-K2-B02\"",
+    "13px \"TNXH-K2-B03\"",
+    "13px \"TNXH-K2-B04\"",
+    "13px \"TNXH-K2-B05\"",
+    "13px \"TNXH-K2-B06\"",
+    "13px \"TNXH-K2-B07\"",
+    "13px \"TNXH-K2-B08\"",
+    "13px \"TNXH-K2-B09\"",
+    "13px \"TNXH-K2-B10\"",
+    "13px \"TNXH-K3-B01\"",
+    "13px \"TNXH-K3-B02\"",
+    "13px \"TNXH-K3-B03\"",
+    "13px \"TNXH-K3-B04\"",
+    "13px \"TNXH-K3-B05\"",
+    "13px \"TNXH-K3-B06\"",
+    "13px \"TNXH-K3-B07\"",
+    "13px \"TNXH-K3-B08\""
+   ],
+   "soChuNho": 50
+  },
+  "android-360 | Nộp bài": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 8
+  },
+  "android-360 | Trợ giúp": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Có tệp\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 9
+  },
+  "android-360 | Bài 2 – bước đầu": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Dùng thử – chờ GV duyệt\""
+   ],
+   "soChuNho": 2
+  },
+  "iphone-390 | Đăng nhập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [],
+   "soChuNho": 0
+  },
+  "iphone-390 | Trang chủ": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"CHẶNG 01\"",
+    "13px \"Tiếng Việt · Kỳ 1\"",
+    "14px \"CHẶNG 02\"",
+    "14px \"CHẶNG 03\"",
+    "14px \"CHẶNG 04\"",
+    "13px \"Toán · Kỳ 1\"",
+    "14px \"CHẶNG 05\"",
+    "13px \"Đang phát triển\"",
+    "13px \"Bổ trợ\"",
+    "14px \"CHẶNG 06\"",
+    "13px \"114 bài\"",
+    "13px \"35 bài\"",
+    "13px \"34 bài\"",
+    "13px \"30 bài\"",
+    "13px \"41 bài\"",
+    "13px \"38 bài\"",
+    "13px \"22 bài\"",
+    "13px \"27 bài\"",
+    "14px \"Đang phát triển\"",
+    "10px \"hoàn thành\"",
+    "12px \"A\"",
+    "12px \"B\"",
+    "13px \"Lộ trình: 40/341 mục bài có họ\"",
+    "14px \"Hướng dẫn kèm học\"",
+    "14px \"Học liệu cần chuẩn bị\"",
+    "14px \"Xem tiến độ\"",
+    "14px \"Duyệt bài học viên (đăng nhập \"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 35
+  },
+  "iphone-390 | Lộ trình": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"(114 bài)\"",
+    "14px \"(35 bài)\"",
+    "14px \"(34 bài)\"",
+    "14px \"(82 bài)\"",
+    "14px \"(32 bài)\"",
+    "14px \"Chưa học\"",
+    "14px \"Dùng thử\"",
+    "14px \"Đang phát triển\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 16
+  },
+  "iphone-390 | Luyện tập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 8
+  },
+  "iphone-390 | Phát âm": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Tiếng\"",
+    "14px \"Từ\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 10
+  },
+  "iphone-390 | Tiến độ": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "10px \"hoàn thành\"",
+    "13px \"TV-K1-HV-B01\"",
+    "13px \"TV-K1-HV-B02\"",
+    "13px \"TV-K1-HV-B03\"",
+    "13px \"TV-K1-HV-B04\"",
+    "13px \"TV-K1-HV-B05\"",
+    "13px \"TV-K1-HV-B06\"",
+    "13px \"TV-K1-HV-B07\"",
+    "13px \"TV-K1-HV-B08\"",
+    "13px \"TV-K1-HV-B09\"",
+    "13px \"TV-K1-HV-B10\"",
+    "13px \"TOAN-K1-B01\"",
+    "13px \"TOAN-K1-B02\"",
+    "13px \"TOAN-K1-B03\"",
+    "13px \"TOAN-K1-B04\"",
+    "13px \"TOAN-K1-B05\"",
+    "13px \"TOAN-K1-B06\"",
+    "13px \"TOAN-K1-B07\"",
+    "13px \"TOAN-K1-B08\"",
+    "13px \"TOAN-K1-B09\"",
+    "13px \"TOAN-K1-B10\"",
+    "13px \"TNXH-K2-B01\"",
+    "13px \"TNXH-K2-B02\"",
+    "13px \"TNXH-K2-B03\"",
+    "13px \"TNXH-K2-B04\"",
+    "13px \"TNXH-K2-B05\"",
+    "13px \"TNXH-K2-B06\"",
+    "13px \"TNXH-K2-B07\"",
+    "13px \"TNXH-K2-B08\"",
+    "13px \"TNXH-K2-B09\"",
+    "13px \"TNXH-K2-B10\"",
+    "13px \"TNXH-K3-B01\"",
+    "13px \"TNXH-K3-B02\"",
+    "13px \"TNXH-K3-B03\"",
+    "13px \"TNXH-K3-B04\"",
+    "13px \"TNXH-K3-B05\"",
+    "13px \"TNXH-K3-B06\"",
+    "13px \"TNXH-K3-B07\"",
+    "13px \"TNXH-K3-B08\""
+   ],
+   "soChuNho": 50
+  },
+  "iphone-390 | Nộp bài": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 8
+  },
+  "iphone-390 | Trợ giúp": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Có tệp\"",
+    "12px \"Trang chủ\"",
+    "12px \"Lộ trình\"",
+    "12px \"Luyện tập\"",
+    "12px \"Phát âm\"",
+    "12px \"Tiến độ\"",
+    "12px \"Nộp bài\"",
+    "12px \"Thêm\""
+   ],
+   "soChuNho": 9
+  },
+  "iphone-390 | Bài 2 – bước đầu": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Dùng thử – chờ GV duyệt\""
+   ],
+   "soChuNho": 2
+  },
+  "may-tinh-1366 | Đăng nhập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [],
+   "soChuNho": 0
+  },
+  "may-tinh-1366 | Trang chủ": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"CHẶNG 01\"",
+    "13px \"Tiếng Việt · Kỳ 1\"",
+    "14px \"CHẶNG 02\"",
+    "14px \"CHẶNG 03\"",
+    "14px \"CHẶNG 04\"",
+    "13px \"Toán · Kỳ 1\"",
+    "14px \"CHẶNG 05\"",
+    "13px \"Đang phát triển\"",
+    "13px \"Bổ trợ\"",
+    "14px \"CHẶNG 06\"",
+    "13px \"114 bài\"",
+    "13px \"35 bài\"",
+    "13px \"34 bài\"",
+    "13px \"30 bài\"",
+    "13px \"41 bài\"",
+    "13px \"38 bài\"",
+    "13px \"22 bài\"",
+    "13px \"27 bài\"",
+    "14px \"Đang phát triển\"",
+    "10px \"hoàn thành\"",
+    "12px \"A\"",
+    "12px \"B\"",
+    "13px \"Lộ trình: 40/341 mục bài có họ\"",
+    "14px \"Hướng dẫn kèm học\"",
+    "14px \"Học liệu cần chuẩn bị\"",
+    "14px \"Xem tiến độ\"",
+    "14px \"Duyệt bài học viên (đăng nhập \""
+   ],
+   "soChuNho": 28
+  },
+  "may-tinh-1366 | Lộ trình": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"(114 bài)\"",
+    "14px \"(35 bài)\"",
+    "14px \"(34 bài)\"",
+    "14px \"(82 bài)\"",
+    "14px \"(32 bài)\"",
+    "14px \"Chưa học\"",
+    "14px \"Dùng thử\"",
+    "14px \"Đang phát triển\""
+   ],
+   "soChuNho": 9
+  },
+  "may-tinh-1366 | Luyện tập": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\""
+   ],
+   "soChuNho": 1
+  },
+  "may-tinh-1366 | Phát âm": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Tiếng\"",
+    "14px \"Từ\""
+   ],
+   "soChuNho": 3
+  },
+  "may-tinh-1366 | Tiến độ": {
+   "tran": 0,
+   "nho": [
+    "a 143x20 \"Thử luyện phát âm\""
+   ],
+   "soNho": 1,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "10px \"hoàn thành\"",
+    "13px \"TV-K1-HV-B01\"",
+    "13px \"TV-K1-HV-B02\"",
+    "13px \"TV-K1-HV-B03\"",
+    "13px \"TV-K1-HV-B04\"",
+    "13px \"TV-K1-HV-B05\"",
+    "13px \"TV-K1-HV-B06\"",
+    "13px \"TV-K1-HV-B07\"",
+    "13px \"TV-K1-HV-B08\"",
+    "13px \"TV-K1-HV-B09\"",
+    "13px \"TV-K1-HV-B10\"",
+    "13px \"TOAN-K1-B01\"",
+    "13px \"TOAN-K1-B02\"",
+    "13px \"TOAN-K1-B03\"",
+    "13px \"TOAN-K1-B04\"",
+    "13px \"TOAN-K1-B05\"",
+    "13px \"TOAN-K1-B06\"",
+    "13px \"TOAN-K1-B07\"",
+    "13px \"TOAN-K1-B08\"",
+    "13px \"TOAN-K1-B09\"",
+    "13px \"TOAN-K1-B10\"",
+    "13px \"TNXH-K2-B01\"",
+    "13px \"TNXH-K2-B02\"",
+    "13px \"TNXH-K2-B03\"",
+    "13px \"TNXH-K2-B04\"",
+    "13px \"TNXH-K2-B05\"",
+    "13px \"TNXH-K2-B06\"",
+    "13px \"TNXH-K2-B07\"",
+    "13px \"TNXH-K2-B08\"",
+    "13px \"TNXH-K2-B09\"",
+    "13px \"TNXH-K2-B10\"",
+    "13px \"TNXH-K3-B01\"",
+    "13px \"TNXH-K3-B02\"",
+    "13px \"TNXH-K3-B03\"",
+    "13px \"TNXH-K3-B04\"",
+    "13px \"TNXH-K3-B05\"",
+    "13px \"TNXH-K3-B06\"",
+    "13px \"TNXH-K3-B07\"",
+    "13px \"TNXH-K3-B08\""
+   ],
+   "soChuNho": 43
+  },
+  "may-tinh-1366 | Nộp bài": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\""
+   ],
+   "soChuNho": 1
+  },
+  "may-tinh-1366 | Trợ giúp": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Có tệp\""
+   ],
+   "soChuNho": 2
+  },
+  "may-tinh-1366 | Bài 2 – bước đầu": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "13px \"HỌC CHỮ MỖI NGÀY\"",
+    "14px \"Dùng thử – chờ GV duyệt\""
+   ],
+   "soChuNho": 2
+  },
+  "android-360 | Trang giaovien": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [],
+   "soChuNho": 0
+  },
+  "may-tinh-1366 | Trang giaovien": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [],
+   "soChuNho": 0
+  },
+  "android-360 | Trang admin": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "11px \"B01\"",
+    "11px \"B02\"",
+    "11px \"B03\"",
+    "11px \"B04\"",
+    "11px \"B05\"",
+    "11px \"B06\"",
+    "11px \"B07\"",
+    "11px \"B08\"",
+    "11px \"B09\"",
+    "11px \"B10\""
+   ],
+   "soChuNho": 10
+  },
+  "may-tinh-1366 | Trang admin": {
+   "tran": 0,
+   "nho": [],
+   "soNho": 0,
+   "chuNho": [
+    "11px \"B01\"",
+    "11px \"B02\"",
+    "11px \"B03\"",
+    "11px \"B04\"",
+    "11px \"B05\"",
+    "11px \"B06\"",
+    "11px \"B07\"",
+    "11px \"B08\"",
+    "11px \"B09\"",
+    "11px \"B10\""
+   ],
+   "soChuNho": 10
+  }
+ }
+}

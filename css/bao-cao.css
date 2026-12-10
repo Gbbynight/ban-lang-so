@@ -1,0 +1,28 @@
+/* Bản 26 – trang báo cáo in được (Admin, giáo viên). Màn hình: tờ giấy trắng giữa trang. Khi in: khổ A4 ngang, bỏ nút bấm. */
+.bc-trang{background:#ECE8DC}
+.bc-thanh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:14px 16px}
+.bc-giay{background:#fff;color:#111;max-width:1180px;margin:0 auto 40px;padding:28px 32px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:15px}
+.bc-dau{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.bc-dau b{display:block}
+.bc-giay h1{font-size:24px;text-align:center;margin:18px 0 4px;text-transform:uppercase}
+.bc-phu{text-align:center;margin:0 0 14px}
+.bc-mp{border:2px solid #B45309;background:#FEF3C7;color:#7C2D12;padding:8px 12px;border-radius:6px;font-weight:700;margin:10px 0}
+.bc-tom{display:flex;gap:10px 28px;flex-wrap:wrap;margin:10px 0 14px}
+.bc-cuon{overflow-x:auto}
+.bc-bang{width:100%;border-collapse:collapse;font-size:14px}
+.bc-bang th,.bc-bang td{border:1px solid #444;padding:5px 7px;text-align:center;vertical-align:middle}
+.bc-bang th{background:#E7EFE9}
+.bc-bang td.trai{text-align:left}
+.bc-bang tr.mp td{background:#FFF8E1}
+.bc-ghi{font-size:13px;margin-top:10px}
+.bc-ky{display:flex;justify-content:space-around;margin-top:26px;text-align:center}
+.bc-ky div{min-width:220px}.bc-ky i{display:block;height:70px}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  .khong-in{display:none!important}
+  .bc-trang{background:#fff}
+  .bc-giay{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0;font-size:12pt}
+  .bc-bang{font-size:10.5pt}.bc-bang tr{break-inside:avoid}.bc-bang thead{display:table-header-group}
+  .bc-cuon{overflow:visible}.bc-ky{break-inside:avoid}
+  .bc-bang th,.bc-bang tr.mp td,.bc-mp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

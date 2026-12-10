@@ -1,6 +1,6 @@
 {
   "name": "ban-lang-so",
-  "version": "8.0.13-tu-soan-pdf",
+  "version": "8.0.27",
   "description": "Bản Làng Số – Học chữ mỗi ngày. V8: đăng nhập và phân quyền 3 vai trò (Admin, Giáo viên, Học viên).",
   "private": true,
   "license": "UNLICENSED",
@@ -14,6 +14,15 @@
     "kiem-thu-soan-ai": "node --no-warnings kiem-thu/kiem-thu-v13-soan-ai.js",
     "kiem-thu-bao-mat": "node --no-warnings kiem-thu/kiem-thu-bao-mat.js",
     "sao-luu": "node --no-warnings may-chu/sao-luu.js",
-    "dat-mat-khau": "node --no-warnings may-chu/dat-mat-khau.js"
+    "dat-mat-khau": "node --no-warnings may-chu/dat-mat-khau.js",
+    "kiem-thu-v25": "node --no-warnings kiem-thu/kiem-thu-v25-di-dong-ngoai-tuyen.js",
+    "kiem-thu-v25-bao-cao": "node --no-warnings kiem-thu/kiem-thu-v25-bao-cao-mo-phong.js",
+    "kiem-thu-v26": "node --no-warnings kiem-thu/kiem-thu-v26.js",
+    "kiem-thu-v27": "node --no-warnings kiem-thu/kiem-thu-v27.js",
+    "danh-muc-hoc-lieu": "node cong-cu/danh_muc_hoc_lieu_27.js",
+    "kiem-thu-soan-bai": "node --no-warnings kiem-thu/kiem-thu-v8-soan-bai.js",
+    "khoi-phuc": "node --no-warnings may-chu/khoi-phuc.js",
+    "mo-phong": "node --no-warnings may-chu/tao-du-lieu-mo-phong.js",
+    "thong-ke-10-bai": "node cong-cu/thong_ke_10_bai_hv.js"
   }
 }

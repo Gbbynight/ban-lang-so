@@ -411,5 +411,6 @@ CREATE TABLE IF NOT EXISTS loi_doc_bai (bai_soan_id INTEGER PRIMARY KEY, doan_tu
     loi(res, 404, 'Không có chức năng này.'); return true;
   }
 
-  return { xuLy };
+  /* bản 27: dùng chung cách gọi Gemini, khóa, cài đặt và cách báo lỗi hết lượt cho chức năng tạo ảnh (may-chu/anh-ai.js) */
+  return { xuLy, goi, khoa, dichLoi, cd, datCD, gioLamMoi };
 };

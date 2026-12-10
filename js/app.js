@@ -84,12 +84,14 @@ NP.addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b)retu
 function stopSay(){try{if(curAudio){curAudio.pause();curAudio.currentTime=0}}catch(e){}curAudio=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(NP.classList.contains('on'))NP.hidden=true;NP.classList.remove('on')}
 function ttsFallback(id){
   const t=audInfo(id)&&audInfo(id)[1];
-  if(noTTS(id)){if(!missWarned[id]){missWarned[id]=1;toast('Chưa có tệp ghi âm của giáo viên cho mục này. Nhờ giáo viên hoặc người hỗ trợ đọc mẫu.')}return}
+  /* bản 27: mỗi lần bấm loa mà không có tiếng đều báo ngắn (trước đây chỉ báo lần đầu, lần sau bấm loa im lặng, người học tưởng hỏng máy) */
+  if(noTTS(id)){toast('🔇 Chưa có tệp ghi âm của giáo viên cho mục này. Nhờ người hỗ trợ đọc mẫu nhé.');return}
   if(t&&viVoice&&'speechSynthesis' in window){
     try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.voice=viVoice;u.rate=.82;u.pitch=1.05;u.onstart=()=>npShow(id,true,1);u.onend=()=>npShow(id,false,1);speechSynthesis.speak(u);
       const nh=/^(pt|ss|tk|so|hinh|dau)-/.test(id)?id.split('-')[0]:id;if(!missWarned[nh]){missWarned[nh]=1;toast('Chưa có tệp ghi âm, đang dùng tạm giọng tiếng Việt của máy.')}return}catch(e){}
   }
-  if(!warned){missWarned[id]=1;warned=true;toast('Chưa có tệp âm thanh cho lời hướng dẫn này. Hãy đọc chữ trên màn hình hoặc nhờ người hỗ trợ đọc. Nút ghi "chưa có âm thanh" là mục còn thiếu tệp.')}
+  /* không có tệp MP3 và máy không có giọng tiếng Việt: KHÔNG dùng giọng nước ngoài, chỉ báo ngắn, bài học vẫn tiếp tục */
+  missWarned[id]=1;toast('🔇 Mục này chưa có tiếng đọc trên máy này. Nhờ người hỗ trợ đọc giúp rồi học tiếp.')
 }
 /* lanThu: lần phát lại khi tệp lỗi tạm thời (mạng chập chờn). Chỉ chuyển sang giọng máy khi tải lại vẫn lỗi,
    để không bị đổi sang giọng máy (thường khác vùng miền) cả buổi học chỉ vì một lần mạng chập chờn. */

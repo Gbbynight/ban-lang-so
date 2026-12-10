@@ -35,7 +35,7 @@
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
     ['bai', 'hv', 'soan'].forEach(t => { $('#tab-' + t).hidden = b.dataset.tab !== t; });
-    if (b.dataset.tab === 'hv') taiHV(); else if (b.dataset.tab === 'soan') { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'giaovien'); else soan.taiLai(); } else taiBai();
+    if (b.dataset.tab === 'hv') { taiHV(); window.BLS_BIEU_DO.ve($('#bieuDoGV'), 'api/gv/bieu-do'); } else if (b.dataset.tab === 'soan') { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'giaovien'); else soan.taiLai(); } else taiBai();
   }));
   $$('[data-loc]').forEach(b => b.addEventListener('click', () => { loc = b.dataset.loc; $$('[data-loc]').forEach(x => x.classList.toggle('on', x === b)); taiBai(); }));
   A.ganDuyet($('#dsBai'), id => `api/gv/bai-nop/${id}/duyet`, () => { taiBai(); demCho(); });

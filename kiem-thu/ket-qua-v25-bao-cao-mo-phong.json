@@ -1,0 +1,165 @@
+{
+ "ngay": "2026-12-10T17:10:57.187Z",
+ "ket_qua": [
+  [
+   "Chuẩn bị: thêm học viên không phân công cho giáo viên",
+   "Đạt",
+   "201"
+  ],
+  [
+   "Admin tải báo cáo CSV toàn hệ thống",
+   "Đạt",
+   "text/csv; charset=utf-8"
+  ],
+  [
+   "Báo cáo có BOM UTF-8 để Excel hiện đúng tiếng Việt",
+   "Đạt",
+   ""
+  ],
+  [
+   "Báo cáo Admin có cả học viên của GV và học viên chưa phân công",
+   "Đạt",
+   ""
+  ],
+  [
+   "Chống chèn công thức: ô bắt đầu bằng \"=\" được thêm dấu nháy",
+   "Đạt",
+   "Thật,\"'=HYPERLINK(\"\"http://x\"\")\",hvdoc,,,0,,0,0,,,,0,0,0,\r"
+  ],
+  [
+   "Giáo viên tải báo cáo học viên được phân công",
+   "Đạt",
+   ""
+  ],
+  [
+   "Báo cáo của giáo viên KHÔNG có học viên không được phân công",
+   "Đạt",
+   ""
+  ],
+  [
+   "Giáo viên không tải được báo cáo toàn hệ thống (403)",
+   "Đạt",
+   "403"
+  ],
+  [
+   "Học viên không tải được báo cáo nào (403)",
+   "Đạt",
+   "403 403"
+  ],
+  [
+   "Chưa đăng nhập không tải được báo cáo (401)",
+   "Đạt",
+   "401"
+  ],
+  [
+   "Nhật ký ghi lại việc xuất báo cáo",
+   "Đạt",
+   ""
+  ],
+  [
+   "Chế độ chính thức: từ chối tạo dữ liệu mô phỏng",
+   "Đạt",
+   "Đang ở chế độ chính thức: không tạo dữ liệu mô phỏng. Nếu chắc chắn (máy trình diễn), thêm --van-tao."
+  ],
+  [
+   "Tạo dữ liệu mô phỏng",
+   "Đạt",
+   "Đã tạo DỮ LIỆU MÔ PHỎNG: 2 giáo viên (mophong-gv1, mophong-gv2), 6 học viên (mophong-hv1 … mophong-hv6)."
+  ],
+  [
+   "Chạy lại không nhân đôi: đúng 8 tài khoản mô phỏng",
+   "Đạt",
+   "8"
+  ],
+  [
+   "Mọi tài khoản mô phỏng đều ghi \"(mô phỏng)\" trong họ tên và ghi chú DỮ LIỆU MÔ PHỎNG",
+   "Đạt",
+   ""
+  ],
+  [
+   "Thống kê Admin báo số tài khoản mô phỏng",
+   "Đạt",
+   "8"
+  ],
+  [
+   "Báo cáo CSV ghi \"MÔ PHỎNG\" cho cả 6 học viên mô phỏng, học viên thật ghi \"Thật\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Đầu báo cáo nêu số dữ liệu mô phỏng",
+   "Đạt",
+   ""
+  ],
+  [
+   "Giáo viên mô phỏng đăng nhập được",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Giáo viên mô phỏng 1 chỉ thấy 3 học viên được phân công",
+   "Đạt",
+   "mophong-hv1,mophong-hv2,mophong-hv3"
+  ],
+  [
+   "Học viên mô phỏng có tiến độ để hiện trên bảng thống kê",
+   "Đạt",
+   ""
+  ],
+  [
+   "Bài nộp mô phỏng ghi rõ \"(Mô phỏng)\"",
+   "Đạt",
+   "2"
+  ],
+  [
+   "Tệp bài nộp mô phỏng mở được (ghi âm im lặng)",
+   "Đạt",
+   "200"
+  ],
+  [
+   "Sao lưu tạo thư mục có CSDL",
+   "Đạt",
+   "Đã sao lưu vào: /tmp/bls-v25b-X8TVVY/sao-luu/20261210-171056"
+  ],
+  [
+   "Khôi phục từ chối khi máy chủ đang chạy",
+   "Đạt",
+   "Máy chủ đang chạy ở cổng 8796. Hãy dừng máy chủ (Ctrl+C hoặc tắt cửa sổ) rồi chạy lại lệnh khôi phục."
+  ],
+  [
+   "Xóa dữ liệu mô phỏng: không còn tài khoản mophong-, tài khoản thật còn nguyên",
+   "Đạt",
+   "Đã xóa 8 tài khoản mô phỏng và dữ liệu đi kèm. Dữ liệu thật không bị động tới."
+  ],
+  [
+   "Khôi phục không tham số: liệt kê bản sao lưu",
+   "Đạt",
+   ""
+  ],
+  [
+   "Bản sao lưu hỏng bị từ chối, dữ liệu hiện tại giữ nguyên",
+   "Đạt",
+   "Không khôi phục: file is not a database"
+  ],
+  [
+   "Khôi phục khi đã dừng máy chủ",
+   "Đạt",
+   "Chạy lại máy chủ: npm start"
+  ],
+  [
+   "Trước khi chép đè đã tự giữ lại dữ liệu hiện tại",
+   "Đạt",
+   ""
+  ],
+  [
+   "Sau khôi phục: dữ liệu quay về lúc sao lưu (có lại 8 tài khoản mô phỏng)",
+   "Đạt",
+   ""
+  ],
+  [
+   "Sau khôi phục: tệp bài nộp mở được",
+   "Đạt",
+   "200"
+  ]
+ ]
+}

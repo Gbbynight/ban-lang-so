@@ -110,6 +110,9 @@ CREATE TABLE IF NOT EXISTS nhat_ky (
 const cotCo = (bang, cot) => db.prepare(`PRAGMA table_info(${bang})`).all().some(c => c.name === cot);
 if (!cotCo('nguoi_dung', 'cho_duyet')) db.exec('ALTER TABLE nguoi_dung ADD COLUMN cho_duyet INTEGER NOT NULL DEFAULT 0');
 if (!cotCo('nguoi_dung', 'tu_dang_ky')) db.exec('ALTER TABLE nguoi_dung ADD COLUMN tu_dang_ky INTEGER NOT NULL DEFAULT 0');
+/* bản 27: mã gửi do máy học viên tạo cho mỗi bài nộp – gửi lại cùng bài thì không tạo bài trùng */
+if (!cotCo('bai_nop', 'ma_gui')) db.exec('ALTER TABLE bai_nop ADD COLUMN ma_gui TEXT');
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ux_bai_nop_ma_gui ON bai_nop(hoc_vien_id, ma_gui) WHERE ma_gui IS NOT NULL');
 
 /* Cài đặt mặc định (Admin sửa được ở trang Quản trị → Cài đặt) */
 const CAI_DAT_MAC_DINH = {

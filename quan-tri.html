@@ -33,11 +33,13 @@
     <button data-tab="noi-dung">Nội dung bài học</button>
     <button data-tab="soan-bai">Soạn và đăng bài <span id="demSoan" class="tk-dem"></span></button>
     <button data-tab="soan-ai">Tự soạn từ PDF</button>
+    <button data-tab="anh-hl">Ảnh học liệu</button>
+    <button data-tab="am-thanh">Âm thanh</button>
     <button data-tab="nhat-ky">Nhật ký</button>
     <button data-tab="cai-dat">Cài đặt</button>
   </nav>
 
-  <section data-khung="tong-quan"><h1>Tổng quan và thống kê</h1><div id="tongQuan"></div></section>
+  <section data-khung="tong-quan"><h1>Tổng quan và thống kê</h1><div id="tongQuan"></div><div id="bieuDoQT" class="tk-the bd-khung"></div></section>
 
   <section data-khung="tai-khoan" hidden>
     <h1>Tài khoản</h1>
@@ -72,7 +74,7 @@
     <div id="dsBai" class="tk-ds"></div>
   </section>
 
-  <section data-khung="ket-qua" hidden><h1>Kết quả học tập của học viên</h1><div id="ketQua" class="tk-ds"></div></section>
+  <section data-khung="ket-qua" hidden><h1>Kết quả học tập của học viên</h1><p class="tk-hang"><a class="tk-nut xanh" id="nutInQT" href="bao-cao.html">🖨 Báo cáo để in hoặc lưu PDF</a><a class="tk-nut" id="nutXuatQT" href="api/qt/xuat-ket-qua.csv" download>⬇ Tải báo cáo kết quả toàn hệ thống (mở bằng Excel)</a></p><div id="ketQua" class="tk-ds"></div></section>
 
   <section data-khung="noi-dung" hidden>
     <h1>Nội dung bài học</h1>
@@ -92,6 +94,16 @@
     <div id="soanAI"></div>
   </section>
 
+  <section data-khung="anh-hl" hidden>
+    <h1>Ảnh học liệu: kiểm tra, tạo bằng AI, duyệt</h1>
+    <div id="anhHL"></div>
+  </section>
+
+  <section data-khung="am-thanh" hidden>
+    <h1>Âm thanh: kiểm tra và nghe duyệt</h1>
+    <div id="amThanh"></div>
+  </section>
+
   <section data-khung="nhat-ky" hidden><h1>Nhật ký hoạt động</h1><p class="tk-mut">300 thao tác gần nhất: đăng nhập, nộp bài, duyệt bài, thay đổi tài khoản, truy cập bị từ chối.</p><div id="nhatKy"></div></section>
 
   <section data-khung="cai-dat" hidden>
@@ -107,11 +119,14 @@
       <div class="tk-full"><button class="tk-nut xanh" type="submit">Lưu cài đặt</button></div>
     </form>
   </section>
+  <p class="tk-mut tk-nho tk-ban">Bản Làng Số · Phiên bản 8.0.27</p>
 </main>
 <script src="js/lo-trinh.js"></script>
 <script src="js/api.js"></script>
 <script src="js/soan-bai.js"></script>
 <script src="js/soan-ai.js"></script>
+<script src="js/bieu-do.js"></script>
+<script src="js/hoc-lieu-qt.js"></script>
 <script src="js/quan-tri.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
       $('#demCho').textContent = t.bai_nop['cho-duyet'] || '';
       $('#demSoan').textContent = t.bai_soan_cho_duyet || '';
       $('#demDK').textContent = t.cho_duyet_dang_ky || '';
-      el.innerHTML = `${t.cho_duyet_dang_ky ? `<p class="tk-canh-bao">Có <b>${t.cho_duyet_dang_ky}</b> học viên tự đăng ký đang chờ duyệt. <button class="tk-nut nho" id="nutXemDK" type="button">Xem và duyệt</button></p>` : ''}${t.tk_chua_doi_mk.length ? `<p class="tk-canh-bao">Tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: <b>${t.tk_chua_doi_mk.map(esc).join(', ')}</b>. Phải đổi trước khi dùng chính thức.</p>` : ''}
+      el.innerHTML = `${t.tai_khoan_mo_phong ? `<p class="tk-canh-bao">Hệ thống đang có <b>${t.tai_khoan_mo_phong}</b> tài khoản <b>DỮ LIỆU MÔ PHỎNG</b> (tên đăng nhập bắt đầu bằng "mophong-") để trình diễn. Các số liệu dưới đây có tính cả dữ liệu mô phỏng, không phải kết quả học viên thật. Xóa bằng lệnh: npm run mo-phong -- --xoa</p>` : ''}${t.cho_duyet_dang_ky ? `<p class="tk-canh-bao">Có <b>${t.cho_duyet_dang_ky}</b> học viên tự đăng ký đang chờ duyệt. <button class="tk-nut nho" id="nutXemDK" type="button">Xem và duyệt</button></p>` : ''}${t.tk_chua_doi_mk.length ? `<p class="tk-canh-bao">Tài khoản chưa đổi mật khẩu thử nghiệm/mật khẩu tạm: <b>${t.tk_chua_doi_mk.map(esc).join(', ')}</b>. Phải đổi trước khi dùng chính thức.</p>` : ''}
       <div class="tk-o">
         <div><b>${t.tai_khoan.hocvien}</b><span>học viên</span></div><div><b>${t.tai_khoan.giaovien}</b><span>giáo viên</span></div>
         <div><b>${t.tai_khoan.admin}</b><span>quản trị viên</span></div><div><b>${t.bi_khoa}</b><span>tài khoản bị khóa</span></div>
@@ -28,8 +28,10 @@
       </div>
       <h2>Bài được học xong nhiều nhất</h2>
       ${t.bai_nhieu_nguoi_hoc.length ? `<table class="tk-bang"><thead><tr><th>Bài</th><th>Số học viên học xong</th></tr></thead><tbody>${t.bai_nhieu_nguoi_hoc.map(r => `<tr><td>${esc(r.ten_bai)} <span class="tk-mut">${esc(r.ma_bai)}</span></td><td>${r.so_nguoi}</td></tr>`).join('')}</tbody></table>` : '<p class="tk-trong">Chưa có học viên nào học xong bài.</p>'}
+      <p class="tk-mut">Sao lưu dữ liệu: ${t.sao_luu && t.sao_luu.gan_nhat ? `lần gần nhất lúc <b>${esc(A.ngay(t.sao_luu.gan_nhat))}</b> (${t.sao_luu.la_tu_dong ? 'tự động' : 'bấm tay'})` : '<b>chưa có bản sao lưu nào</b>'}. ${t.sao_luu && t.sao_luu.tu_dong ? 'Máy chủ tự sao lưu mỗi ngày, giữ 7 bản; vẫn nên chép thư mục sao lưu ra USB mỗi tuần.' : 'Sao lưu tự động đang tắt.'}</p>
       <p class="tk-mut">Chế độ máy chủ: <b>${t.che_do === 'chinh-thuc' ? 'Chính thức (bắt buộc đổi mật khẩu tạm)' : 'Thử nghiệm'}</b>.</p>`;
     } catch (e) { loiHop(el, e); }
+    window.BLS_BIEU_DO.ve($('#bieuDoQT'), 'api/qt/bieu-do');
   }
   $('#tongQuan').addEventListener('click', e => { if (e.target.closest('#nutXemDK')) datLoc('cho-duyet', true); });
 
@@ -195,7 +197,7 @@
   });
 
   /* ---------- Nhật ký ---------- */
-  const HD = { 'dang-nhap': 'Đăng nhập', 'dang-nhap-sai': 'Đăng nhập sai', 'dang-nhap-bi-khoa': 'Tài khoản khóa thử đăng nhập', 'dang-xuat': 'Đăng xuất', 'doi-mat-khau': 'Đổi mật khẩu',
+  const HD = { 'ai-tao-anh': 'AI tạo ảnh học liệu (kết quả lô)', 'ai-tao-anh-bat-dau': 'Bắt đầu tạo ảnh bằng AI', 'ai-anh-cai-dat': 'Sửa cài đặt tạo ảnh', 'ai-duyet-anh': 'Duyệt ảnh AI vào học liệu', 'ai-tu-choi-anh': 'Từ chối ảnh AI', 'duyet-am-thanh': 'Kiểm duyệt âm thanh', 'xuat-bao-cao': 'Xuất báo cáo kết quả', 'sao-luu-tu-dong': 'Sao lưu tự động', 'sao-luu-tu-dong-loi': 'Sao lưu tự động bị lỗi', 'tao-du-lieu-mo-phong': 'Tạo dữ liệu mô phỏng', 'xoa-du-lieu-mo-phong': 'Xóa dữ liệu mô phỏng', 'dang-nhap': 'Đăng nhập', 'dang-nhap-sai': 'Đăng nhập sai', 'dang-nhap-bi-khoa': 'Tài khoản khóa thử đăng nhập', 'dang-xuat': 'Đăng xuất', 'doi-mat-khau': 'Đổi mật khẩu',
     'nop-bai': 'Nộp bài', 'rut-bai': 'Rút bài', 'duyet-bai': 'Duyệt bài', 'yeu-cau-lam-lai': 'Yêu cầu làm lại', 'tu-choi-truy-cap': 'Bị từ chối truy cập', 'tu-choi-xem-tep': 'Bị từ chối xem tệp',
     'them-tai-khoan': 'Thêm tài khoản', 'sua-tai-khoan': 'Sửa tài khoản', 'xoa-tai-khoan': 'Xóa tài khoản', 'khoa-tai-khoan': 'Khóa tài khoản', 'mo-khoa-tai-khoan': 'Mở khóa tài khoản',
     'dat-lai-mat-khau': 'Đặt lại mật khẩu', 'phan-quyen': 'Phân quyền', 'phan-cong': 'Phân công', 'xoa-bai-nop': 'Xóa bài nộp', 'sua-noi-dung': 'Sửa nội dung bài', 'sua-cai-dat': 'Sửa cài đặt', 'khoi-tao': 'Khởi tạo hệ thống',
@@ -227,7 +229,10 @@
   /* bản -13: tự soạn từ PDF; bấm "Mở bản nháp" thì chuyển sang mục Soạn và đăng bài, mở thẳng biểu mẫu sửa */
   let soanAI = null;
   const tuSoan = () => { if (!soanAI) soanAI = window.BLS_SOAN_AI.mo($('#soanAI'), id => { history.replaceState(null, '', '#soan-bai'); moTab('soan-bai'); soan.moSua(id); }); else soanAI.taiLai(); };
-  const TAI = { 'soan-ai': tuSoan, 'soan-bai': soanBai, 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
+  let hlAnh = null, hlAm = null;
+  const anhHL = () => { if (!hlAnh) hlAnh = window.BLS_HOC_LIEU_QT.moAnh($('#anhHL')); else hlAnh.taiLai(); };
+  const amThanh = () => { if (!hlAm) hlAm = window.BLS_HOC_LIEU_QT.moAm($('#amThanh')); else hlAm.taiLai(); };
+  const TAI = { 'anh-hl': anhHL, 'am-thanh': amThanh, 'soan-ai': tuSoan, 'soan-bai': soanBai, 'tong-quan': tongQuan, 'tai-khoan': taiKhoan, 'phan-cong': phanCong, 'bai-nop': baiNop, 'ket-qua': ketQua, 'noi-dung': noiDung, 'nhat-ky': nhatKy, 'cai-dat': caiDat };
   function moTab(t) {
     if (!TAI[t]) t = 'tong-quan';
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === t));

@@ -156,3 +156,9 @@ nav.main a{position:relative}
 @keyframes aiquay{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ai-quay{animation:none}}
 .sb-ai{margin:8px 0}
+/* bản 27: ảnh học liệu AI, biểu đồ tiến độ */
+.ah-anh{display:block;max-width:100%;width:360px;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border-radius:12px;margin-top:10px}
+.ah-nhap{margin:10px 0 0;padding:10px;border:2px dashed var(--line);border-radius:14px}
+.ah-thanh{height:14px;background:var(--soft);border-radius:8px;overflow:hidden;margin:8px 0}.ah-thanh i{display:block;height:100%;background:var(--g);transition:width .4s}
+.bd-khung{margin-top:16px}.bd-hinh{margin:14px 0}.bd-hinh figcaption{font-weight:700;margin-bottom:6px}.bd-hinh svg{width:100%;height:auto;max-height:260px}
+.bd-an{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

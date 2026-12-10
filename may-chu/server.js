@@ -37,7 +37,7 @@ const LT = (() => {
 const tenBai = ma => { const x = LT.get(ma); return x ? `Bài ${x.so_bai}. ${x.ten_hien_thi}` : ma; };
 
 /* ---------- tệp tĩnh: chỉ phục vụ những gì trong danh sách cho phép ---------- */
-const TRANG = new Set(['index.html', 'dang-nhap.html', 'quan-tri.html', 'giao-vien.html', 'manifest.webmanifest', 'sw.js']);
+const TRANG = new Set(['index.html', 'dang-nhap.html', 'quan-tri.html', 'giao-vien.html', 'bao-cao.html', 'manifest.webmanifest', 'sw.js']);
 const THU_MUC_TINH = ['css/', 'js/', 'assets/'];
 const CONG_KHAI = new Set(['dang-nhap.html', 'manifest.webmanifest', 'sw.js', 'js/api.js', 'js/dang-nhap.js',
   'assets/logo.svg', 'assets/icon-192.png', 'assets/icon-512.png']);
@@ -177,6 +177,25 @@ const DUOI = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp',
 const SB = require('./soan-bai')({ db, GOC, LT, THU_MUC_ANH_SOAN, json, loi, docJSON, docThan, chuoi, ghiNhatKy, guiTep, nhanDangTep, maNgauNhien: bm.maNgauNhien });
 /* bản -13: Admin tự soạn bài từ tài liệu PDF bằng Gemini (may-chu/soan-ai.js) */
 const AI = require('./soan-ai')({ db, THU_MUC, GOC, LT, SB, json, loi, docJSON, docThan, chuoi, ghiNhatKy, maNgauNhien: bm.maNgauNhien });
+/* bản 27: Admin tạo ảnh học liệu còn thiếu bằng Gemini (nháp → duyệt), duyệt âm thanh (may-chu/anh-ai.js) */
+const ANH = require('./anh-ai')({ db, THU_MUC, GOC, AI, json, loi, docJSON, docThan, chuoi, ghiNhatKy, guiTep, maNgauNhien: bm.maNgauNhien });
+
+/* ---------- bản 27: biểu đồ tiến độ từ dữ liệu thật trên máy chủ (Admin: toàn hệ thống; GV: học viên được phân công) ---------- */
+function bieuDo(gvId) {
+  const loc = gvId ? ' AND {c} IN (SELECT hoc_vien_id FROM phan_cong WHERE giao_vien_id = ?)' : '';
+  const ts = gvId ? [gvId] : [];
+  const theoNgay = (bang, cot, cotNgay, them) => {
+    const r = {}; db.prepare(`SELECT date(${cotNgay}, '+7 hours') AS d, COUNT(*) AS n FROM ${bang} WHERE ${cotNgay} >= datetime('now', '-14 days')${them}${loc.replace('{c}', cot)} GROUP BY d`).all(...ts).forEach(x => { r[x.d] = x.n; });
+    return r;
+  };
+  const hoc = theoNgay('ket_qua', 'nguoi_dung_id', 'ghi_luc', " AND loai = 'hoan-thanh'"), nop = theoNgay('bai_nop', 'hoc_vien_id', 'nop_luc', '');
+  const ngay = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() + 7 * 3600e3 - i * 86400e3).toISOString().slice(0, 10); ngay.push({ ngay: d, hoc_xong: hoc[d] || 0, bai_nop: nop[d] || 0 }); }
+  const hv10 = []; const dem = {}; db.prepare(`SELECT ma_bai, COUNT(DISTINCT nguoi_dung_id) AS n FROM ket_qua WHERE loai = 'hoan-thanh' AND ma_bai LIKE 'TV-K1-HV-B%'${loc.replace('{c}', 'nguoi_dung_id')} GROUP BY ma_bai`).all(...ts).forEach(x => { dem[x.ma_bai] = x.n; });
+  for (let i = 1; i <= 10; i++) { const mb = 'TV-K1-HV-B' + String(i).padStart(2, '0'); hv10.push({ ma_bai: mb, so_hoc_vien: dem[mb] || 0 }); }
+  const tongHV = gvId ? db.prepare('SELECT COUNT(*) AS n FROM phan_cong WHERE giao_vien_id = ?').get(gvId).n : db.prepare("SELECT COUNT(*) AS n FROM nguoi_dung WHERE vai_tro = 'hocvien'").get().n;
+  const moPhong = db.prepare("SELECT COUNT(*) AS n FROM nguoi_dung WHERE ten_dang_nhap LIKE 'mophong-%'" + (gvId ? ' AND id IN (SELECT hoc_vien_id FROM phan_cong WHERE giao_vien_id = ?)' : '')).get(...ts).n;
+  return { ngay, hoc_van_10: hv10, tong_hoc_vien: tongHV, co_mo_phong: moPhong };
+}
 
 /* ---------- dữ liệu bài nộp ---------- */
 const SQL_BAI_NOP = `SELECT b.id, b.hoc_vien_id, h.ho_ten AS hoc_vien, h.ten_dang_nhap AS hv_ten_dn, b.ma_bai, b.loai, b.ghi_chu, b.kieu_tep, b.co_tep,
@@ -227,6 +246,37 @@ function tomTatTienDo(uid) {
   const phat_am = dpa.length ? { so_muc: dpa.length, diem_tb: Math.round(dpa.reduce((a, d) => a + (+d.b || 0), 0) / dpa.length), dat_85: dpa.filter(d => +d.b >= 85).length } : null;
   return { phat_am, da_hoc_xong: done.map(ma => ({ ma_bai: ma, ten_bai: tenBai(ma), ngay: s.done[ma] })), dang_hoc: Object.keys(s.started || {}).map(ma => ({ ma_bai: ma, ten_bai: tenBai(ma) })),
     tu_kiem_tra: kt.map(k => Object.assign(k, { ten_bai: tenBai(k.ma_bai) })), so_lan_luyen_tap: +s.practice || 0, cap_nhat: r ? r.sua_luc : null };
+}
+
+/* ---------- Bản 25: xuất báo cáo kết quả học tập ra tệp CSV (mở bằng Excel) ----------
+   Admin: toàn bộ học viên. Giáo viên: chỉ học viên được phân công. Tài khoản mô phỏng (tên bắt đầu "mophong-") ghi rõ "MÔ PHỎNG". */
+const laMoPhong = u => /^mophong-/.test(String(u.ten_dang_nhap || ''));
+function oCSV(v) {
+  let t = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;   /* chống chèn công thức khi mở bằng Excel */
+  return /[",\n;]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+function guiCSVKetQua(res, dsHV, phamVi, nd, req) {
+  const gioVN = new Date(Date.now() + 7 * 3600e3).toISOString().replace('T', ' ').slice(0, 16);
+  const soMoPhong = dsHV.filter(laMoPhong).length;
+  const dong = [['BÁO CÁO KẾT QUẢ HỌC TẬP – BẢN LÀNG SỐ'], ['Phạm vi', phamVi], ['Xuất lúc (giờ Việt Nam)', gioVN], ['Người xuất', `${nd.ho_ten} (${VAI_TRO[nd.vai_tro]})`],
+    ['Số học viên', dsHV.length], ['Trong đó dữ liệu mô phỏng', soMoPhong ? `${soMoPhong} (dùng để trình diễn, KHÔNG phải học viên thật)` : 0], [],
+    ['Loại dữ liệu', 'Họ và tên', 'Tên đăng nhập', 'Giáo viên phụ trách', 'Đăng nhập gần nhất (UTC)', 'Số bài học xong', 'Các bài học xong', 'Số bài đang học',
+      'Số lần tự kiểm tra (30 gần nhất)', 'Tỉ lệ câu đúng khi tự kiểm tra (%)', 'Luyện phát âm: số mục', 'Luyện phát âm: điểm TB (0–100)',
+      'Bài nộp chờ duyệt', 'Bài nộp đã duyệt', 'Bài nộp phải làm lại', 'Tiến độ cập nhật lúc (UTC)']];
+  for (const h of dsHV) {
+    const t = tomTatTienDo(h.id);
+    const dung = t.tu_kiem_tra.reduce((a, k) => a + (+k.dung || 0), 0), tong = t.tu_kiem_tra.reduce((a, k) => a + (+k.tong || 0), 0);
+    const bn = {}; db.prepare('SELECT trang_thai, COUNT(*) AS n FROM bai_nop WHERE hoc_vien_id = ? GROUP BY trang_thai').all(h.id).forEach(r => { bn[r.trang_thai] = r.n; });
+    const gv = db.prepare('SELECT group_concat(g.ho_ten, \', \') AS t FROM phan_cong pc JOIN nguoi_dung g ON g.id = pc.giao_vien_id WHERE pc.hoc_vien_id = ?').get(h.id).t || '';
+    dong.push([laMoPhong(h) ? 'MÔ PHỎNG' : 'Thật', h.ho_ten, h.ten_dang_nhap, gv, h.dang_nhap_cuoi || '', t.da_hoc_xong.length,
+      t.da_hoc_xong.map(x => x.ma_bai).join(' '), t.dang_hoc.length, t.tu_kiem_tra.length, tong ? Math.round(1000 * dung / tong) / 10 : '',
+      t.phat_am ? t.phat_am.so_muc : '', t.phat_am ? t.phat_am.diem_tb : '', bn['cho-duyet'] || 0, bn['da-duyet'] || 0, bn['lam-lai'] || 0, t.cap_nhat || '']);
+  }
+  ghiNhatKy(nd, 'xuat-bao-cao', `${phamVi}: ${dsHV.length} học viên`, req);
+  const ten = `bao-cao-ket-qua-${gioVN.slice(0, 10)}.csv`;
+  res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="${ten}"` });
+  res.end('\ufeff' + dong.map(r => r.map(oCSV).join(',')).join('\r\n'));
 }
 
 /* ---------- khởi động cho ứng dụng học (index.html nạp tệp này trước app.js) ---------- */
@@ -309,7 +359,7 @@ async function api(req, res, url, nd) {
     const t = docCookie(req)[COOKIE]; if (t) db.prepare('DELETE FROM phien WHERE ma_bam = ?').run(bm.bamMaPhien(t));
     datCookie(req, res, '', 0); ghiNhatKy(nd, 'dang-xuat', '', req); return json(res, 200, { ok: true });
   }
-  if (p === '/api/toi' && m === 'GET') return json(res, 200, { nguoi_dung: congKhai(nd), che_do: CHINH_THUC ? 'chinh-thuc' : 'thu-nghiem' });
+  if (p === '/api/toi' && m === 'GET') return json(res, 200, { nguoi_dung: congKhai(nd), ten_don_vi: caiDat().ten_don_vi, che_do: CHINH_THUC ? 'chinh-thuc' : 'thu-nghiem' });
   if (p === '/api/doi-mat-khau' && m === 'POST') {
     const b = await docJSON(req);
     const choMk = biChan('doimk|' + nd.id);
@@ -362,6 +412,10 @@ async function api(req, res, url, nd) {
       const maBai = chuoi(url.searchParams.get('ma_bai'), 40), loai = url.searchParams.get('loai');
       if (!LT.has(maBai)) return loi(res, 400, 'Hãy chọn bài học.');
       if (!['ghi-am', 'anh-viet'].includes(loai)) return loi(res, 400, 'Loại bài nộp không hợp lệ.');
+      /* bản 27: chống gửi trùng – cùng mã gửi thì trả lại bài đã nhận */
+      const maGui = /^[a-z0-9]{8,40}$/.test(url.searchParams.get('ma_gui') || '') ? url.searchParams.get('ma_gui') : null;
+      const daCo = () => maGui && db.prepare('SELECT id FROM bai_nop WHERE hoc_vien_id = ? AND ma_gui = ?').get(nd.id, maGui);
+      if (daCo()) { try { await docThan(req, 60 * 1024 * 1024); } catch (e) { /* bỏ qua */ } return json(res, 200, { ok: true, trung: true, bai: moRong(db.prepare(SQL_BAI_NOP + ' WHERE b.id = ?').get(daCo().id)) }); }
       /* chống làm đầy ổ đĩa: mỗi học viên tối đa 20 bài nộp mỗi giờ và 100 bài đang chờ duyệt */
       const dem = (sql) => db.prepare(sql).get(nd.id).n;
       if (dem("SELECT COUNT(*) AS n FROM bai_nop WHERE hoc_vien_id = ? AND nop_luc >= datetime('now','-1 hour')") >= 20)
@@ -374,9 +428,10 @@ async function api(req, res, url, nd) {
       const kieu = nhanDangTep(buf, loai);
       if (!kieu) return loi(res, 415, loai === 'ghi-am' ? 'Tệp không phải bản ghi âm. Hãy ghi âm lại.' : 'Tệp không phải ảnh (JPG, PNG, WEBP, HEIC). Hãy chụp lại.');
       const ten = bm.maNgauNhien(16) + DUOI[kieu];
+      if (daCo()) return json(res, 200, { ok: true, trung: true, bai: moRong(db.prepare(SQL_BAI_NOP + ' WHERE b.id = ?').get(daCo().id)) });
       fs.writeFileSync(path.join(THU_MUC_TEP, ten), buf, { mode: 0o600 });
-      const id = Number(db.prepare('INSERT INTO bai_nop(hoc_vien_id, ma_bai, loai, ghi_chu, ten_tep, kieu_tep, co_tep) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .run(nd.id, maBai, loai, chuoi(url.searchParams.get('ghi_chu'), 300), ten, kieu, buf.length).lastInsertRowid);
+      const id = Number(db.prepare('INSERT INTO bai_nop(hoc_vien_id, ma_bai, loai, ghi_chu, ten_tep, kieu_tep, co_tep, ma_gui) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(nd.id, maBai, loai, chuoi(url.searchParams.get('ghi_chu'), 300), ten, kieu, buf.length, maGui).lastInsertRowid);
       ghiNhatKy(nd, 'nop-bai', `Bài nộp #${id}: ${loai} ${maBai}`, req);
       return json(res, 201, { ok: true, bai: moRong(db.prepare(SQL_BAI_NOP + ' WHERE b.id = ?').get(id)) });
     }
@@ -393,6 +448,12 @@ async function api(req, res, url, nd) {
   /* --- giáo viên: chỉ học viên được phân công --- */
   if (p.startsWith('/api/gv/')) {
     if (nd.vai_tro !== 'giaovien') { ghiNhatKy(nd, 'tu-choi-truy-cap', p, req); return loi(res, 403, 'Chỉ tài khoản giáo viên được dùng chức năng này.'); }
+    if (p === '/api/gv/xuat-ket-qua.csv' && m === 'GET') {
+      const ds = db.prepare(`SELECT u.id, u.ho_ten, u.ten_dang_nhap, u.dang_nhap_cuoi FROM phan_cong pc JOIN nguoi_dung u ON u.id = pc.hoc_vien_id
+        WHERE pc.giao_vien_id = ? ORDER BY u.ho_ten`).all(nd.id);
+      return guiCSVKetQua(res, ds, 'Học viên được phân công cho giáo viên ' + nd.ho_ten, nd, req);
+    }
+    if (p === '/api/gv/bieu-do' && m === 'GET') return json(res, 200, bieuDo(nd.id));
     if (p === '/api/gv/hoc-vien' && m === 'GET') {
       const ds = db.prepare(`SELECT u.id, u.ho_ten, u.ten_dang_nhap, u.bi_khoa, u.dang_nhap_cuoi,
         (SELECT COUNT(*) FROM bai_nop b WHERE b.hoc_vien_id = u.id AND b.trang_thai = 'cho-duyet') AS cho_duyet,
@@ -415,6 +476,7 @@ async function api(req, res, url, nd) {
   /* --- quản trị: chỉ admin --- */
   if (p.startsWith('/api/qt/')) {
     if (nd.vai_tro !== 'admin') { ghiNhatKy(nd, 'tu-choi-truy-cap', p, req); return loi(res, 403, 'Chỉ quản trị viên được dùng chức năng này.'); }
+    if (await ANH.xuLy(req, res, url, nd)) return;
     if (await AI.xuLy(req, res, url, nd)) return;
     return quanTri(req, res, url, nd);
   }
@@ -433,6 +495,7 @@ const SQL_TK = `SELECT u.id, u.ten_dang_nhap, u.ho_ten, u.vai_tro, u.bi_khoa, u.
 async function quanTri(req, res, url, nd) {
   const p = url.pathname, m = req.method;
   let k;
+  if (p === '/api/qt/bieu-do' && m === 'GET') return json(res, 200, bieuDo(0));
   if (p === '/api/qt/thong-ke' && m === 'GET') {
     const dem = (sql, ...a) => db.prepare(sql).get(...a).n;
     return json(res, 200, {
@@ -448,6 +511,8 @@ async function quanTri(req, res, url, nd) {
       ti_le_dung: db.prepare("SELECT ROUND(100.0 * SUM(dung) / NULLIF(SUM(tong),0), 1) AS t FROM ket_qua WHERE loai = 'tu-kiem-tra'").get().t,
       hoc_vien_hoat_dong_7_ngay: dem("SELECT COUNT(*) AS n FROM nguoi_dung WHERE vai_tro = 'hocvien' AND dang_nhap_cuoi >= datetime('now','-7 days')"),
       bai_nhieu_nguoi_hoc: db.prepare("SELECT ma_bai, COUNT(*) AS so_nguoi FROM ket_qua WHERE loai = 'hoan-thanh' GROUP BY ma_bai ORDER BY so_nguoi DESC LIMIT 10").all().map(r => Object.assign(r, { ten_bai: tenBai(r.ma_bai) })),
+      sao_luu: (() => { const x = SL.saoLuuGanNhat(); return { tu_dong: process.env.SAO_LUU_TU_DONG !== '0', gan_nhat: x ? new Date(x.luc).toISOString() : null, la_tu_dong: x ? x.tu_dong : null }; })(),
+      tai_khoan_mo_phong: dem("SELECT COUNT(*) AS n FROM nguoi_dung WHERE ten_dang_nhap LIKE 'mophong-%'"),
       che_do: CHINH_THUC ? 'chinh-thuc' : 'thu-nghiem'
     });
   }
@@ -550,6 +615,10 @@ async function quanTri(req, res, url, nd) {
     const b = db.prepare('SELECT * FROM bai_nop WHERE id = ?').get(+k[1]); if (!b) return loi(res, 404, 'Không tìm thấy bài nộp.');
     xoaBaiNop(b); ghiNhatKy(nd, 'xoa-bai-nop', `Bài nộp #${b.id} (${b.ma_bai})`, req); return json(res, 200, { ok: true });
   }
+  if (p === '/api/qt/xuat-ket-qua.csv' && m === 'GET') {
+    const ds = db.prepare("SELECT id, ho_ten, ten_dang_nhap, dang_nhap_cuoi FROM nguoi_dung WHERE vai_tro = 'hocvien' AND cho_duyet = 0 ORDER BY ho_ten").all();
+    return guiCSVKetQua(res, ds, 'Toàn bộ học viên trong hệ thống', nd, req);
+  }
   if (p === '/api/qt/ket-qua' && m === 'GET') {
     const hv = db.prepare("SELECT id, ho_ten, ten_dang_nhap, dang_nhap_cuoi FROM nguoi_dung WHERE vai_tro = 'hocvien' ORDER BY ho_ten").all();
     return json(res, 200, { hoc_vien: hv.map(h => Object.assign(h, { tien_do: tomTatTienDo(h.id),
@@ -619,9 +688,12 @@ const may = http.createServer(async (req, res) => {
       if (!nd) return laDieuHuong(req) ? chuyen(res, '/dang-nhap.html') : loi(res, 401, 'Bạn cần đăng nhập.', { can_dang_nhap: true });
       if (CHINH_THUC && nd.phai_doi_mk && rel.endsWith('.html')) return chuyen(res, '/dang-nhap.html?doi-mat-khau=1');
       if (rel === 'quan-tri.html' && nd.vai_tro !== 'admin') { ghiNhatKy(nd, 'tu-choi-truy-cap', rel, req); return chuyen(res, TRANG_CHU[nd.vai_tro]); }
+      if (rel === 'bao-cao.html' && nd.vai_tro === 'hocvien') { ghiNhatKy(nd, 'tu-choi-truy-cap', rel, req); return chuyen(res, TRANG_CHU[nd.vai_tro]); }   /* bản 26: trang báo cáo in được, chỉ Admin và giáo viên */
       if (rel === 'giao-vien.html' && nd.vai_tro !== 'giaovien') { ghiNhatKy(nd, 'tu-choi-truy-cap', rel, req); return chuyen(res, TRANG_CHU[nd.vai_tro]); }
     }
     const file = path.join(GOC, rel);
+    /* bản 27: ảnh học liệu do Admin duyệt (tạo bằng AI) nằm trong thư mục dữ liệu, không ghi vào mã nguồn */
+    if (rel.startsWith('assets/images/') && !fs.existsSync(file)) { const d = ANH.tepDaDuyet(rel); if (d) return guiTep(req, res, d, 'image/webp', 'private, max-age=3600'); }
     if (!file.startsWith(GOC + path.sep)) return loi(res, 404, 'Không tìm thấy.');
     const ext = path.extname(rel).toLowerCase();
     /* 'private': Cloudflare và proxy dọc đường không được lưu học liệu (nếu lưu thì người chưa đăng nhập cũng tải được) */
@@ -633,6 +705,14 @@ const may = http.createServer(async (req, res) => {
     if (!res.headersSent) loi(res, 500, 'Máy chủ gặp lỗi. Hãy thử lại sau.');
   }
 });
+
+/* Bản 26: sao lưu tự động mỗi ngày (kiểm tra 1 phút sau khi chạy, rồi mỗi giờ). Lỗi sao lưu không làm dừng máy chủ. */
+const SL = require('./sao-luu');
+function chaySaoLuuTuDong() {
+  try { const d = SL.saoLuuTuDong(); if (d) { ghiNhatKy(null, 'sao-luu-tu-dong', path.basename(d)); console.log('Đã sao lưu tự động: ' + d); } }
+  catch (e) { console.error('Sao lưu tự động lỗi: ' + e.message); try { ghiNhatKy(null, 'sao-luu-tu-dong-loi', e.message); } catch (x) { /* bỏ qua */ } }
+}
+setTimeout(chaySaoLuuTuDong, 60000).unref(); setInterval(chaySaoLuuTuDong, 3600e3).unref();
 
 if (khoiTaoTaiKhoan()) console.log('Đã tạo 3 tài khoản thử nghiệm: admin, giaovien, user.');
 const conMkThu = db.prepare('SELECT ten_dang_nhap FROM nguoi_dung WHERE phai_doi_mk = 1').all().map(r => r.ten_dang_nhap);

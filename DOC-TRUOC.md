@@ -4,6 +4,13 @@
 
 V8 thêm **Luyện phát âm có chấm điểm** trên nền V7.1. Mọi thứ của V7.1 giữ nguyên: giao diện, lộ trình 341 mục bài, 10 bài dùng thử, ảnh, âm thanh.
 
+## Bản 26 (10/12/2026)
+- Thêm nộp bài khi mất mạng, sao lưu tự động hằng ngày, trang báo cáo in được, dải thông báo gọn. Xem **[tai-lieu/v26/GHI-CHU-BAN-26.md](tai-lieu/v26/GHI-CHU-BAN-26.md)**.
+
+## Bản 25 (10/12/2026): hoàn thiện dự thi cấp tỉnh
+- Đọc **[tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md](tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md)** (tóm tắt, tệp đã sửa) và **[HUONG-DAN-3-VAI-TRO.md](HUONG-DAN-3-VAI-TRO.md)** (hướng dẫn và kịch bản trình diễn).
+- Còn thiếu, chưa kiểm chứng: **[tai-lieu/v25/DANH-MUC-CHUA-HOAN-THIEN.md](tai-lieu/v25/DANH-MUC-CHUA-HOAN-THIEN.md)**. Mục "Cần anh/chị làm tiếp" bên dưới là của bản V8, xem danh mục mới để biết số liệu hiện tại (âm thanh 10 bài Học vần đã đủ tệp).
+
 ## Phần đăng nhập và phân quyền (gộp vào V8)
 - **Một trang đăng nhập chung**, tự chuyển đến giao diện theo vai trò: Admin → `quan-tri.html`, Giáo viên → `giao-vien.html`, Học viên → ứng dụng học.
 - **Phân quyền kiểm tra ở máy chủ** (Node.js + SQLite, thư mục `may-chu/`), không chỉ ẩn nút.

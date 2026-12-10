@@ -66,18 +66,28 @@ Quy ước:
 - **Chữ mẫu tập viết:** "Mẫu tạm – Chờ giáo viên duyệt". Hiện là chữ in mờ, chưa có điểm đặt bút, hướng nét, điểm dừng bút.
 - **2 bài MẪU-A, MẪU-B** ở Khu thử nghiệm.
 - **29 ảnh minh họa AI** (8 giao diện, 21 học liệu Bài 1–3): chờ kiểm duyệt văn hóa. Ảnh cây đa, cá cờ hiện nhãn "Ảnh chờ GV xác nhận".
-- **12 tệp MP3:** đã tích hợp, GV nghe duyệt (5 lời hướng dẫn Bài 1 chờ GV duyệt lời đọc).
+- **Âm thanh 10 bài Học vần:** đủ 234/234 tệp MP3 (bản 24), chờ GV nghe duyệt.
+
+## Mới ở bản 25 (10/12/2026, đã kiểm thử tự động)
+- **Xuất báo cáo kết quả học tập ra CSV** (mở bằng Excel): Admin toàn hệ thống, giáo viên chỉ học viên được phân công.
+- **Dữ liệu mô phỏng để trình diễn** (`npm run mo-phong`), ghi rõ "MÔ PHỎNG" ở tên, ghi chú, trang Admin, báo cáo; xóa bằng `--xoa`.
+- **Lệnh khôi phục dữ liệu** (`npm run khoi-phuc`), tự giữ dữ liệu hiện tại trước khi chép đè.
+- **Sửa lỗi:** học lúc mất mạng rồi có mạng lại không còn bị mất tiến độ; tiến độ trên máy và trên máy chủ được gộp.
+- **Giao diện điện thoại:** bài học chiếm trọn màn hình (ẩn dải thông báo khi đang học), thanh "Đang phát" gọn, vùng chạm đường dẫn lớn hơn.
+
+## Mới ở bản 26 (10/12/2026, đã kiểm thử tự động)
+- **Nộp bài khi mất mạng:** bài được lưu trên máy, tự gửi khi có mạng.
+- **Sao lưu tự động hằng ngày**, giữ 7 bản; trang quản trị hiện lần sao lưu gần nhất.
+- **Trang báo cáo in được / lưu PDF** cho Admin và giáo viên.
+- Dải thông báo đầu trang gọn còn 1–2 dòng.
 
 ## Sẵn cơ chế, thiếu tệp hoặc nội dung
-- **Âm thanh:** có 12/240 tệp cho 10 bài. Còn thiếu: `tai-lieu/v7/AM-THANH-CON-THIEU-V7.csv` (Bài 1–3 còn 95 tệp).
-- **Ảnh học liệu:** có 21/64 (đủ Bài 1–3). Còn thiếu 43 ảnh Bài 4–10: `tai-lieu/v7/HINH-ANH-CON-THIEU-V7.csv`.
-- **Mẫu chữ viết chuẩn của Bộ GDĐT:** chờ GV gửi. Có chỗ thay sẵn trong trình học.
+Chi tiết, số liệu đo bằng lệnh: `tai-lieu/v25/DANH-MUC-CHUA-HOAN-THIEN.md`.
+- **Ảnh học liệu 10 bài Học vần:** có 21/64 (đủ Bài 1–3). Còn thiếu 43 ảnh Bài 4–10: `tai-lieu/v7/HINH-ANH-CON-THIEU-V7.csv`.
+- **Mẫu chữ viết chuẩn:** chờ GV gửi. Có chỗ thay sẵn trong trình học.
 - **Học liệu bài 11 trở đi:** chưa có. Các bài ghi "Đang phát triển".
 
 ## Đang phát triển / Chưa triển khai
 - **Khu bổ trợ:** Luyện đọc – viết, Công dân số, Học tập suốt đời.
-- **Không làm ở bản này:**
-  - đăng nhập, quản lý học viên
-  - giao bài từ xa, đồng bộ đám mây
-  - AI chấm chữ viết, chấm phát âm, ghi âm giọng người học
+- **Không có:** AI chấm chữ viết; báo cáo dạng biểu đồ; sao lưu tự động ra nơi khác ngoài máy chủ.
 - **Tiếng Tày/Nùng:** chỉ làm khi có bản dịch và giọng đọc đã kiểm chứng.

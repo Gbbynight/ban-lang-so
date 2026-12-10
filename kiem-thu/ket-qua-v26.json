@@ -1,0 +1,140 @@
+{
+ "ngay": "2026-12-10T17:11:21.839Z",
+ "ket_qua": [
+  [
+   "Dải thông báo đầu trang gọn (một, hai dòng) và vẫn ghi rõ \"dùng thử, chờ giáo viên duyệt\"",
+   "Đạt",
+   "{\"cao\":55.375,\"chu\":\"Bản dùng thử. Học liệu đang chờ giáo viên duyệt. Xem chi tiết\"}"
+  ],
+  [
+   "Mất mạng: học viên vẫn thấy mục Nộp bài",
+   "Đạt",
+   ""
+  ],
+  [
+   "Mất mạng: bấm Nộp thì bài được lưu trên máy, báo rõ sẽ tự gửi khi có mạng",
+   "Đạt",
+   "Đang mất mạng. Bài đã được lưu trên máy, có mạng sẽ tự gửi cho giáo viên."
+  ],
+  [
+   "Mất mạng: bài hiện ở danh sách với nhãn \"Chờ có mạng để gửi\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Mất mạng: tải lại trang, bài chờ vẫn còn (lưu bền trên máy)",
+   "Đạt",
+   ""
+  ],
+  [
+   "Có mạng lại: bài chờ tự gửi lên máy chủ, đúng loại, đúng lời nhắn",
+   "Đạt",
+   "[[\"anh-viet\",\"Nộp lúc mất mạng\"]]"
+  ],
+  [
+   "Có mạng lại: hàng chờ trống, bài hiện ở \"Bài đã nộp\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Có mạng: nộp bài gửi thẳng như trước",
+   "Đạt",
+   ""
+  ],
+  [
+   "Máy dùng chung: bài chờ của tài khoản khác không hiện và không bị gửi dưới tên mình",
+   "Đạt",
+   ""
+  ],
+  [
+   "Admin: mục Kết quả học tập có nút \"Báo cáo để in hoặc lưu PDF\"",
+   "Đạt",
+   ""
+  ],
+  [
+   "Báo cáo Admin: đủ 7 học viên (1 thật, 6 mô phỏng), có cột Giáo viên phụ trách",
+   "Đạt",
+   "{\"dong\":7,\"mp\":6,\"canhBao\":\"LƯU Ý: báo cáo này có 6 học viên là DỮ LIỆU MÔ PHỎNG (dùng để trình diễn, không phải người thật). Các dòng mô phỏng được tô nền vàng và ghi [MÔ PHỎNG].\",\"tom\":\"Số học viên "
+  ],
+  [
+   "Báo cáo ghi rõ DỮ LIỆU MÔ PHỎNG, tách số học viên thật và mô phỏng",
+   "Đạt",
+   "Số học viên thật: 1Số học viên mô phỏng: 6Tổng lượt học xong bài (gồm cả mô phỏng): 16"
+  ],
+  [
+   "Khi in: ẩn nút bấm, chỉ còn tờ báo cáo",
+   "Đạt",
+   ""
+  ],
+  [
+   "Lưu được thành tệp PDF",
+   "Đạt",
+   "96553 byte"
+  ],
+  [
+   "Báo cáo giáo viên: chỉ 3 học viên được phân công",
+   "Đạt",
+   "mophong-hv1,mophong-hv2,mophong-hv3"
+  ],
+  [
+   "Học viên gõ địa chỉ trang báo cáo: bị đưa về ứng dụng học",
+   "Đạt",
+   "http://localhost:8797/index.html"
+  ],
+  [
+   "Chưa đăng nhập: trang báo cáo chuyển về trang đăng nhập",
+   "Đạt",
+   "302"
+  ],
+  [
+   "Sao lưu tự động: chưa có bản nào thì tạo bản đầu tiên",
+   "Đạt",
+   "TAO /tmp/bls-v26-Gsb5PA/sao-luu/tu-dong-20261210-171121"
+  ],
+  [
+   "Bản tự động có CSDL và tệp bài nộp",
+   "Đạt",
+   "5 tệp"
+  ],
+  [
+   "Chưa đủ 24 giờ thì không sao lưu thêm",
+   "Đạt",
+   ""
+  ],
+  [
+   "SAO_LUU_TU_DONG=0 thì tắt",
+   "Đạt",
+   ""
+  ],
+  [
+   "Quá 24 giờ: tạo bản mới, chỉ giữ 7 bản tự động mới nhất",
+   "Đạt",
+   "tu-dong-20261203-010000 tu-dong-20261204-010000 tu-dong-20261205-010000 tu-dong-20261206-010000 tu-dong-20261207-010000 tu-dong-20261208-010000 tu-dong-20261210-171121"
+  ],
+  [
+   "Bản sao lưu bấm tay không bị xóa",
+   "Đạt",
+   ""
+  ],
+  [
+   "Xóa tệp gốc (học viên rút bài): tệp trong bản sao lưu vẫn còn",
+   "Đạt",
+   ""
+  ],
+  [
+   "Trang quản trị nhận được thời điểm sao lưu gần nhất",
+   "Đạt",
+   "{\"tu_dong\":true,\"gan_nhat\":\"2026-12-10T17:11:21.695Z\",\"la_tu_dong\":true}"
+  ],
+  [
+   "Khôi phục được từ bản sao lưu tự động",
+   "Đạt",
+   "Chạy lại máy chủ: npm start"
+  ],
+  [
+   "Không có lỗi JavaScript trên các trang",
+   "Đạt",
+   ""
+  ]
+ ]
+}

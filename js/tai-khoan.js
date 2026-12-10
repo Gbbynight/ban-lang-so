@@ -9,7 +9,9 @@
   'use strict';
   const P = window.BLS_PHIEN || null;
   const A = window.BLS_API;
-  const KEY = 'banlangso-v3', OWN = 'banlangso-chu-so-huu', DIRTY = 'banlangso-chua-dong-bo';
+  const KEY = 'banlangso-v3', OWN = 'banlangso-chu-so-huu', DIRTY = 'banlangso-chua-dong-bo', ROLE = 'banlangso-vai-tro';
+  /* Bản 26: mở app lúc mất mạng (không có phiên) vẫn biết máy này của học viên nào để cho nộp bài vào hàng chờ */
+  const UID = P ? String(P.nguoi_dung.id) : null;
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bộ nhớ đầy */ } },
     del: k => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } } };
@@ -22,15 +24,31 @@
     if (o.trang_thai === 'an' && P.nguoi_dung.vai_tro === 'hocvien') window.BLS_AN[x.ma_bai] = 1; });
 
   /* ---------- 1. tiến độ: chọn nguồn đúng trước khi app.js đọc localStorage ---------- */
+  /* Bản 25: gộp tiến độ trên máy (học lúc mất mạng) với bản trên máy chủ (học trên máy khác), không bỏ bài nào đã học xong */
+  function gopTienDo(may, chu) {
+    if (!chu || typeof chu !== 'object') return may;
+    const o = Object.assign({}, chu, may);
+    ['done', 'started', 'v6kq'].forEach(k => { if (chu[k] || may[k]) o[k] = Object.assign({}, chu[k] || {}, may[k] || {}); });
+    o.practice = Math.max(+may.practice || 0, +chu.practice || 0);
+    if (Array.isArray(chu.tests) || Array.isArray(may.tests)) {
+      const thay = new Set(), ds = [];
+      [].concat(may.tests || [], chu.tests || []).forEach(t => { const k = JSON.stringify(t); if (!thay.has(k)) { thay.add(k); ds.push(t); } });
+      o.tests = ds.slice(0, 20);
+    }
+    return o;
+  }
   let canGuiNgay = false;
   if (P) {
     const toi = String(P.nguoi_dung.id), chu = ls.get(OWN), local = ls.get(KEY);
-    if (chu === toi && ls.get(DIRTY) === '1' && local) canGuiNgay = true;                 /* có thay đổi lúc mất mạng: giữ bản trên máy */
+    if (chu === toi && ls.get(DIRTY) === '1' && local) {                                   /* có thay đổi lúc mất mạng: gộp với bản máy chủ rồi gửi lên */
+      canGuiNgay = true;
+      try { if (P.tien_do) ls.set(KEY, JSON.stringify(gopTienDo(JSON.parse(local), P.tien_do))); } catch (e) { /* giữ nguyên bản trên máy */ }
+    }
     else if (P.tien_do) ls.set(KEY, JSON.stringify(P.tien_do));                         /* máy chủ là bản chính */
     else if (local && chu === toi) canGuiNgay = true;
     else if (local && chu == null && P.nguoi_dung.vai_tro === 'hocvien') canGuiNgay = true; /* tiến độ V7.1 trên máy: giữ lại cho học viên */
     else ls.del(KEY);                                                                    /* tiến độ của người khác trên máy dùng chung */
-    ls.set(OWN, toi); ls.del(DIRTY);
+    ls.set(OWN, toi); ls.del(DIRTY); ls.set(ROLE, P.nguoi_dung.vai_tro);
   }
   let hen = null, banMoi = null;
   async function guiLen(s, giuKetNoi) {
@@ -43,21 +61,62 @@
     } catch (e) { ls.set(DIRTY, '1'); }
   }
   /* app.js gọi hàm này mỗi lần lưu tiến độ */
-  window.BLS_DONG_BO = s => { if (!P) return; ls.set(DIRTY, '1'); banMoi = s; clearTimeout(hen); hen = setTimeout(() => guiLen(banMoi), 1500); };
+  /* Mất mạng khi mở app (không có phiên): vẫn đánh dấu "chưa đồng bộ" nếu máy này thuộc một tài khoản, để lần sau có mạng thì gửi lên */
+  window.BLS_DONG_BO = s => { if (!P) { if (ls.get(OWN)) ls.set(DIRTY, '1'); return; } ls.set(DIRTY, '1'); banMoi = s; clearTimeout(hen); hen = setTimeout(() => guiLen(banMoi), 1500); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && banMoi && ls.get(DIRTY) === '1') { clearTimeout(hen); guiLen(banMoi, true); } });
   window.addEventListener('online', () => { if (ls.get(DIRTY) === '1') { try { guiLen(JSON.parse(ls.get(KEY) || '{}')); } catch (e) { /* bỏ qua */ } } });
   if (canGuiNgay) setTimeout(() => { try { guiLen(JSON.parse(ls.get(KEY) || '{}')); } catch (e) { /* bỏ qua */ } }, 300);
   window.BLS_TRUOC_DANG_XUAT = async () => {
     clearTimeout(hen);
     if (ls.get(DIRTY) === '1') { try { await guiLen(JSON.parse(ls.get(KEY) || '{}')); } catch (e) { /* bỏ qua */ } }
-    if (ls.get(DIRTY) !== '1') { ls.del(KEY); ls.del(OWN); }   /* máy dùng chung: không để lại tiến độ cho người sau */
+    try { await guiHangCho(); } catch (e) { /* bỏ qua */ }
+    if (ls.get(DIRTY) !== '1') { ls.del(KEY); ls.del(OWN); ls.del(ROLE); }   /* máy dùng chung: không để lại tiến độ cho người sau */
   };
+
+  /* ---------- 1b. Bản 26: hàng chờ nộp bài khi mất mạng ----------
+     Bài ghi âm, ảnh bài viết nộp lúc mất mạng được lưu trong bộ nhớ của trình duyệt (IndexedDB) trên chính máy này,
+     kèm mã tài khoản. Khi có mạng và đúng tài khoản đó đang đăng nhập, ứng dụng tự gửi lên giáo viên. Tối đa 20 bài chờ. */
+  const HC = (function () {
+    const TEN = 'banlangso-cho-nop', KHO = 'bai';
+    const mo = () => new Promise((ok, hong) => { let r; try { r = indexedDB.open(TEN, 1); } catch (e) { return hong(e); }
+      r.onupgradeneeded = () => r.result.createObjectStore(KHO, { keyPath: 'id', autoIncrement: true });
+      r.onsuccess = () => ok(r.result); r.onerror = () => hong(r.error); });
+    const lam = async (che, f) => { const d = await mo(); return new Promise((ok, hong) => { const t = d.transaction(KHO, che), q = f(t.objectStore(KHO));
+      t.oncomplete = () => { d.close(); ok(q && q.result); }; t.onerror = t.onabort = () => { d.close(); hong(t.error); }; }); };
+    return { co: () => { try { return !!window.indexedDB; } catch (e) { return false; } },
+      tat: async uid => ((await lam('readonly', k => k.getAll())) || []).filter(x => x.uid === uid),
+      them: x => lam('readwrite', k => k.add(x)), sua: x => lam('readwrite', k => k.put(x)), xoa: id => lam('readwrite', k => k.delete(id)) };
+  })();
+  let dangGuiHC = false, sauHangCho = null;
+  /* bản 27: mỗi bài nộp có mã gửi riêng (ma_gui). Gửi lại cùng một bài (mất mạng lúc máy chủ đã nhận) thì máy chủ trả bài cũ, không tạo bài trùng. */
+  const maGui = () => { try { return [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return Date.now().toString(16) + Math.random().toString(16).slice(2, 12); } };
+  const urlNop = x => `api/toi/bai-nop?ma_bai=${encodeURIComponent(x.ma_bai)}&loai=${x.loai}&ghi_chu=${encodeURIComponent(x.ghi_chu || '')}${x.ma_gui ? '&ma_gui=' + x.ma_gui : ''}`;
+  /* Gửi các bài đang chờ của tài khoản đang đăng nhập. Mất mạng giữa chừng thì dừng, lần sau gửi tiếp.
+     Máy chủ từ chối (tệp quá lớn, tạm dừng nhận bài…) thì ghi lý do vào bài chờ, không tự gửi lại bài đó. */
+  async function guiHangCho(caLoi) {
+    if (!P || !UID || dangGuiHC || !HC.co() || navigator.onLine === false) return 0;
+    dangGuiHC = true; let n = 0;
+    try {
+      for (const x of await HC.tat(UID)) {
+        if (x.loi && !caLoi) continue;
+        try { await A.guiTep(urlNop(x), x.tep); await HC.xoa(x.id); n++; }
+        catch (e) { if (e.mat_mang || e.status === 401) break; x.loi = e.message; await HC.sua(x); }
+      }
+    } catch (e) { /* bộ nhớ máy không đọc được: bỏ qua */ }
+    dangGuiHC = false;
+    if (n) { A.thongBao(`Đã có mạng: gửi ${n} bài chờ cho giáo viên.`, 'ok'); }
+    if (sauHangCho) sauHangCho();
+    return n;
+  }
+  window.addEventListener('online', () => setTimeout(guiHangCho, 800));
+  if (P) setTimeout(guiHangCho, 1500);
 
   /* ---------- 2. giao diện tài khoản (sau khi trang dựng xong) ---------- */
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function dungGiaoDien() {
     const $ = s => document.querySelector(s);
-    const laHV = P && P.nguoi_dung.vai_tro === 'hocvien';
+    /* có phiên: theo vai trò thật; mất mạng: theo vai trò đã nhớ trên máy (chỉ để hiện mục Nộp bài vào hàng chờ) */
+    const laHV = P ? P.nguoi_dung.vai_tro === 'hocvien' : (ls.get(ROLE) === 'hocvien' && !!ls.get(OWN) && HC.co());
     if (!laHV) document.querySelectorAll('[data-r="bai-nop"]').forEach(a => a.remove());
     else document.querySelector('nav.tabs').classList.add('co-nop');
     const vung = document.createElement('div'); vung.className = 'tk-chip';
@@ -122,7 +181,8 @@
     $('#nbBai').innerHTML = `<optgroup label="Bài đang có học liệu">${gan.map(opt).join('')}</optgroup>` +
       Object.entries(nhom).map(([k, ds]) => `<optgroup label="${esc(k)}">${ds.map(opt).join('')}</optgroup>`).join('');
     const chonMacDinh = () => { const s = S(), m = (s.v5 && s.v5.last) || (gan[0] && gan[0].ma_bai); if (m && [...$('#nbBai').options].some(o => o.value === m)) $('#nbBai').value = m; };
-    if (P.cai_dat && !P.cai_dat.cho_phep_nop_bai) $('#nbTamDung').hidden = false;
+    if (P && P.cai_dat && !P.cai_dat.cho_phep_nop_bai) $('#nbTamDung').hidden = false;
+    const uid = UID || ls.get(OWN);
 
     /* --- ghi âm --- */
     let rec = null, khuc = [], blobAm = null, dem = null, luong = null;
@@ -162,21 +222,46 @@
       if (!blob) return;
       const maBai = $('#nbBai').value; if (!maBai) { A.thongBao('Hãy chọn bài học trước.', 'loi'); return; }
       nut.disabled = true; const cu = nut.textContent;
+      const bai = { uid, ma_bai: maBai, loai, ghi_chu: $('#nbLoiNhan').value.slice(0, 300), tep: blob, luc: Date.now(), ma_gui: maGui() };
+      const xongForm = () => { if (loai === 'ghi-am') { blobAm = null; $('#amKQ').hidden = true; } else { blobAnh = null; $('#anhKQ').hidden = true; $('#anhChup').value = ''; $('#anhChon').value = ''; }
+        $('#nbLoiNhan').value = ''; taiDanhSach(); };
+      /* mất mạng: cất bài vào hàng chờ trên máy, có mạng sẽ tự gửi */
+      const xepCho = async () => {
+        if (!HC.co() || !uid) return false;
+        try { if ((await HC.tat(uid)).length >= 20) { A.thongBao('Đang có 20 bài chờ gửi. Hãy đợi có mạng để gửi bớt rồi nộp tiếp.', 'loi'); return true; }
+          await HC.them(bai); A.thongBao('Đang mất mạng. Bài đã được lưu trên máy, có mạng sẽ tự gửi cho giáo viên.', 'ok'); xongForm(); return true;
+        } catch (e) { return false; }
+      };
       try {
-        await A.guiTep(`api/toi/bai-nop?ma_bai=${encodeURIComponent(maBai)}&loai=${loai}&ghi_chu=${encodeURIComponent($('#nbLoiNhan').value.slice(0, 300))}`, blob,
-          p => { nut.textContent = `Đang gửi… ${p}%`; });
+        if (!P || navigator.onLine === false) { if (await xepCho()) return; }
+        await A.guiTep(urlNop(bai), blob, p => { nut.textContent = `Đang gửi… ${p}%`; });
         A.thongBao('Đã nộp bài cho giáo viên. Giỏi lắm!', 'ok'); try { window.BLS_play && window.BLS_play('dung-roi'); } catch (e) { /* bỏ qua */ }
-        if (loai === 'ghi-am') { blobAm = null; $('#amKQ').hidden = true; } else { blobAnh = null; $('#anhKQ').hidden = true; $('#anhChup').value = ''; $('#anhChon').value = ''; }
-        $('#nbLoiNhan').value = ''; taiDanhSach();
-      } catch (e) { A.thongBao(e.message, 'loi'); nut.disabled = false; }
+        xongForm();
+      } catch (e) { if (!(e.mat_mang && await xepCho())) { A.thongBao(e.message, 'loi'); nut.disabled = false; } }
       finally { nut.textContent = cu; }
     }
     $('#amNop').addEventListener('click', e => nop('ghi-am', blobAm, e.currentTarget));
     $('#anhNop').addEventListener('click', e => nop('anh-viet', blobAnh, e.currentTarget));
 
-    async function taiDanhSach() {
+    const tenBaiCho = ma => { const x = LT.find(b => b.ma_bai === ma); return x ? `Bài ${x.so_bai}. ${x.ten_hien_thi}` : ma; };
+    async function veHangCho() {
+      let ds = []; try { if (HC.co() && uid) ds = await HC.tat(uid); } catch (e) { ds = []; }
+      let el = $('#nbCho'); if (!el) { el = document.createElement('div'); el.id = 'nbCho'; el.className = 'tk-ds'; $('#nbDS').before(el); }
+      el.innerHTML = ds.map(x => `<article class="tk-bai wait"><header><div><b>${esc(tenBaiCho(x.ma_bai))}</b><div class="tk-mut">${A.LOAI[x.loai]} · lưu trên máy lúc ${esc(new Date(x.luc).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }))}</div></div><span class="tk-tt wait">${x.loi ? 'Chưa gửi được' : 'Chờ có mạng để gửi'}</span></header>
+        ${x.loi ? `<p class="tk-loi">${esc(x.loi)}</p>` : '<p class="tk-mut">Bài đang nằm trên máy này. Khi có mạng, ứng dụng tự gửi cho giáo viên. Đừng xóa dữ liệu trình duyệt trước khi bài được gửi.</p>'}
+        <div class="tk-hang">${x.loi ? `<button class="tk-nut nho" data-gui-lai="${x.id}">Gửi lại</button>` : ''}<button class="tk-nut nho" data-bo-cho="${x.id}">Bỏ bài này</button></div></article>`).join('');
+    }
+    sauHangCho = () => { veHangCho(); if (P && navigator.onLine !== false) taiDaNop(); };
+    goc.addEventListener('click', async e => {
+      const bo = e.target.closest('[data-bo-cho]'), gl = e.target.closest('[data-gui-lai]');
+      if (bo) { if (bo.dataset.xacNhan !== '1') { bo.dataset.xacNhan = '1'; bo.textContent = 'Bấm lần nữa để bỏ'; return; }
+        try { await HC.xoa(+bo.dataset.boCho); } catch (er) { /* bỏ qua */ } veHangCho(); }
+      if (gl) { gl.disabled = true; await guiHangCho(true); }
+    });
+    async function taiDanhSach() { await veHangCho(); return taiDaNop(); }
+    async function taiDaNop() {
       const el = $('#nbDS');
-      if (!navigator.onLine) { el.innerHTML = '<p class="tk-trong">Đang mất mạng. Có mạng trở lại thì mở lại mục này để xem nhận xét của giáo viên.</p>'; return; }
+      if (!P || !navigator.onLine) { el.innerHTML = '<p class="tk-trong">Đang mất mạng. Có mạng trở lại thì mở lại mục này để xem nhận xét của giáo viên.</p>'; return; }
       try {
         const r = await A.goi('GET', 'api/toi/bai-nop');
         el.innerHTML = r.bai_nop.length ? r.bai_nop.map(b => { const [tt, lop] = A.TT[b.trang_thai];

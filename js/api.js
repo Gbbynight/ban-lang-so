@@ -31,8 +31,8 @@
       x.open('POST', url); x.setRequestHeader('X-BLS', '1'); x.setRequestHeader('Content-Type', blob.type || 'application/octet-stream');
       x.upload.onprogress = e => { if (e.lengthComputable && moiPhanTram) moiPhanTram(Math.round(e.loaded / e.total * 100)); };
       x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch (e) { /* bỏ qua */ }
-        if (x.status >= 200 && x.status < 300) ok(j); else hong(new Error(j.loi || 'Gửi bài chưa được. Hãy thử lại.')); };
-      x.onerror = () => hong(new Error('Mất kết nối khi gửi bài. Kiểm tra mạng rồi bấm Nộp bài lần nữa.'));
+        if (x.status >= 200 && x.status < 300) ok(j); else hong(Object.assign(new Error(j.loi || 'Gửi bài chưa được. Hãy thử lại.'), { status: x.status })); };
+      x.onerror = () => hong(Object.assign(new Error('Mất kết nối khi gửi bài. Kiểm tra mạng rồi bấm Nộp bài lần nữa.'), { mat_mang: true }));
       x.send(blob);
     });
   }

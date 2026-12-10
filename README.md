@@ -4,6 +4,12 @@
 
 **Bản V8 (gộp)** gồm: **Luyện phát âm có chấm điểm** và **đăng nhập, phân quyền 3 vai trò** (Quản trị viên, Giáo viên, Học viên) với máy chủ nhỏ Node.js + SQLite. Học viên nộp bài ghi âm và ảnh bài viết; giáo viên nghe, xem, nhận xét, **Duyệt bài** hoặc **Yêu cầu làm lại**. Mọi học liệu, giao diện, âm thanh, hình ảnh của V7.1 giữ nguyên.
 
+> **Bản 8.0.27 (11/12/2026):** **AI tạo ảnh học liệu còn thiếu** (Gemini, ảnh nháp → Admin duyệt, không ghi đè ảnh đã có, giới hạn chi phí mỗi ngày), **kiểm duyệt âm thanh**, **chống gửi bài trùng**, **biểu đồ tiến độ** từ dữ liệu thật, danh mục học liệu còn thiếu (45 ảnh, 571 lời dẫn TN&XH lớp 3, 49 mẫu chữ tạm). 9 bộ kiểm thử: **400/400** mục đạt. Xem [BAO-CAO-CAP-NHAT-27.md](BAO-CAO-CAP-NHAT-27.md).
+>
+> **Bản 26 (10/12/2026):** thêm **nộp bài khi mất mạng** (tự gửi khi có mạng), **sao lưu tự động hằng ngày**, **trang báo cáo in được / lưu PDF**, dải thông báo đầu trang gọn hơn. 8 bộ kiểm thử tự động: 335/335 mục đạt. Xem [tai-lieu/v26/GHI-CHU-BAN-26.md](tai-lieu/v26/GHI-CHU-BAN-26.md).
+>
+> **Bản 25 (10/12/2026) – hoàn thiện dự thi cấp tỉnh:** sửa lỗi mất tiến độ học lúc mất mạng, tối ưu màn hình bài học trên điện thoại, thêm **xuất báo cáo Excel (CSV)**, **dữ liệu mô phỏng có ghi rõ** để trình diễn, **lệnh khôi phục dữ liệu**. 7 bộ kiểm thử tự động: 308/308 mục đạt. Đọc [tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md](tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md) và [HUONG-DAN-3-VAI-TRO.md](HUONG-DAN-3-VAI-TRO.md).
+>
 > **Trạng thái:** nguyên mẫu **V8** (08/12/2026). Mới: **Luyện phát âm có chấm điểm**, **đăng nhập và phân quyền 3 vai trò**. Nội dung 10 bài đầu đang ở mức **"Dùng thử – chờ giáo viên duyệt"**. Các bài còn lại ghi "Đang phát triển".
 
 ## Giới thiệu
@@ -142,6 +148,11 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 
 | Tệp | Nội dung |
 |---|---|
+| [tai-lieu/v26/GHI-CHU-BAN-26.md](tai-lieu/v26/GHI-CHU-BAN-26.md) | **Mới (bản 26):** nộp bài khi mất mạng, sao lưu tự động, báo cáo in được |
+| [tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md](tai-lieu/v25/BAO-CAO-HOAN-THIEN-BAN-25.md) | **Mới (bản 25):** báo cáo rà soát 12 nhiệm vụ, tệp đã sửa |
+| [HUONG-DAN-3-VAI-TRO.md](HUONG-DAN-3-VAI-TRO.md) | **Mới (bản 25):** hướng dẫn Học viên, Giáo viên, Admin và kịch bản trình diễn |
+| [tai-lieu/v25/BANG-KIEM-THU-V25.md](tai-lieu/v25/BANG-KIEM-THU-V25.md) | **Mới (bản 25):** bảng kiểm thử từng chức năng, kết quả thực tế |
+| [tai-lieu/v25/DANH-MUC-CHUA-HOAN-THIEN.md](tai-lieu/v25/DANH-MUC-CHUA-HOAN-THIEN.md) | **Mới (bản 25):** nội dung còn thiếu, chưa kiểm chứng |
 | [HUONG-DAN-TU-SOAN-PDF.md](HUONG-DAN-TU-SOAN-PDF.md) | **Mới (-13):** Admin tự soạn bài từ tài liệu PDF bằng Gemini miễn phí |
 | [ghi-chu-cap-nhat-v13-tu-soan-pdf.md](ghi-chu-cap-nhat-v13-tu-soan-pdf.md) | Thay đổi bản -13, kết quả kiểm thử |
 | [HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md) | Chạy máy chủ, đưa lên mạng, đổi mật khẩu thử nghiệm, sao lưu |
@@ -160,6 +171,8 @@ tai-lieu/               Ma trận bài, danh mục ảnh/âm thanh, danh sách c
 - Khi chạy có máy chủ, CSDL lưu: tên đăng nhập, họ tên, vai trò, mật khẩu đã băm, tiến độ, kết quả tự kiểm tra, điểm phát âm, bài nộp (ghi âm, ảnh bài viết), nhận xét, trạng thái duyệt, nhật ký thao tác (có địa chỉ IP). Không thu số điện thoại, địa chỉ; không gửi cho bên thứ ba.
 - Chức năng Tự soạn từ PDF chỉ gửi tài liệu dạy học và yêu cầu soạn bài cho Google Gemini, không gửi thông tin học viên.
 - Bài nộp (giọng đọc, ảnh vở) là dữ liệu cá nhân: cần thông báo và xin đồng ý của học viên. Chỉ học viên đó, giáo viên được phân công và Admin xem được.
+- **Dữ liệu mô phỏng** (`npm run mo-phong`) chỉ để trình diễn: tên đăng nhập "mophong-…", họ tên ghi "(mô phỏng)", báo cáo ghi "MÔ PHỎNG", tệp ghi âm là tệp im lặng. Xóa bằng `npm run mo-phong -- --xoa` trước khi dùng thật. Ứng dụng không chứa số liệu khảo sát nào.
+- Báo cáo CSV có họ tên và kết quả học viên: chỉ Admin (toàn bộ) và giáo viên (học viên của mình) tải được; mỗi lần tải được ghi nhật ký. Giữ tệp cẩn thận, không gửi công khai.
 - Khi đăng xuất, tiến độ được xóa khỏi trình duyệt (máy dùng chung không lộ của người trước).
 - Ứng dụng không lưu, không gửi giọng nói. Khi dùng **Luyện phát âm**, trình duyệt gửi âm thanh lúc đọc tới dịch vụ nhận dạng giọng nói của hãng làm trình duyệt; người học được báo trước và phải bấm đồng ý.
 - Phần **Luyện phát âm** không lưu bản ghi lên máy chủ (chỉ lưu điểm). Bản ghi âm chỉ được lưu khi học viên chủ động bấm **Nộp bài**.
