@@ -444,7 +444,7 @@ function renderVoice(){
 }
 
 /* ---------- Dành cho GV: kiểm tra âm thanh, hình ảnh ---------- */
-const DUYET=((window.BLS_MEDIA||{}).DUYET||[]).concat((window.BLS_AM_DUYET_MAY||{}).ids||[]);   /* bản 28: + tệp máy nghe kiểm tra khớp lời */
+const DUYET=((window.BLS_MEDIA||{}).DUYET||[]).concat((window.BLS_AM_DUYET_MAY||{}).ids||[],(window.BLS_AM_DUYET_MAY||{}).ids_nguoi_dung||[]);   /* bản 28–29: + tệp máy nghe kiểm tra khớp lời, + nhóm một tiếng do người phụ trách duyệt */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function probeImg(k){return new Promise(res=>{const im=new Image();let d=false;const f=v=>{if(d)return;d=true;IST[k]=v;res(v)};im.onload=()=>f('co');im.onerror=()=>f('thieu');setTimeout(()=>f(IST[k]||'khong-ro'),6000);im.src=IMG[k][0]})}
 const stTag=(v,dy)=>v==='co'?(dy?'<span class="tag ok">ĐÃ DUYỆT</span>':'<span class="tag wait">CÓ TỆP · CHỜ DUYỆT</span>'):v==='thieu'?'<span class="tag dev">CHƯA CÓ</span>':'<span class="tag dev">Chưa kiểm tra</span>';

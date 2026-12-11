@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-11T03:08:15.097Z",
+ "ngay": "2026-12-11T03:45:10.238Z",
  "ket_qua": [
   [
    "Dải thông báo đầu trang gọn (một, hai dòng) và vẫn ghi rõ \"dùng thử, chờ giáo viên duyệt\"",
@@ -69,7 +69,7 @@
   [
    "Lưu được thành tệp PDF",
    "Đạt",
-   "96610 byte"
+   "96607 byte"
   ],
   [
    "Báo cáo giáo viên: chỉ 3 học viên được phân công",
@@ -89,7 +89,7 @@
   [
    "Sao lưu tự động: chưa có bản nào thì tạo bản đầu tiên",
    "Đạt",
-   "TAO /tmp/bls-v26-BCaHcE/sao-luu/tu-dong-20261211-030814"
+   "TAO /tmp/bls-v26-ETTZYb/sao-luu/tu-dong-20261211-034509"
   ],
   [
    "Bản tự động có CSDL và tệp bài nộp",
@@ -109,7 +109,7 @@
   [
    "Quá 24 giờ: tạo bản mới, chỉ giữ 7 bản tự động mới nhất",
    "Đạt",
-   "tu-dong-20261203-010000 tu-dong-20261204-010000 tu-dong-20261205-010000 tu-dong-20261206-010000 tu-dong-20261207-010000 tu-dong-20261208-010000 tu-dong-20261211-030814"
+   "tu-dong-20261203-010000 tu-dong-20261204-010000 tu-dong-20261205-010000 tu-dong-20261206-010000 tu-dong-20261207-010000 tu-dong-20261208-010000 tu-dong-20261211-034510"
   ],
   [
    "Bản sao lưu bấm tay không bị xóa",
@@ -124,7 +124,7 @@
   [
    "Trang quản trị nhận được thời điểm sao lưu gần nhất",
    "Đạt",
-   "{\"tu_dong\":true,\"gan_nhat\":\"2026-12-11T03:08:14.924Z\",\"la_tu_dong\":true}"
+   "{\"tu_dong\":true,\"gan_nhat\":\"2026-12-11T03:45:10.083Z\",\"la_tu_dong\":true}"
   ],
   [
    "Khôi phục được từ bản sao lưu tự động",

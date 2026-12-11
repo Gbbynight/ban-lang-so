@@ -12,10 +12,11 @@ const chuaChac = a => soTieng(a.loi_doc) <= 1 || /^dau-/.test(a.id);
 const co = d.am.filter(a => a.co_tep);
 const ok = co.filter(a => !chuaChac(a)).map(a => a.id).sort();
 const cho = co.filter(chuaChac).map(a => a.id).sort();
+/* Bản 29: người dùng quyết định (11/12/2026) duyệt luôn nhóm một tiếng / tên dấu thanh (tệp thu lại bằng Google AI Studio). Ghi riêng để biết nguồn duyệt. */
 const out = `/* Tự sinh bởi cong-cu/duyet_am_thanh_may.js – KHÔNG sửa tay.
-   Âm thanh đã duyệt theo kết quả MÁY NGHE KIỂM TRA khớp lời đọc (10/12/2026): ${ok.length} tệp.
-   ${cho.length} tệp một tiếng / tên dấu thanh vẫn chờ thầy cô nghe duyệt (máy không phân biệt chắc dấu thanh). */
-window.BLS_AM_DUYET_MAY = { ngay: '10/12/2026', ids: ${JSON.stringify(ok)} };
+   ids: ${ok.length} tệp duyệt theo kết quả MÁY NGHE KIỂM TRA khớp lời đọc (10/12/2026).
+   ids_nguoi_dung: ${cho.length} tệp một tiếng / tên dấu thanh, duyệt theo quyết định của người phụ trách dự án (11/12/2026); máy không phân biệt chắc dấu thanh. */
+window.BLS_AM_DUYET_MAY = { ngay: '10/12/2026', ids: ${JSON.stringify(ok)}, ngay_nguoi_dung: '11/12/2026', ids_nguoi_dung: ${JSON.stringify(cho)} };
 `;
 fs.writeFileSync(path.join(__dirname, '..', 'js', 'am-thanh-da-duyet.js'), out);
-console.log(`Đã duyệt theo máy kiểm tra: ${ok.length}; còn chờ thầy cô nghe: ${cho.length}; tổng có tệp: ${co.length}`);
+console.log(`Đã duyệt theo máy kiểm tra: ${ok.length}; duyệt theo quyết định người phụ trách: ${cho.length}; tổng có tệp: ${co.length}`);

@@ -155,7 +155,8 @@
           .map(([k, n]) => `<button data-loc-am="${k}" class="${k === loc ? 'on' : ''}">${n}</button>`).join('')}</div>
         <div class="tk-hang"><select data-am="bai" aria-label="Lọc theo bài"><option value="">Mọi bài</option>${bais.map(b => `<option${b === locBai ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select>
           <input data-am="tim" placeholder="Tìm lời đọc hoặc mã" value="${esc(tim)}" aria-label="Tìm">
-          <a class="tk-nut nho" href="api/qt/am-thanh/danh-sach.csv" download>⬇ Danh sách âm thanh (Excel)</a></div>
+          <a class="tk-nut nho" href="api/qt/am-thanh/danh-sach.csv" download>⬇ Danh sách âm thanh (Excel)</a>
+          ${ds.some(a => a.co_tep && !a.duyet) ? `<button class="tk-nut xanh nho" data-duyet-het>✓ Duyệt tất cả ${ds.filter(a => a.co_tep && !a.duyet).length} mục có tệp đang hiện</button>` : ''}</div>
         <p class="tk-mut">${ds.length} mục${ds.length > 150 ? ', hiện 150 mục đầu (lọc theo bài để xem hết)' : ''}.</p>
         <table class="tk-bang"><thead><tr><th>Lời đọc</th><th>Tệp</th><th>Kiểm duyệt</th></tr></thead><tbody>${ds.slice(0, 150).map(a => `<tr data-am-id="${esc(a.id)}">
           <td data-l="Lời đọc"><b>${esc(a.loi_doc)}</b><div class="tk-mut tk-nho">${esc(a.dung_o)}${a.bai.length ? ' · ' + a.bai.map(esc).join(', ') : ''} · nhóm ${a.loai}</div></td>
@@ -167,6 +168,13 @@
     goc.addEventListener('click', async e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.locAm) { loc = b.dataset.locAm; ve(); return; }
+      if (b.dataset.duyetHet !== undefined) {
+        const ids = d.am.filter(hop).filter(a => a.co_tep && !a.duyet).map(a => a.id);
+        if (b.dataset.xn !== '1') { b.dataset.xn = '1'; b.textContent = `Bấm lần nữa để duyệt ${ids.length} mục`; return; }
+        b.disabled = true;
+        try { const r = await A.goi('POST', 'api/qt/am-thanh/duyet-hang-loat', { ids }); A.thongBao(`Đã duyệt ${r.so_tep} tệp âm thanh.`, 'ok'); tai(); } catch (er) { A.thongBao(er.message, 'loi'); b.disabled = false; }
+        return;
+      }
       if (b.dataset.nghe) { if (dangPhat) dangPhat.pause(); dangPhat = new Audio(b.dataset.nghe); dangPhat.play().catch(() => A.thongBao('Không phát được tệp này.', 'loi')); return; }
       if (b.dataset.dat !== undefined) {
         const id = b.closest('[data-am-id]').dataset.amId; let gc = '';

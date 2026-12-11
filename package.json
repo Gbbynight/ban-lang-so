@@ -1,6 +1,6 @@
 {
   "name": "ban-lang-so",
-  "version": "8.0.28",
+  "version": "8.0.29",
   "description": "Bản Làng Số – Học chữ mỗi ngày. V8: đăng nhập và phân quyền 3 vai trò (Admin, Giáo viên, Học viên).",
   "private": true,
   "license": "UNLICENSED",

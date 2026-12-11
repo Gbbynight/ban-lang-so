@@ -30,9 +30,12 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
   nguoi_id INTEGER, sua_luc TEXT NOT NULL DEFAULT (datetime('now')));`);
 
   /* bản 28: tệp âm thanh đã duyệt theo kết quả máy nghe kiểm tra (js/am-thanh-da-duyet.js). Admin vẫn đổi được thành "Cần thu lại". */
-  let MAY = new Set(), MAY_NGAY = '';
-  try { const t = fs.readFileSync(path.join(GOC, 'js', 'am-thanh-da-duyet.js'), 'utf8'); const m = /ngay: '([^']*)', ids: (\[[^\]]*\])/.exec(t); if (m) { MAY = new Set(JSON.parse(m[2])); MAY_NGAY = m[1]; } } catch (e) { /* không có tệp: bỏ qua */ }
-  const duyetMay = a => a.co_tep && MAY.has(a.id) ? { trang_thai: 'da-duyet', ghi_chu: `Máy nghe kiểm tra khớp lời đọc (${MAY_NGAY})`, may: true } : null;
+  let MAY = new Set(), MAY_NGAY = '', ND = new Set(), ND_NGAY = '';
+  try { const t = fs.readFileSync(path.join(GOC, 'js', 'am-thanh-da-duyet.js'), 'utf8');
+    const m = /ngay: '([^']*)', ids: (\[[^\]]*\])/.exec(t); if (m) { MAY = new Set(JSON.parse(m[2])); MAY_NGAY = m[1]; }
+    const n = /ngay_nguoi_dung: '([^']*)', ids_nguoi_dung: (\[[^\]]*\])/.exec(t); if (n) { ND = new Set(JSON.parse(n[2])); ND_NGAY = n[1]; } } catch (e) { /* không có tệp: bỏ qua */ }
+  const duyetMay = a => !a.co_tep ? null : MAY.has(a.id) ? { trang_thai: 'da-duyet', ghi_chu: `Máy nghe kiểm tra khớp lời đọc (${MAY_NGAY})`, may: true }
+    : ND.has(a.id) ? { trang_thai: 'da-duyet', ghi_chu: `Người phụ trách dự án duyệt cả nhóm (${ND_NGAY})`, may: true } : null;
   let DM = null, dmLuc = 0;
   const dm = () => { if (!DM || Date.now() - dmLuc > 60000) { DM = HL.danhMuc(DUYET); dmLuc = Date.now(); } return DM; };
   const lamMoiDM = () => { DM = null; };
@@ -243,6 +246,18 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
       } else { loi(res, 400, 'Trạng thái không hợp lệ.'); return true; }
       ghiNhatKy(nd, 'duyet-am-thanh', `${a.id}: ${tt || 'bỏ đánh dấu'}`, req);
       json(res, 200, { ok: true }); return true;
+    }
+    /* bản 29: duyệt hàng loạt – chỉ mục có tệp; mục "Cần thu lại" chỉ đổi khi Admin chọn rõ */
+    if (p === '/api/qt/am-thanh/duyet-hang-loat' && m === 'POST') {
+      const b = await docJSON(req), ids = new Set((Array.isArray(b.ids) ? b.ids : []).slice(0, 5000).map(x => String(x)));
+      const cu = {}; db.prepare('SELECT id, trang_thai FROM duyet_am_thanh').all().forEach(r => { cu[r.id] = r.trang_thai; });
+      const ds = dm().am.filter(a => ids.has(a.id) && a.co_tep && (b.ca_can_thu_lai === true || cu[a.id] !== 'can-thu-lai'));
+      const gc = chuoi(b.ghi_chu, 300) || 'Duyệt hàng loạt';
+      const st = db.prepare(`INSERT INTO duyet_am_thanh(id, trang_thai, ghi_chu, nguoi_id, sua_luc) VALUES (?, 'da-duyet', ?, ?, datetime('now'))
+          ON CONFLICT(id) DO UPDATE SET trang_thai = 'da-duyet', ghi_chu = excluded.ghi_chu, nguoi_id = excluded.nguoi_id, sua_luc = excluded.sua_luc`);
+      db.exec('BEGIN'); try { ds.forEach(a => st.run(a.id, gc, nd.id)); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+      ghiNhatKy(nd, 'duyet-am-thanh', `Duyệt hàng loạt ${ds.length} tệp`, req);
+      json(res, 200, { ok: true, so_tep: ds.length, bo_qua: ids.size - ds.length }); return true;
     }
     if (p === '/api/qt/am-thanh/danh-sach.csv' && m === 'GET') {
       const duyet = {}; db.prepare('SELECT * FROM duyet_am_thanh').all().forEach(r => { duyet[r.id] = r; });
