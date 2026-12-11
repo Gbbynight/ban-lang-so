@@ -61,7 +61,7 @@ window.BLS_V6_PLAYER = function (A) {
 
   /* ---------- bảng tập viết ô li ---------- */
   function slate(cv, guide) {
-    const ctx = cv.getContext('2d'); let strokes = [], drawing = null, show = true, g = guide;
+    const ctx = cv.getContext('2d'); let strokes = [], drawing = null, show = true, g = guide, anim = null;
     const paint = () => {
       const r = cv.getBoundingClientRect(); if (!r.width) return;
       const d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -71,7 +71,31 @@ window.BLS_V6_PLAYER = function (A) {
       for (let x = u * 2; x < W; x += u * 2) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.strokeStyle = '#EFE3C1'; ctx.lineWidth = 1; ctx.stroke() }
       if (show && g) {
         ctx.save(); ctx.setLineDash([7, 7]); ctx.strokeStyle = 'rgba(22,92,67,.55)'; ctx.fillStyle = 'rgba(22,92,67,.10)';
-        if (g.path) {
+        if (g.chu) {
+          /* bản 30: mẫu chữ viết thường theo nét (js/mau-chu.js): 1 đơn vị = 1 ô li, chân chữ ở đường kẻ đậm */
+          const k = Math.min(u, (W - u) / Math.max(g.chu.w, 1)), x0 = (W - g.chu.w * k) / 2, y0 = 6 * u, P = q => [x0 + q[0] * k, y0 + q[1] * k];
+          ctx.lineWidth = Math.max(3, k * 0.22); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(22,92,67,.38)';
+          g.chu.net.forEach(n => { ctx.beginPath(); n.forEach((q, i) => { const [a, b] = P(q); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.stroke(); });
+          ctx.setLineDash([]);
+          if (anim) {   /* mô phỏng viết: tô dần từng nét theo thứ tự */
+            const tong = g.chu.net.reduce((s, n) => s + n.length, 0), den = Math.min(tong, Math.floor((performance.now() - anim) / 5)); let con = den, but = null;
+            ctx.strokeStyle = '#C2410C'; ctx.lineWidth = Math.max(4, k * 0.26);
+            for (const n of g.chu.net) { if (con <= 0) break; const m = Math.min(n.length, con); ctx.beginPath(); for (let i = 0; i < m; i++) { const [a, b] = P(n[i]); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); } if (m === 1) ctx.lineTo(P(n[0])[0] + .1, P(n[0])[1]); ctx.stroke(); but = P(n[m - 1]); con -= n.length; }
+            if (but) { ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(but[0], but[1], Math.max(6, k * 0.28), 0, 7); ctx.fill(); }
+            if (den < tong) requestAnimationFrame(paint); else anim = null;
+          }
+          /* điểm đặt bút (xanh, có số thứ tự nét), mũi tên hướng viết, điểm dừng bút (đỏ) */
+          const r = Math.max(7, k * 0.3);
+          g.chu.net.forEach((n, i) => {
+            const a = P(n[0]), b = P(n[Math.min(n.length - 1, 5)]), e = P(n[n.length - 1]);
+            if (n.length > 3) { const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), ax = a[0] + Math.cos(ang) * r * 2.4, ay = a[1] + Math.sin(ang) * r * 2.4;
+              ctx.strokeStyle = '#2a6f97'; ctx.fillStyle = '#2a6f97'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0] + Math.cos(ang) * r, a[1] + Math.sin(ang) * r); ctx.lineTo(ax, ay); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(ax + Math.cos(ang) * 7, ay + Math.sin(ang) * 7); ctx.lineTo(ax + Math.cos(ang + 2.5) * 7, ay + Math.sin(ang + 2.5) * 7); ctx.lineTo(ax + Math.cos(ang - 2.5) * 7, ay + Math.sin(ang - 2.5) * 7); ctx.fill();
+              ctx.fillStyle = '#B42318'; ctx.beginPath(); ctx.arc(e[0], e[1], r * 0.55, 0, 7); ctx.fill(); }
+            ctx.fillStyle = '#1D7A4E'; ctx.beginPath(); ctx.arc(a[0], a[1], r, 0, 7); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(r * 1.3)}px "Be Vietnam Pro",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), a[0], a[1] + 1);
+          });
+        } else if (g.path) {
           const s = (6.5 * u) / 100; ctx.translate(W / 2 - 30 * s, 0.5 * u); ctx.scale(s, s); ctx.lineWidth = 9 / s; ctx.lineCap = 'round';
           ctx.stroke(new Path2D(g.path));
         } else {
@@ -90,19 +114,23 @@ window.BLS_V6_PLAYER = function (A) {
     cv.onpointerup = cv.onpointercancel = () => { drawing = null };
     const ro = new ResizeObserver(paint); ro.observe(cv); A.ROS.push(ro);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
-    return { clear() { strokes = []; paint() }, toggle() { show = !show; paint() }, set(ng) { g = ng; strokes = []; paint() }, n: () => strokes.length };
+    return { clear() { strokes = []; paint() }, toggle() { show = !show; paint() }, set(ng) { g = ng; strokes = []; anim = null; paint() }, n: () => strokes.length,
+      play() { if (!g || !g.chu) return; show = true; strokes = []; anim = performance.now(); paint() } };
   }
   const MAU_TAM = '<p class="v6tam" role="note"><b>Mẫu tạm – Chờ giáo viên duyệt.</b> Chữ mờ là chữ in tạm thời, chưa phải mẫu chữ viết chuẩn (ô li, điểm đặt bút, hướng nét, điểm dừng bút). Ứng dụng không chấm chữ viết; người học tự so với mẫu.</p>';
+  const MAU_TK = '<p class="v6tam" role="note"><b>Mẫu tham khảo – Chờ giáo viên kiểm duyệt.</b> Nét chữ vẽ theo kiểu chữ viết thường trên ô li: <b style="color:#1D7A4E">●</b> số là chỗ đặt bút và thứ tự nét, mũi tên là hướng viết, <b style="color:#B42318">●</b> là chỗ dừng bút. Chưa phải mẫu chữ chuẩn đã được xác nhận chuyên môn. Ứng dụng không chấm chữ viết; người học tự so với mẫu.</p>';
+  const coMau = (items, kind) => kind !== 'net' && window.BLS_MAU_CHU && items.every(x => window.BLS_MAU_CHU.co(x));
   function vietHtml(items, kind) {
     return `<div class="chips" role="group" aria-label="Chọn mẫu để tô">${items.map((x, k) => `<button class="chip ${k ? '' : 'on'}" data-vi="${k}" aria-pressed="${!k}">${kind === 'net' ? netSvg(x) : esc(x)}</button>`).join('')}</div>
       <div class="slate v6slate"><canvas id="cv6" tabindex="0" aria-label="Bảng tập viết ô li. Dùng ngón tay hoặc chuột để tô theo mẫu mờ."></canvas></div>
-      <div class="row"><button class="btn ghost sm" id="cvC">Xóa, viết lại</button><button class="btn ghost sm" id="cvG">${ic('i-eye')}Ẩn/hiện mẫu</button></div>${MAU_TAM}
+      <div class="row">${coMau(items, kind) ? '<button class="btn gold sm" id="cvP">▶ Xem cách viết</button>' : ''}<button class="btn ghost sm" id="cvC">Xóa, viết lại</button><button class="btn ghost sm" id="cvG">${ic('i-eye')}${coMau(items, kind) ? 'Tô theo mẫu / Viết tự do' : 'Ẩn/hiện mẫu'}</button></div>${coMau(items, kind) ? MAU_TK : MAU_TAM}
       <p class="cap" style="font-size:19px">Viết xong, bạn tự đánh giá:</p><div class="row"><button class="btn ghost" data-tdg="lai">Tôi cần viết lại</button><button class="btn ghost" data-tdg="duoc">Tôi đã viết được</button></div><p class="cap" id="tdgKq" role="status"></p>`;
   }
   function bindViet(items, kind) {
-    const mk = x => kind === 'net' ? { path: NET[x] } : { text: x };
+    const mau = coMau(items, kind);
+    const mk = x => kind === 'net' ? { path: NET[x] } : mau ? { chu: window.BLS_MAU_CHU.dung(x) } : { text: x };
     const sl = slate($('#cv6'), mk(items[0]));
-    $('#cvC').onclick = () => sl.clear(); $('#cvG').onclick = () => sl.toggle();
+    $('#cvC').onclick = () => sl.clear(); $('#cvG').onclick = () => sl.toggle(); if ($('#cvP')) $('#cvP').onclick = () => sl.play();
     $$('[data-tdg]').forEach(b => b.onclick = () => { if (b.dataset.tdg === 'lai') { sl.clear(); $('#tdgKq').textContent = 'Không sao, hãy viết lại một lần nữa nhé.' } else $('#tdgKq').textContent = 'Giỏi lắm! Bạn đã viết được. Bấm Tiếp tục để học bước sau.' });
     $$('[data-vi]').forEach(b => b.onclick = () => { $$('[data-vi]').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false') }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); sl.set(mk(items[+b.dataset.vi])) });
   }

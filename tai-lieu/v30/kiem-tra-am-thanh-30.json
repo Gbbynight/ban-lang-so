@@ -1,0 +1,362 @@
+{
+ "tong": 1290,
+ "hong": 0,
+ "cam": 0,
+ "van_de": [
+  {
+   "id": "bai-tnxh-k2-b21",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 3.58
+  },
+  {
+   "id": "bai-toan-k1-b13",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.8,
+   "dai": 4.41
+  },
+  {
+   "id": "bai-toan-k1-b19",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -18.3,
+   "dai": 5.04
+  },
+  {
+   "id": "bai-toan-k2-b06",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.4,
+   "dai": 2.51
+  },
+  {
+   "id": "bai-toan-k3-b18",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.6,
+   "dai": 4.34
+  },
+  {
+   "id": "bai-toan-k3-b19",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.2,
+   "dai": 4.44
+  },
+  {
+   "id": "bai-toan-k3-b21",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.1,
+   "dai": 5.25
+  },
+  {
+   "id": "bai-toan-k3-b24",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.4,
+   "dai": 3.24
+  },
+  {
+   "id": "bai-toan-k3-b27",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.8,
+   "dai": 7
+  },
+  {
+   "id": "bai-toan-k3-b28",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.1,
+   "dai": 10.37
+  },
+  {
+   "id": "bai-toan-k3-b29",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 5.88
+  },
+  {
+   "id": "bai-toan-k3-b32",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 3.92
+  },
+  {
+   "id": "bai-tv-k1-hv-b36",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.9,
+   "dai": 5.72
+  },
+  {
+   "id": "so-9",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.2,
+   "dai": 0.97
+  },
+  {
+   "id": "dv-ghees",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -14,
+   "dai": 3.13
+  },
+  {
+   "id": "dv-gios",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -14.7,
+   "dai": 3.6
+  },
+  {
+   "id": "dv-nghes",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.4,
+   "dai": 3.37
+  },
+  {
+   "id": "hd-t-b03-l9",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.5,
+   "dai": 10.14
+  },
+  {
+   "id": "hd-t-cau-hinh",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.2,
+   "dai": 2.59
+  },
+  {
+   "id": "hd-t-viet-dau",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -14,
+   "dai": 3.79
+  },
+  {
+   "id": "tn2-b01-q13",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.6,
+   "dai": 3.76
+  },
+  {
+   "id": "tn2-b02-q4-g",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 5.3
+  },
+  {
+   "id": "tn2-b02-q6-g",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.5,
+   "dai": 3.45
+  },
+  {
+   "id": "tn2-b02-s2-6",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.8,
+   "dai": 6.69
+  },
+  {
+   "id": "tn2-b02-s2",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.4,
+   "dai": 3.71
+  },
+  {
+   "id": "tn2-b02-s7-2",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.1,
+   "dai": 5.07
+  },
+  {
+   "id": "tn2-b02-s8-3",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.3,
+   "dai": 4.86
+  },
+  {
+   "id": "tn2-b03-q12-g",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.6,
+   "dai": 3.34
+  },
+  {
+   "id": "tn2-b03-s2-2",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.7,
+   "dai": 3.08
+  },
+  {
+   "id": "tn2-b03-s2-3",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.6,
+   "dai": 2.35
+  },
+  {
+   "id": "tn2-b03-s5-2",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.5,
+   "dai": 14.89
+  },
+  {
+   "id": "tn2-b03-s6-4",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 2.64
+  },
+  {
+   "id": "tn2-b03-s6-5",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17,
+   "dai": 4.62
+  },
+  {
+   "id": "tn2-b04-q9-g",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -18.1,
+   "dai": 6.35
+  },
+  {
+   "id": "tn2-b04-q9",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16,
+   "dai": 6.03
+  },
+  {
+   "id": "tn2-b06-q4",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -18.3,
+   "dai": 6.71
+  },
+  {
+   "id": "tn2-b06-s2-1",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.9,
+   "dai": 4.23
+  },
+  {
+   "id": "tn2-b08-q5-g",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -18,
+   "dai": 7.42
+  },
+  {
+   "id": "tn2-b09-q11",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.6,
+   "dai": 5.72
+  },
+  {
+   "id": "tn2-b09-q19",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.8,
+   "dai": 2.85
+  },
+  {
+   "id": "tn2-b10-q6",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16,
+   "dai": 5.02
+  },
+  {
+   "id": "pt-10-t-8",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.7,
+   "dai": 3
+  },
+  {
+   "id": "pt-10-t-9",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.6,
+   "dai": 2.9
+  },
+  {
+   "id": "pt-4-c-6",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16,
+   "dai": 2.8
+  },
+  {
+   "id": "pt-6-c-3",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.2,
+   "dai": 3.21
+  },
+  {
+   "id": "pt-6-c-4",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -15.7,
+   "dai": 2.48
+  },
+  {
+   "id": "pt-6-t-2-c-3",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.7,
+   "dai": 3.19
+  },
+  {
+   "id": "ss-6-6",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -19.9,
+   "dai": 2.14
+  },
+  {
+   "id": "ss-7-9",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.2,
+   "dai": 2.22
+  },
+  {
+   "id": "ss-9-4",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -16.7,
+   "dai": 2.53
+  },
+  {
+   "id": "vd-b07-2",
+   "van_de": "có thể bị vỡ tiếng (chạm đỉnh)",
+   "tb": -17.4,
+   "dai": 10.11
+  }
+ ],
+ "trung_vi_db": -17.9,
+ "thap_nhat": -23.2,
+ "cao_nhat": -12.7,
+ "theo_thu_muc": {
+  "am": {
+   "so_tep": 20,
+   "tb_db": -16.8
+  },
+  "bai": {
+   "so_tep": 341,
+   "tb_db": -19
+  },
+  "cau": {
+   "so_tep": 19,
+   "tb_db": -16.2
+  },
+  "chu": {
+   "so_tep": 39,
+   "tb_db": -17.3
+  },
+  "chung": {
+   "so_tep": 12,
+   "tb_db": -19.7
+  },
+  "dau": {
+   "so_tep": 5,
+   "tb_db": -16
+  },
+  "ghep": {
+   "so_tep": 26,
+   "tb_db": -17.2
+  },
+  "huong-dan": {
+   "so_tep": 103,
+   "tb_db": -18.1
+  },
+  "tieng": {
+   "so_tep": 99,
+   "tb_db": -17.1
+  },
+  "tnxh": {
+   "so_tep": 475,
+   "tb_db": -17.5
+  },
+  "toan": {
+   "so_tep": 151,
+   "tb_db": -17.6
+  }
+ }
+}

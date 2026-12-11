@@ -226,11 +226,11 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   {
     const { c, p } = await moi({ viewport: { width: 1366, height: 900 } });
     await p.goto(B + '/dang-nhap.html');
-    rec('Trang đăng nhập hiện số phiên bản 8.0.29', /8\.0\.29/.test(await p.textContent('.tk-chan')));
+    rec('Trang đăng nhập hiện số phiên bản 8.0.30', /8\.0\.30/.test(await p.textContent('.tk-chan')));
     await dangNhap(p, 'admin', MK.admin);
     await p.waitForSelector('#bieuDoQT svg', { timeout: 5000 }).catch(() => {});
     rec('Tổng quan Admin có biểu đồ tiến độ (SVG) từ dữ liệu thật', await p.evaluate(() => document.querySelectorAll('#bieuDoQT figure svg').length >= 2));
-    rec('Trang Quản trị hiện số phiên bản 8.0.29', /8\.0\.29/.test(await p.textContent('.tk-ban')));
+    rec('Trang Quản trị hiện số phiên bản 8.0.30', /8\.0\.30/.test(await p.textContent('.tk-ban')));
     await p.screenshot({ path: path.join(SHOT, 'v27-tong-quan-bieu-do.jpg'), type: 'jpeg', quality: 60, fullPage: true });
     await ad.f('PUT', '/api/qt/anh/cai-dat', { gioi_han_ngay: 20 });
     await p.click('[data-tab="anh-hl"]'); await p.waitForSelector('.ah-the');
@@ -267,7 +267,7 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   {
     const { c, p } = await moi({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
     await dangNhap(p, 'user', MK.user);
-    rec('Ứng dụng học viên hiện số phiên bản 8.0.29 ở chân trang', /8\.0\.29/.test(await p.textContent('footer')));
+    rec('Ứng dụng học viên hiện số phiên bản 8.0.30 ở chân trang', /8\.0\.30/.test(await p.textContent('footer')));
     await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(1200);
     const mp3 = 'assets/audio/' + (AM.am.find(a => a.co_tep && a.loai === 'B').duong.replace(/^assets\/audio\//, ''));
     const lan1 = await p.evaluate(async u => (await fetch(u)).status, mp3);

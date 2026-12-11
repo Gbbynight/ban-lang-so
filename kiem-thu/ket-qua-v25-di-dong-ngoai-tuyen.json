@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-11T03:44:43.880Z",
+ "ngay": "2026-12-11T08:31:47.827Z",
  "ket_qua": [
   [
    "android-360: không trang nào của học viên bị tràn ngang",
@@ -143,7 +143,7 @@
     "10px \"hoàn thành\"",
     "12px \"A\"",
     "12px \"B\"",
-    "13px \"Lộ trình: 40/341 mục bài có họ\"",
+    "13px \"Lộ trình: 30/341 mục bài có họ\"",
     "12px \"Trang chủ\"",
     "12px \"Lộ trình\"",
     "12px \"Luyện tập\"",
@@ -338,7 +338,7 @@
     "10px \"hoàn thành\"",
     "12px \"A\"",
     "12px \"B\"",
-    "13px \"Lộ trình: 40/341 mục bài có họ\"",
+    "13px \"Lộ trình: 30/341 mục bài có họ\"",
     "12px \"Trang chủ\"",
     "12px \"Lộ trình\"",
     "12px \"Luyện tập\"",
@@ -533,7 +533,7 @@
     "10px \"hoàn thành\"",
     "12px \"A\"",
     "12px \"B\"",
-    "13px \"Lộ trình: 40/341 mục bài có họ\""
+    "13px \"Lộ trình: 30/341 mục bài có họ\""
    ],
    "soChuNho": 24
   },
@@ -681,9 +681,12 @@
     "11px \"B07\"",
     "11px \"B08\"",
     "11px \"B09\"",
-    "11px \"B10\""
+    "11px \"B10\"",
+    "11px \"Tiếng Việt\"",
+    "11px \"Toán\"",
+    "11px \"Tự nhiên – Xã hội\""
    ],
-   "soChuNho": 10
+   "soChuNho": 13
   },
   "may-tinh-1366 | Trang admin": {
    "tran": 0,
@@ -699,9 +702,12 @@
     "11px \"B07\"",
     "11px \"B08\"",
     "11px \"B09\"",
-    "11px \"B10\""
+    "11px \"B10\"",
+    "11px \"Tiếng Việt\"",
+    "11px \"Toán\"",
+    "11px \"Tự nhiên – Xã hội\""
    ],
-   "soChuNho": 10
+   "soChuNho": 13
   }
  }
 }

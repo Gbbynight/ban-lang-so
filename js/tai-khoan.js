@@ -25,6 +25,9 @@
   if (P && P.noi_dung) LT.forEach(x => { const o = P.noi_dung[x.ma_bai]; if (!o) return;
     if (o.ten_hien_thi) x.ten_hien_thi = o.ten_hien_thi;
     if (o.trang_thai === 'an' && P.nguoi_dung.vai_tro === 'hocvien') window.BLS_AN[x.ma_bai] = 1; });
+  /* Bản 30: 10 bài TN&XH kỳ 3 (B01–B10) đang xây dựng (chưa có tệp ghi âm) – chưa mở cho học viên (bài kỳ 3 Admin soạn và đăng sau này hiện bình thường), trừ khi Admin chọn "Mở cho học viên".
+     Giáo viên, Admin vẫn xem được để tiếp tục xây dựng. Học viên bấm vào thấy "Bài đang được chuẩn bị", không gặp màn hình trống. */
+  if (window.BLS_LA_HOC_VIEN) LT.forEach(x => { if (/^TNXH-K3-B(0[1-9]|10)$/.test(x.ma_bai) && !(P && P.noi_dung && P.noi_dung[x.ma_bai] && P.noi_dung[x.ma_bai].trang_thai === 'duyet')) window.BLS_AN[x.ma_bai] = 1; });
 
   /* ---------- 1. tiến độ: chọn nguồn đúng trước khi app.js đọc localStorage ---------- */
   /* Bản 25: gộp tiến độ trên máy (học lúc mất mạng) với bản trên máy chủ (học trên máy khác), không bỏ bài nào đã học xong */

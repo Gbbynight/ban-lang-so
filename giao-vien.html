@@ -28,6 +28,7 @@
     <button class="on" data-tab="bai">Bài cần duyệt <span id="demCho" class="tk-dem"></span></button>
     <button data-tab="hv">Học viên của tôi</button>
     <button data-tab="soan">Soạn bài</button>
+    <button data-tab="am">Nghe duyệt âm thanh</button>
   </nav>
 
   <section id="tab-bai">
@@ -44,6 +45,12 @@
     <div id="soanBai"></div>
   </section>
 
+  <section id="tab-am" hidden>
+    <h1>Nghe duyệt âm thanh</h1>
+    <p class="tk-mut">Giáo viên bấm <b>▶ Nghe</b> rồi chọn <b>✓ Đạt</b> hoặc <b>Cần thu lại</b>. Mỗi lần bấm được ghi là "giáo viên nghe trực tiếp" kèm tên người duyệt, tách riêng với âm thanh do máy kiểm tra hoặc do Admin duyệt hàng loạt. Giáo viên không duyệt hàng loạt.</p>
+    <div id="amGV"></div>
+  </section>
+
   <section id="tab-hv" hidden>
     <h1>Học viên của tôi</h1>
     <p class="tk-mut">Danh sách do quản trị viên phân công. Giáo viên không thêm, sửa hay khóa tài khoản.</p>
@@ -51,11 +58,12 @@
     <div id="bieuDoGV" class="tk-the bd-khung"></div>
     <div id="dsHV" class="tk-ds"></div>
   </section>
-  <p class="tk-mut tk-nho tk-ban">Bản Làng Số · Phiên bản 8.0.29</p>
+  <p class="tk-mut tk-nho tk-ban">Bản Làng Số · Phiên bản 8.0.30</p>
 </main>
 <script src="js/api.js"></script>
 <script src="js/soan-bai.js"></script>
 <script src="js/bieu-do.js"></script>
+<script src="js/hoc-lieu-qt.js"></script>
 <script src="js/giao-vien.js"></script>
 </body>
 </html>

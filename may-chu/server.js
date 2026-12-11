@@ -194,7 +194,26 @@ function bieuDo(gvId) {
   for (let i = 1; i <= 10; i++) { const mb = 'TV-K1-HV-B' + String(i).padStart(2, '0'); hv10.push({ ma_bai: mb, so_hoc_vien: dem[mb] || 0 }); }
   const tongHV = gvId ? db.prepare('SELECT COUNT(*) AS n FROM phan_cong WHERE giao_vien_id = ?').get(gvId).n : db.prepare("SELECT COUNT(*) AS n FROM nguoi_dung WHERE vai_tro = 'hocvien'").get().n;
   const moPhong = db.prepare("SELECT COUNT(*) AS n FROM nguoi_dung WHERE ten_dang_nhap LIKE 'mophong-%'" + (gvId ? ' AND id IN (SELECT hoc_vien_id FROM phan_cong WHERE giao_vien_id = ?)' : '')).get(...ts).n;
-  return { ngay, hoc_van_10: hv10, tong_hoc_vien: tongHV, co_mo_phong: moPhong };
+  /* Bản 30: tiến độ theo môn (30 bài ưu tiên) và các chỉ số tổng hợp. Chỉ đếm dữ liệu thật trong máy chủ. */
+  const MON = [['TV-K1-HV-B', 'Tiếng Việt'], ['TOAN-K1-B', 'Toán'], ['TNXH-K2-B', 'Tự nhiên – Xã hội']];
+  const theo_mon = MON.map(([tien, ten]) => {
+    const r = db.prepare(`SELECT COUNT(*) AS luot, COUNT(DISTINCT nguoi_dung_id) AS hv FROM ket_qua WHERE loai = 'hoan-thanh' AND ma_bai LIKE ?${loc.replace('{c}', 'nguoi_dung_id')}`).get(tien + '%', ...ts);
+    const bai = db.prepare(`SELECT COUNT(DISTINCT nguoi_dung_id || '|' || ma_bai) AS n FROM ket_qua WHERE loai = 'hoan-thanh' AND ma_bai LIKE ?${loc.replace('{c}', 'nguoi_dung_id')}`).get(tien + '%', ...ts).n;
+    return { tien_to: tien, mon: ten, so_bai: 10, hoc_vien_hoc: r.hv, luot_hoan_thanh: bai };
+  });
+  const c = (sql, ...x) => db.prepare(sql).get(...x).n;
+  const lh = loc.replace('{c}', 'hoc_vien_id'), ln = loc.replace('{c}', 'nguoi_dung_id');
+  const chi_so = {
+    hoc_vien_hoat_dong_7_ngay: c(`SELECT COUNT(DISTINCT nguoi_dung_id) AS n FROM ket_qua WHERE ghi_luc >= datetime('now', '-7 days')${ln}`, ...ts),
+    bai_da_hoc: c(`SELECT COUNT(DISTINCT nguoi_dung_id || '|' || ma_bai) AS n FROM ket_qua WHERE 1=1${ln}`, ...ts),
+    bai_hoan_thanh: c(`SELECT COUNT(DISTINCT nguoi_dung_id || '|' || ma_bai) AS n FROM ket_qua WHERE loai = 'hoan-thanh'${ln}`, ...ts),
+    bai_nop: c(`SELECT COUNT(*) AS n FROM bai_nop WHERE 1=1${lh}`, ...ts),
+    cho_duyet: c(`SELECT COUNT(*) AS n FROM bai_nop WHERE trang_thai = 'cho-duyet'${lh}`, ...ts),
+    da_duyet: c(`SELECT COUNT(*) AS n FROM bai_nop WHERE trang_thai = 'da-duyet'${lh}`, ...ts),
+    lam_lai: c(`SELECT COUNT(*) AS n FROM bai_nop WHERE trang_thai = 'lam-lai'${lh}`, ...ts)
+  };
+  return { ngay, hoc_van_10: hv10, tong_hoc_vien: tongHV, co_mo_phong: moPhong, theo_mon, chi_so,
+    ghi_chu: 'Số liệu thống kê học tập trong ứng dụng; không phải kết quả công nhận đạt chuẩn xóa mù chữ (việc công nhận do cơ quan có thẩm quyền đánh giá theo quy định).' };
 }
 
 /* ---------- dữ liệu bài nộp ---------- */
@@ -454,6 +473,7 @@ async function api(req, res, url, nd) {
       return guiCSVKetQua(res, ds, 'Học viên được phân công cho giáo viên ' + nd.ho_ten, nd, req);
     }
     if (p === '/api/gv/bieu-do' && m === 'GET') return json(res, 200, bieuDo(nd.id));
+    if (p.startsWith('/api/gv/am-thanh') && await ANH.xuLy(req, res, url, nd)) return;   /* bản 30: giáo viên nghe duyệt âm thanh trực tiếp */
     if (p === '/api/gv/hoc-vien' && m === 'GET') {
       const ds = db.prepare(`SELECT u.id, u.ho_ten, u.ten_dang_nhap, u.bi_khoa, u.dang_nhap_cuoi,
         (SELECT COUNT(*) FROM bai_nop b WHERE b.hoc_vien_id = u.id AND b.trang_thai = 'cho-duyet') AS cho_duyet,

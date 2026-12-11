@@ -28,6 +28,8 @@ CREATE INDEX IF NOT EXISTS ix_anh_ai_khoa ON anh_ai(khoa);
 CREATE TABLE IF NOT EXISTS duyet_am_thanh (
   id TEXT PRIMARY KEY, trang_thai TEXT NOT NULL CHECK (trang_thai IN ('da-duyet','can-thu-lai')), ghi_chu TEXT NOT NULL DEFAULT '',
   nguoi_id INTEGER, sua_luc TEXT NOT NULL DEFAULT (datetime('now')));`);
+  /* bản 30: nguồn duyệt âm thanh ('truc-tiep' | 'hang-loat'); bản cũ chưa có cột thì coi là nghe trực tiếp */
+  if (!db.prepare('PRAGMA table_info(duyet_am_thanh)').all().some(c => c.name === 'nguon')) db.exec("ALTER TABLE duyet_am_thanh ADD COLUMN nguon TEXT NOT NULL DEFAULT 'truc-tiep'");
 
   /* bản 28: tệp âm thanh đã duyệt theo kết quả máy nghe kiểm tra (js/am-thanh-da-duyet.js). Admin vẫn đổi được thành "Cần thu lại". */
   let MAY = new Set(), MAY_NGAY = '', ND = new Set(), ND_NGAY = '';
@@ -44,7 +46,7 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
   const gioiHanNgay = () => Math.min(500, Math.max(1, +cd('anh_gioi_han_ngay', '20') || 20));
   const giaMoiAnh = () => Math.max(0, +cd('anh_gia_usd', '0.04') || 0);
   /* đếm ảnh đã gọi tạo trong ngày (giờ Việt Nam), kể cả ảnh lỗi do Gemini đã nhận yêu cầu */
-  const daTaoHomNay = () => db.prepare("SELECT COUNT(*) AS n FROM anh_ai WHERE date(tao_luc, '+7 hours') = date('now', '+7 hours') AND (tep IS NOT NULL OR loi LIKE 'Gemini không trả ảnh%')").get().n;
+  const daTaoHomNay = () => db.prepare("SELECT COUNT(*) AS n FROM anh_ai WHERE date(tao_luc, '+7 hours') = date('now', '+7 hours') AND (tep IS NOT NULL OR loi LIKE 'Gemini không trả ảnh%') AND COALESCE(mo_hinh, '') NOT LIKE 'nhập từ%'").get().n;
 
   /* ---------- mô hình tạo ảnh ---------- */
   async function dsMoHinhAnh() {
@@ -123,8 +125,8 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
   }
 
   async function xuLy(req, res, url, nd) {
-    const p = url.pathname, m = req.method;
-    if (!p.startsWith('/api/qt/anh') && !p.startsWith('/api/qt/am-thanh')) return false;
+    let p = url.pathname; const m = req.method;
+    if (!p.startsWith('/api/qt/anh') && !p.startsWith('/api/qt/am-thanh') && !p.startsWith('/api/gv/am-thanh')) return false;
     let k;
     /* ===== ẢNH ===== */
     if (p === '/api/qt/anh' && m === 'GET') {
@@ -173,6 +175,22 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
     }
     if (p === '/api/qt/anh/viec' && m === 'GET') { json(res, 200, { viec: ttViec(VIEC) }); return true; }
     if (p === '/api/qt/anh/viec/dung' && m === 'POST') { if (VIEC && !VIEC.xong) { VIEC.dung = true; VIEC.ly_do_dung = 'Quản trị viên bấm Dừng.'; } json(res, 200, { ok: true, viec: ttViec(VIEC) }); return true; }
+    /* bản 30: nhập ảnh tạo ở ChatGPT / Google Flow / Gemini (trình duyệt Admin đã thu nhỏ, nén WebP). Ảnh nhập vào là BẢN NHÁP chờ duyệt, không ghi đè ảnh đã có. */
+    if (p === '/api/qt/anh/nhap-ngoai' && m === 'POST') {
+      const a = timAnh(chuoi(url.searchParams.get('khoa'), 60)), nguon = chuoi(url.searchParams.get('nguon'), 40).replace(/[^\p{L}\p{N} ._-]/gu, '') || 'công cụ ngoài';
+      if (!a) { loi(res, 404, 'Mã ảnh không có trong danh mục học liệu.'); return true; }
+      if (a.co_tep) { loi(res, 409, 'Ảnh này đã có tệp (đã làm hoặc đã duyệt). Không ghi đè.'); return true; }
+      if (a.svg) { loi(res, 400, 'Mục này vẽ bằng SVG, không dùng ảnh.'); return true; }
+      if (!/^image\/webp/i.test(req.headers['content-type'] || '')) { loi(res, 415, 'Cần gửi ảnh WebP.'); return true; }
+      let buf; try { buf = await docThan(req, 600 * 1024); } catch (e) { loi(res, 413, 'Ảnh sau khi nén vẫn quá 600 KB.'); return true; }
+      if (buf.length < 100 || buf.subarray(0, 4).toString('latin1') !== 'RIFF' || buf.subarray(8, 12).toString('latin1') !== 'WEBP') { loi(res, 415, 'Tệp gửi lên không phải ảnh WebP.'); return true; }
+      const tep = `${a.khoa}-${maNgauNhien(6)}.webp`;
+      fs.writeFileSync(path.join(NHAP, tep), buf, { mode: 0o600 });
+      const id = Number(db.prepare("INSERT INTO anh_ai(khoa, tep, kieu, prompt, mo_hinh, trang_thai, nguoi_id, ghi_chu) VALUES (?, ?, 'image/webp', ?, ?, 'nhap', ?, ?)")
+        .run(a.khoa, tep, a.prompt, 'nhập từ ' + nguon, nd.id, 'Nhập từ ' + nguon).lastInsertRowid);
+      ghiNhatKy(nd, 'nhap-anh-ngoai', `${a.khoa} ← ${nguon} (#${id}, ${Math.round(buf.length / 1024)} KB)`, req);
+      json(res, 201, { ok: true, id, khoa: a.khoa }); return true;
+    }
     k = /^\/api\/qt\/anh\/nhap\/(\d+)$/.exec(p);
     if (k && (m === 'GET' || m === 'HEAD')) {
       const r = db.prepare("SELECT * FROM anh_ai WHERE id = ? AND tep IS NOT NULL").get(+k[1]);
@@ -222,17 +240,28 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
       return true;
     }
 
-    /* ===== ÂM THANH ===== */
+    /* ===== ÂM THANH =====
+       Bản 30: tách rõ NGUỒN DUYỆT, không đánh đồng: 'may' (máy nghe kiểm tra khớp lời), 'nguoi-phu-trach' (người phụ trách duyệt cả nhóm, 11/12/2026),
+       'hang-loat' (Admin bấm Duyệt tất cả), 'truc-tiep' (giáo viên hoặc Admin nghe từng tệp). Giáo viên được nghe và duyệt trực tiếp (/api/gv/am-thanh…), không duyệt hàng loạt. */
+    const laGV = p.startsWith('/api/gv/');
+    if (laGV) p = p.replace('/api/gv/', '/api/qt/');
+    const NGUON = { may: 'Máy nghe kiểm tra', 'nguoi-phu-trach': 'Người phụ trách duyệt cả nhóm', 'hang-loat': 'Admin duyệt hàng loạt', 'truc-tiep': 'Nghe duyệt trực tiếp' };
+    const docDuyet = () => { const r = {}; db.prepare(`SELECT d.*, u.ho_ten, u.vai_tro FROM duyet_am_thanh d LEFT JOIN nguoi_dung u ON u.id = d.nguoi_id`).all().forEach(x => { r[x.id] = x; }); return r; };
+    const tt1 = (a, duyet) => { const x = duyet[a.id];
+      if (x) { const ng = x.nguon || 'truc-tiep'; return { trang_thai: x.trang_thai, ghi_chu: x.ghi_chu, luc: x.sua_luc, nguon: ng, ten_nguon: NGUON[ng] + (ng === 'truc-tiep' && x.ho_ten ? ` – ${x.vai_tro === 'giaovien' ? 'Giáo viên' : 'Admin'} ${x.ho_ten}` : ''), vai_tro: x.vai_tro || '' }; }
+      const mm = duyetMay(a); return mm ? Object.assign(mm, { nguon: MAY.has(a.id) ? 'may' : 'nguoi-phu-trach', ten_nguon: MAY.has(a.id) ? NGUON.may : NGUON['nguoi-phu-trach'] }) : null; };
     if (p === '/api/qt/am-thanh' && m === 'GET') {
-      const duyet = {}; db.prepare('SELECT * FROM duyet_am_thanh').all().forEach(r => { duyet[r.id] = r; });
-      const ds = dm().am.map(a => Object.assign({}, a, { duyet: duyet[a.id] ? { trang_thai: duyet[a.id].trang_thai, ghi_chu: duyet[a.id].ghi_chu, luc: duyet[a.id].sua_luc } : duyetMay(a) }));
-      const dem = f => ds.filter(f).length;
-      json(res, 200, { am: ds, tong: { tat_ca: ds.length, co_tep: dem(a => a.co_tep), thieu: dem(a => !a.co_tep), thieu_b: dem(a => !a.co_tep && a.loai === 'B'),
-        da_duyet: dem(a => a.duyet && a.duyet.trang_thai === 'da-duyet'), can_thu_lai: dem(a => a.duyet && a.duyet.trang_thai === 'can-thu-lai') } });
+      const duyet = docDuyet();
+      const ds = dm().am.map(a => Object.assign({}, a, { duyet: tt1(a, duyet) }));
+      const dem = f => ds.filter(f).length, dd = a => a.duyet && a.duyet.trang_thai === 'da-duyet';
+      json(res, 200, { am: ds, vai_tro: nd.vai_tro, tong: { tat_ca: ds.length, co_tep: dem(a => a.co_tep), thieu: dem(a => !a.co_tep), thieu_b: dem(a => !a.co_tep && a.loai === 'B'),
+        da_duyet: dem(dd), can_thu_lai: dem(a => a.duyet && a.duyet.trang_thai === 'can-thu-lai'),
+        theo_nguon: Object.fromEntries(Object.keys(NGUON).map(k => [k, dem(a => dd(a) && a.duyet.nguon === k)])),
+        cho_nghe_truc_tiep: dem(a => a.co_tep && !(a.duyet && a.duyet.nguon === 'truc-tiep')) } });
       return true;
     }
     k = /^\/api\/qt\/am-thanh\/([a-z0-9-]{1,80})$/.exec(p);
-    if (k && m === 'PUT') {
+    if (k && m === 'PUT' && k[1] !== 'duyet-hang-loat') {
       const a = dm().am.find(x => x.id === k[1]);
       if (!a) { loi(res, 404, 'Không có mục âm thanh này.'); return true; }
       const b = await docJSON(req), tt = b.trang_thai;
@@ -241,30 +270,31 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
         if (tt === 'da-duyet' && !a.co_tep) { loi(res, 400, 'Chưa có tệp ghi âm thì không duyệt được.'); return true; }
         const gc = chuoi(b.ghi_chu, 300);
         if (tt === 'can-thu-lai' && !gc) { loi(res, 400, 'Hãy ghi lý do cần thu lại (ví dụ: đọc sai dấu, có tiếng ồn).'); return true; }
-        db.prepare(`INSERT INTO duyet_am_thanh(id, trang_thai, ghi_chu, nguoi_id, sua_luc) VALUES (?, ?, ?, ?, datetime('now'))
-          ON CONFLICT(id) DO UPDATE SET trang_thai = excluded.trang_thai, ghi_chu = excluded.ghi_chu, nguoi_id = excluded.nguoi_id, sua_luc = excluded.sua_luc`).run(a.id, tt, gc, nd.id);
+        db.prepare(`INSERT INTO duyet_am_thanh(id, trang_thai, ghi_chu, nguoi_id, sua_luc, nguon) VALUES (?, ?, ?, ?, datetime('now'), 'truc-tiep')
+          ON CONFLICT(id) DO UPDATE SET trang_thai = excluded.trang_thai, ghi_chu = excluded.ghi_chu, nguoi_id = excluded.nguoi_id, sua_luc = excluded.sua_luc, nguon = 'truc-tiep'`).run(a.id, tt, gc, nd.id);
       } else { loi(res, 400, 'Trạng thái không hợp lệ.'); return true; }
-      ghiNhatKy(nd, 'duyet-am-thanh', `${a.id}: ${tt || 'bỏ đánh dấu'}`, req);
+      ghiNhatKy(nd, 'duyet-am-thanh', `${a.id}: ${tt || 'bỏ đánh dấu'} (nghe trực tiếp)`, req);
       json(res, 200, { ok: true }); return true;
     }
-    /* bản 29: duyệt hàng loạt – chỉ mục có tệp; mục "Cần thu lại" chỉ đổi khi Admin chọn rõ */
+    /* bản 29: duyệt hàng loạt – chỉ Admin, chỉ mục có tệp; mục "Cần thu lại" chỉ đổi khi Admin chọn rõ */
     if (p === '/api/qt/am-thanh/duyet-hang-loat' && m === 'POST') {
+      if (laGV) { loi(res, 403, 'Giáo viên nghe và duyệt từng tệp; duyệt hàng loạt chỉ Admin.'); return true; }
       const b = await docJSON(req), ids = new Set((Array.isArray(b.ids) ? b.ids : []).slice(0, 5000).map(x => String(x)));
       const cu = {}; db.prepare('SELECT id, trang_thai FROM duyet_am_thanh').all().forEach(r => { cu[r.id] = r.trang_thai; });
       const ds = dm().am.filter(a => ids.has(a.id) && a.co_tep && (b.ca_can_thu_lai === true || cu[a.id] !== 'can-thu-lai'));
       const gc = chuoi(b.ghi_chu, 300) || 'Duyệt hàng loạt';
-      const st = db.prepare(`INSERT INTO duyet_am_thanh(id, trang_thai, ghi_chu, nguoi_id, sua_luc) VALUES (?, 'da-duyet', ?, ?, datetime('now'))
-          ON CONFLICT(id) DO UPDATE SET trang_thai = 'da-duyet', ghi_chu = excluded.ghi_chu, nguoi_id = excluded.nguoi_id, sua_luc = excluded.sua_luc`);
+      const st = db.prepare(`INSERT INTO duyet_am_thanh(id, trang_thai, ghi_chu, nguoi_id, sua_luc, nguon) VALUES (?, 'da-duyet', ?, ?, datetime('now'), 'hang-loat')
+          ON CONFLICT(id) DO UPDATE SET trang_thai = 'da-duyet', ghi_chu = excluded.ghi_chu, nguoi_id = excluded.nguoi_id, sua_luc = excluded.sua_luc, nguon = 'hang-loat'`);
       db.exec('BEGIN'); try { ds.forEach(a => st.run(a.id, gc, nd.id)); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
       ghiNhatKy(nd, 'duyet-am-thanh', `Duyệt hàng loạt ${ds.length} tệp`, req);
       json(res, 200, { ok: true, so_tep: ds.length, bo_qua: ids.size - ds.length }); return true;
     }
     if (p === '/api/qt/am-thanh/danh-sach.csv' && m === 'GET') {
-      const duyet = {}; db.prepare('SELECT * FROM duyet_am_thanh').all().forEach(r => { duyet[r.id] = r; });
+      const duyet = docDuyet();
       const o1 = v => { let t = String(v == null ? '' : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return /[";\n,]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-      const dong = [['Mã', 'Tệp', 'Có tệp', 'Nhóm', 'Lời đọc', 'Dùng ở', 'Bài', 'Kiểm duyệt', 'Ghi chú'],
-        ...dm().am.map(a => [a.id, a.duong, a.co_tep ? 'có' : 'THIẾU', a.loai === 'B' ? 'B (chỉ tệp ghi âm)' : 'A (lời dẫn)', a.loi_doc, a.dung_o, a.bai.join(' '),
-          duyet[a.id] ? (duyet[a.id].trang_thai === 'da-duyet' ? 'Đã nghe duyệt' : 'Cần thu lại') : duyetMay(a) ? 'Đã duyệt (máy kiểm tra)' : 'Chưa nghe', duyet[a.id] ? duyet[a.id].ghi_chu : duyetMay(a) ? duyetMay(a).ghi_chu : ''])];
+      const dong = [['Mã', 'Tệp', 'Có tệp', 'Nhóm', 'Lời đọc', 'Dùng ở', 'Bài', 'Kiểm duyệt', 'Nguồn duyệt', 'Ghi chú'],
+        ...dm().am.map(a => { const t = tt1(a, duyet); return [a.id, a.duong, a.co_tep ? 'có' : 'THIẾU', a.loai === 'B' ? 'B (chỉ tệp ghi âm)' : 'A (lời dẫn)', a.loi_doc, a.dung_o, a.bai.join(' '),
+          t ? (t.trang_thai === 'da-duyet' ? 'Đã duyệt' : 'Cần thu lại') : 'Chưa duyệt', t ? t.ten_nguon : '', t ? t.ghi_chu : '']; })];
       res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Disposition': 'attachment; filename="DANH-SACH-AM-THANH.csv"' });
       res.end('﻿' + dong.map(d => d.map(o1).join(',')).join('\r\n'));
       return true;

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const A = window.BLS_API, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = A.esc;
-  let loc = 'cho-duyet', soan = null;
+  let loc = 'cho-duyet', soan = null, amGV = null;
 
   async function taiBai() {
     const ds = $('#dsBai'); ds.innerHTML = '<p class="tk-mut">Đang tải…</p>';
@@ -34,8 +34,8 @@
 
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
     $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-    ['bai', 'hv', 'soan'].forEach(t => { $('#tab-' + t).hidden = b.dataset.tab !== t; });
-    if (b.dataset.tab === 'hv') { taiHV(); window.BLS_BIEU_DO.ve($('#bieuDoGV'), 'api/gv/bieu-do'); } else if (b.dataset.tab === 'soan') { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'giaovien'); else soan.taiLai(); } else taiBai();
+    ['bai', 'hv', 'soan', 'am'].forEach(t => { $('#tab-' + t).hidden = b.dataset.tab !== t; });
+    if (b.dataset.tab === 'hv') { taiHV(); window.BLS_BIEU_DO.ve($('#bieuDoGV'), 'api/gv/bieu-do'); } else if (b.dataset.tab === 'am') { if (!amGV) amGV = window.BLS_HOC_LIEU_QT.moAm($('#amGV'), 'api/gv/am-thanh'); else amGV.taiLai(); } else if (b.dataset.tab === 'soan') { if (!soan) soan = window.BLS_SOAN_BAI.mo($('#soanBai'), 'giaovien'); else soan.taiLai(); } else taiBai();
   }));
   $$('[data-loc]').forEach(b => b.addEventListener('click', () => { loc = b.dataset.loc; $$('[data-loc]').forEach(x => x.classList.toggle('on', x === b)); taiBai(); }));
   A.ganDuyet($('#dsBai'), id => `api/gv/bai-nop/${id}/duyet`, () => { taiBai(); demCho(); });

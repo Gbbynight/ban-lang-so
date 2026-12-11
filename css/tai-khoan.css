@@ -164,3 +164,4 @@ nav.main a{position:relative}
 .bd-an{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* bản 28: học viên không thấy mục "Dành cho GV" */
 .la-hoc-vien .chi-gv{display:none!important}
+.bd-chiso{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 14px}.bd-o{background:#f3f7f4;border:1px solid #d6e2d9;border-radius:10px;padding:10px;text-align:center}.bd-o b{display:block;font-size:1.6rem;color:#1f5c3a}.bd-o span{font-size:.9rem;color:#4a564e}

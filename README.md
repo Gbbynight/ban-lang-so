@@ -4,6 +4,8 @@
 
 **Bản V8 (gộp)** gồm: **Luyện phát âm có chấm điểm** và **đăng nhập, phân quyền 3 vai trò** (Quản trị viên, Giáo viên, Học viên) với máy chủ nhỏ Node.js + SQLite. Học viên nộp bài ghi âm và ảnh bài viết; giáo viên nghe, xem, nhận xét, **Duyệt bài** hoặc **Yêu cầu làm lại**. Mọi học liệu, giao diện, âm thanh, hình ảnh của V7.1 giữ nguyên.
 
+> **Bản 8.0.30 (11/12/2026):** TN&XH kỳ 3 tạm **chưa mở cho học viên** (Admin mở từng bài); **nhập ảnh hàng loạt** từ ChatGPT / Google Flow / Gemini (tự nhận tên, đổi WebP, thành nháp chờ duyệt); **mẫu chữ viết theo nét** trên ô li (điểm đặt bút, thứ tự nét, mũi tên, *Xem cách viết*, tô theo mẫu / viết tự do – mẫu tham khảo chờ giáo viên duyệt); âm thanh **tách nguồn duyệt** (máy / người phụ trách / Admin hàng loạt / giáo viên nghe trực tiếp) và trang Giáo viên có mục *Nghe duyệt âm thanh*; thống kê theo môn; công cụ kiểm tra đáp án Toán, rà TN&XH kỳ 2, phân loại 341 bài. Hướng dẫn: [HUONG-DAN-TRIEN-KHAI-WEBSITE.md](HUONG-DAN-TRIEN-KHAI-WEBSITE.md), [HUONG-DAN-TRINH-DIEN-DU-THI.md](HUONG-DAN-TRINH-DIEN-DU-THI.md), [BAO-CAO-CAP-NHAT-30.md](BAO-CAO-CAP-NHAT-30.md).
+>
 > **Bản 8.0.29 (11/12/2026):** cả 1.290 tệp âm thanh đều *Đã duyệt* (ghi rõ nguồn duyệt), thêm nút *Duyệt tất cả* ở trang Quản trị → Âm thanh. 409/409 kiểm thử đạt. Xem [tai-lieu/v29/GHI-CHU-BAN-29.md](tai-lieu/v29/GHI-CHU-BAN-29.md).
 >
 > **Bản 8.0.28 (11/12/2026):** học viên không còn thấy mục *Dành cho GV*; 1.177 tệp âm thanh máy đã nghe khớp lời được đặt *Đã duyệt* (113 tệp một tiếng, tên dấu vẫn chờ thầy cô nghe). 407/407 kiểm thử đạt. Xem [tai-lieu/v28/GHI-CHU-BAN-28.md](tai-lieu/v28/GHI-CHU-BAN-28.md).

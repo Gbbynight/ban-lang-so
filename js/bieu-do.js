@@ -27,7 +27,12 @@
         <p class="tk-mut">Số liệu thật trên máy chủ. Ngày là ngày máy chủ <b>nhận được</b> kết quả (học ngoại tuyến thì tính vào ngày máy có mạng gửi lên). Tổng ${d.tong_hoc_vien} học viên.</p>
         ${tongHoc || tongNop ? cot(d.ngay, x => ngayVN(x.ngay), x => x.hoc_xong, '#2f7d4f', `Lượt học xong bài mỗi ngày (tổng ${tongHoc})`) +
           cot(d.ngay, x => ngayVN(x.ngay), x => x.bai_nop, '#c26b1a', `Bài nộp mỗi ngày (tổng ${tongNop})`) : '<p class="tk-trong">14 ngày qua chưa có lượt học xong bài hay bài nộp nào.</p>'}
-        ${cot(d.hoc_van_10, x => 'B' + x.ma_bai.slice(-2), x => x.so_hoc_vien, '#2a6f97', `Số học viên đã học xong từng bài Học vần (B01–B10), trên ${d.tong_hoc_vien} học viên`)}`;
+        ${cot(d.hoc_van_10, x => 'B' + x.ma_bai.slice(-2), x => x.so_hoc_vien, '#2a6f97', `Số học viên đã học xong từng bài Học vần (B01–B10), trên ${d.tong_hoc_vien} học viên`)}}
+        ${d.chi_so ? `<h2>Chỉ số tổng hợp</h2><div class="bd-chiso">${[['Tổng học viên', d.tong_hoc_vien], ['Học viên hoạt động 7 ngày', d.chi_so.hoc_vien_hoat_dong_7_ngay], ['Lượt bài đã học', d.chi_so.bai_da_hoc], ['Lượt bài hoàn thành', d.chi_so.bai_hoan_thanh],
+          ['Bài đã nộp', d.chi_so.bai_nop], ['Chờ duyệt', d.chi_so.cho_duyet], ['Đã duyệt', d.chi_so.da_duyet], ['Yêu cầu làm lại', d.chi_so.lam_lai]].map(([n, v]) => `<div class="bd-o"><b>${v}</b><span>${esc(n)}</span></div>`).join('')}</div>` : ''}
+        ${d.theo_mon ? cot(d.theo_mon, x => x.mon, x => x.luot_hoan_thanh, '#7a4fa0', 'Lượt hoàn thành bài theo môn (30 bài ưu tiên, mỗi môn 10 bài)') +
+          `<table class="tk-bang"><thead><tr><th>Môn</th><th>Học viên đã học xong ít nhất 1 bài</th><th>Lượt hoàn thành (học viên × bài)</th></tr></thead><tbody>${d.theo_mon.map(x => `<tr><td>${esc(x.mon)}</td><td>${x.hoc_vien_hoc}</td><td>${x.luot_hoan_thanh} / ${x.so_bai * d.tong_hoc_vien}</td></tr>`).join('')}</tbody></table>` : ''}
+        ${d.ghi_chu ? `<p class="tk-mut tk-nho">${esc(d.ghi_chu)}</p>` : ''}`;
     } catch (e) { el.innerHTML = `<p class="tk-loi">${esc(e.message)}</p>`; }
   }
   window.BLS_BIEU_DO = { ve };
