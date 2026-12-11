@@ -136,7 +136,7 @@ function modeSheet(i){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;closeSheet();const i=b.dataset.i==null?null:+b.dataset.i;
   if(b.dataset.go==='learn')startLesson(i,0);else startQuiz(b.dataset.go,i)});
-$('#moreBtn').addEventListener('click',()=>openSheet(`<h2>Thêm</h2><div class="morelist"><a href="#danh-cho-gv" data-close>${ic('i-users')}Dành cho GV</a><a href="#gioi-thieu" data-close>${ic('i-info')}Giới thiệu</a><a href="#tro-giup" data-close>${ic('i-help')}Trợ giúp</a></div>`,'Thêm mục'));
+$('#moreBtn').addEventListener('click',()=>openSheet(`<h2>Thêm</h2><div class="morelist"><a href="#danh-cho-gv" data-close class="chi-gv">${ic('i-users')}Dành cho GV</a><a href="#gioi-thieu" data-close>${ic('i-info')}Giới thiệu</a><a href="#tro-giup" data-close>${ic('i-help')}Trợ giúp</a></div>`,'Thêm mục'));
 
 /* ---------- trạng thái bài ---------- */
 const status=i=>{const L=LESSONS[i];return S.done[L.id]?'done':(S.started[L.id]!=null?'cur':'todo')};
@@ -173,7 +173,7 @@ function renderQuick(){
   <div class="qk"><h3>${ic('i-check')}Luyện nhanh</h3><p style="font-size:16px">Chọn chữ giống với chữ mẫu:</p><span class="target">a</span><div class="q1" id="q1">${['a','ă','â','n'].map(o=>`<button data-q="${o}" aria-label="Chữ ${o}">${o}</button>`).join('')}</div><div class="msg" id="q1m" role="status"></div></div>
   <div class="qk"><h3>${ic('i-chart')}Tiến độ học tập</h3><div class="ring">${ringSVG(p)}<ul><li>Đã học xong: <b>${done}/${DEMO.length}</b> bài minh họa</li><li>Tự kiểm tra: <b>${S.tests.length}</b> lần</li><li>Kết quả gần nhất: <b>${S.tests[0]?S.tests[0].r+'/'+S.tests[0].n:'chưa có'}</b></li></ul></div>
    <div class="dots">${DEMO.map((i,k)=>{const L=LESSONS[i],s=status(i);return `<i class="${s==='done'?'d':s==='cur'?'c':''}" title="${L.id}: ${STL[s]}">${s==='done'?'✓':String.fromCharCode(65+k)}</i>`}).join('')}<span>Lộ trình: ${avail(LT).length}/${LT.length} mục bài có học liệu</span></div><a class="btn ghost sm" href="#tien-do">Xem chi tiết</a></div>
-  <div class="qk"><h3>${ic('i-users')}Dành cho giáo viên</h3><div class="gvt"><a href="#danh-cho-gv">${ic('i-book')}Hướng dẫn kèm học</a><a href="#danh-cho-gv" data-scroll="hoc-lieu">${ic('i-folder')}Học liệu cần chuẩn bị</a><a href="#tien-do">${ic('i-chart')}Xem tiến độ</a><a href="giao-vien.html">${ic('i-check')}Duyệt bài học viên (đăng nhập giáo viên)</a></div></div>`;
+  <div class="qk chi-gv"><h3>${ic('i-users')}Dành cho giáo viên</h3><div class="gvt"><a href="#danh-cho-gv">${ic('i-book')}Hướng dẫn kèm học</a><a href="#danh-cho-gv" data-scroll="hoc-lieu">${ic('i-folder')}Học liệu cần chuẩn bị</a><a href="#tien-do">${ic('i-chart')}Xem tiến độ</a><a href="giao-vien.html">${ic('i-check')}Duyệt bài học viên (đăng nhập giáo viên)</a></div></div>`;
   bindCanvas($('#qcv'),'a',$('#qcvClear'));
   $$('#q1 button').forEach(b=>b.onclick=()=>{const ok=b.dataset.q==='a';$$('#q1 button').forEach(x=>x.classList.remove('wrong'));b.classList.add(ok?'right':'wrong');$('#q1m').textContent=ok?'Đúng rồi! Giỏi lắm.':'Chưa đúng, nhìn kỹ dấu trên đầu chữ nhé.';$('#q1m').style.color=ok?'var(--gt)':'var(--badt)';play(ok?'dung-roi':'chua-dung')});
 }
@@ -444,7 +444,7 @@ function renderVoice(){
 }
 
 /* ---------- Dành cho GV: kiểm tra âm thanh, hình ảnh ---------- */
-const DUYET=(window.BLS_MEDIA||{}).DUYET||[];
+const DUYET=((window.BLS_MEDIA||{}).DUYET||[]).concat((window.BLS_AM_DUYET_MAY||{}).ids||[]);   /* bản 28: + tệp máy nghe kiểm tra khớp lời */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function probeImg(k){return new Promise(res=>{const im=new Image();let d=false;const f=v=>{if(d)return;d=true;IST[k]=v;res(v)};im.onload=()=>f('co');im.onerror=()=>f('thieu');setTimeout(()=>f(IST[k]||'khong-ro'),6000);im.src=IMG[k][0]})}
 const stTag=(v,dy)=>v==='co'?(dy?'<span class="tag ok">ĐÃ DUYỆT</span>':'<span class="tag wait">CÓ TỆP · CHỜ DUYỆT</span>'):v==='thieu'?'<span class="tag dev">CHƯA CÓ</span>':'<span class="tag dev">Chưa kiểm tra</span>';
@@ -471,7 +471,7 @@ async function downloadPack(){
   let ok=0,miss=0;out.textContent='Đang tải…';
   try{const c=await caches.open(MEDIA_CACHE);
     for(const u of urls){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){await c.put(u,r);ok++}else miss++}catch(e){miss++}out.textContent=`Đang tải… ${ok+miss}/${urls.length}`}
-    out.textContent=`Đã lưu ${ok} tệp âm thanh và hình ảnh vào máy. ${miss?`Còn ${miss} tệp chưa có trên máy chủ (xem danh mục ở mục Dành cho GV).`:'Đủ tất cả tệp.'} Ứng dụng đã lưu sẵn phần giao diện khi mở lần đầu.`;
+    out.textContent=`Đã lưu ${ok} tệp âm thanh và hình ảnh vào máy. ${miss?`Còn ${miss} tệp chưa có trên máy chủ ${window.BLS_LA_HOC_VIEN?"(giáo viên đang bổ sung)":"(xem danh mục ở mục Dành cho GV)"}.`:'Đủ tất cả tệp.'} Ứng dụng đã lưu sẵn phần giao diện khi mở lần đầu.`;
   }catch(e){out.textContent='Trình duyệt không cho lưu tệp (có thể đang ở chế độ ẩn danh hoặc khung nhúng).'}
 }
 $('#packBtn').addEventListener('click',downloadPack);
@@ -481,6 +481,7 @@ const ROUTES=['trang-chu','lo-trinh','luyen-tap','phat-am','tien-do','danh-cho-g
 function go(r){if(location.hash.slice(1)!==r)location.hash=r;else show()}
 function show(){
   let r=location.hash.slice(1);if(!ROUTES.includes(r))r='trang-chu';
+  if(r==='danh-cho-gv'&&window.BLS_LA_HOC_VIEN){r='trang-chu';history.replaceState(null,'','#trang-chu')}
   const v6on=V6P&&V6P.active();
   if(r==='hoc'&&!cur&&!Q&&!v6on){r='lo-trinh';history.replaceState(null,'','#lo-trinh')}
   if(r!=='hoc'){cur=null;Q=null;if(V6P)V6P.stop();stopSay()}

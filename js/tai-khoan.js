@@ -16,6 +16,9 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* bộ nhớ đầy */ } },
     del: k => { try { localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } } };
   const LT = (window.BLS_LO_TRINH || { lessons: [] }).lessons;
+  /* Bản 28: mục "Dành cho GV" chỉ dành cho giáo viên và Admin; học viên không thấy (kể cả lúc mất mạng, theo vai trò đã lưu trên máy) */
+  window.BLS_LA_HOC_VIEN = P ? P.nguoi_dung.vai_tro === 'hocvien' : ls.get(ROLE) === 'hocvien';
+  if (window.BLS_LA_HOC_VIEN) document.documentElement.classList.add('la-hoc-vien');
 
   /* ---------- 0. Nội dung bài do Admin chỉnh: đổi tên hiển thị, tạm ẩn ---------- */
   window.BLS_AN = {};

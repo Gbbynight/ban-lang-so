@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-10T17:09:31.677Z",
+ "ngay": "2026-12-11T03:06:28.988Z",
  "tong": 82,
  "dat": 82,
  "ket_qua": [
@@ -251,7 +251,7 @@
   {
    "muc": "Mã nguồn (.js, .html, .css, .json) không chứa mật khẩu thử nghiệm dạng chữ",
    "kq": "Đạt",
-   "ghi_chu": "50 tệp đã quét"
+   "ghi_chu": "52 tệp đã quét"
   },
   {
    "muc": "Chế độ chính thức: tài khoản thử nghiệm bị buộc đổi mật khẩu trước khi dùng",

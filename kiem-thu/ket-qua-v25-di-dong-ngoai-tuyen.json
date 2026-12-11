@@ -1,5 +1,5 @@
 {
- "ngay": "2026-12-10T17:10:55.600Z",
+ "ngay": "2026-12-11T03:07:49.021Z",
  "ket_qua": [
   [
    "android-360: không trang nào của học viên bị tràn ngang",
@@ -144,10 +144,6 @@
     "12px \"A\"",
     "12px \"B\"",
     "13px \"Lộ trình: 40/341 mục bài có họ\"",
-    "14px \"Hướng dẫn kèm học\"",
-    "14px \"Học liệu cần chuẩn bị\"",
-    "14px \"Xem tiến độ\"",
-    "14px \"Duyệt bài học viên (đăng nhập \"",
     "12px \"Trang chủ\"",
     "12px \"Lộ trình\"",
     "12px \"Luyện tập\"",
@@ -156,7 +152,7 @@
     "12px \"Nộp bài\"",
     "12px \"Thêm\""
    ],
-   "soChuNho": 35
+   "soChuNho": 31
   },
   "android-360 | Lộ trình": {
    "tran": 0,
@@ -343,10 +339,6 @@
     "12px \"A\"",
     "12px \"B\"",
     "13px \"Lộ trình: 40/341 mục bài có họ\"",
-    "14px \"Hướng dẫn kèm học\"",
-    "14px \"Học liệu cần chuẩn bị\"",
-    "14px \"Xem tiến độ\"",
-    "14px \"Duyệt bài học viên (đăng nhập \"",
     "12px \"Trang chủ\"",
     "12px \"Lộ trình\"",
     "12px \"Luyện tập\"",
@@ -355,7 +347,7 @@
     "12px \"Nộp bài\"",
     "12px \"Thêm\""
    ],
-   "soChuNho": 35
+   "soChuNho": 31
   },
   "iphone-390 | Lộ trình": {
    "tran": 0,
@@ -541,13 +533,9 @@
     "10px \"hoàn thành\"",
     "12px \"A\"",
     "12px \"B\"",
-    "13px \"Lộ trình: 40/341 mục bài có họ\"",
-    "14px \"Hướng dẫn kèm học\"",
-    "14px \"Học liệu cần chuẩn bị\"",
-    "14px \"Xem tiến độ\"",
-    "14px \"Duyệt bài học viên (đăng nhập \""
+    "13px \"Lộ trình: 40/341 mục bài có họ\""
    ],
-   "soChuNho": 28
+   "soChuNho": 24
   },
   "may-tinh-1366 | Lộ trình": {
    "tran": 0,

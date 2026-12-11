@@ -29,6 +29,10 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
   id TEXT PRIMARY KEY, trang_thai TEXT NOT NULL CHECK (trang_thai IN ('da-duyet','can-thu-lai')), ghi_chu TEXT NOT NULL DEFAULT '',
   nguoi_id INTEGER, sua_luc TEXT NOT NULL DEFAULT (datetime('now')));`);
 
+  /* bản 28: tệp âm thanh đã duyệt theo kết quả máy nghe kiểm tra (js/am-thanh-da-duyet.js). Admin vẫn đổi được thành "Cần thu lại". */
+  let MAY = new Set(), MAY_NGAY = '';
+  try { const t = fs.readFileSync(path.join(GOC, 'js', 'am-thanh-da-duyet.js'), 'utf8'); const m = /ngay: '([^']*)', ids: (\[[^\]]*\])/.exec(t); if (m) { MAY = new Set(JSON.parse(m[2])); MAY_NGAY = m[1]; } } catch (e) { /* không có tệp: bỏ qua */ }
+  const duyetMay = a => a.co_tep && MAY.has(a.id) ? { trang_thai: 'da-duyet', ghi_chu: `Máy nghe kiểm tra khớp lời đọc (${MAY_NGAY})`, may: true } : null;
   let DM = null, dmLuc = 0;
   const dm = () => { if (!DM || Date.now() - dmLuc > 60000) { DM = HL.danhMuc(DUYET); dmLuc = Date.now(); } return DM; };
   const lamMoiDM = () => { DM = null; };
@@ -218,7 +222,7 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
     /* ===== ÂM THANH ===== */
     if (p === '/api/qt/am-thanh' && m === 'GET') {
       const duyet = {}; db.prepare('SELECT * FROM duyet_am_thanh').all().forEach(r => { duyet[r.id] = r; });
-      const ds = dm().am.map(a => Object.assign({}, a, { duyet: duyet[a.id] ? { trang_thai: duyet[a.id].trang_thai, ghi_chu: duyet[a.id].ghi_chu, luc: duyet[a.id].sua_luc } : null }));
+      const ds = dm().am.map(a => Object.assign({}, a, { duyet: duyet[a.id] ? { trang_thai: duyet[a.id].trang_thai, ghi_chu: duyet[a.id].ghi_chu, luc: duyet[a.id].sua_luc } : duyetMay(a) }));
       const dem = f => ds.filter(f).length;
       json(res, 200, { am: ds, tong: { tat_ca: ds.length, co_tep: dem(a => a.co_tep), thieu: dem(a => !a.co_tep), thieu_b: dem(a => !a.co_tep && a.loai === 'B'),
         da_duyet: dem(a => a.duyet && a.duyet.trang_thai === 'da-duyet'), can_thu_lai: dem(a => a.duyet && a.duyet.trang_thai === 'can-thu-lai') } });
@@ -245,7 +249,7 @@ CREATE TABLE IF NOT EXISTS duyet_am_thanh (
       const o1 = v => { let t = String(v == null ? '' : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return /[";\n,]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
       const dong = [['Mã', 'Tệp', 'Có tệp', 'Nhóm', 'Lời đọc', 'Dùng ở', 'Bài', 'Kiểm duyệt', 'Ghi chú'],
         ...dm().am.map(a => [a.id, a.duong, a.co_tep ? 'có' : 'THIẾU', a.loai === 'B' ? 'B (chỉ tệp ghi âm)' : 'A (lời dẫn)', a.loi_doc, a.dung_o, a.bai.join(' '),
-          duyet[a.id] ? (duyet[a.id].trang_thai === 'da-duyet' ? 'Đã nghe duyệt' : 'Cần thu lại') : 'Chưa nghe', duyet[a.id] ? duyet[a.id].ghi_chu : ''])];
+          duyet[a.id] ? (duyet[a.id].trang_thai === 'da-duyet' ? 'Đã nghe duyệt' : 'Cần thu lại') : duyetMay(a) ? 'Đã duyệt (máy kiểm tra)' : 'Chưa nghe', duyet[a.id] ? duyet[a.id].ghi_chu : duyetMay(a) ? duyetMay(a).ghi_chu : ''])];
       res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Disposition': 'attachment; filename="DANH-SACH-AM-THANH.csv"' });
       res.end('﻿' + dong.map(d => d.map(o1).join(',')).join('\r\n'));
       return true;

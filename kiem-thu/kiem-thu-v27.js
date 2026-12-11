@@ -1,4 +1,4 @@
-// Kiểm thử bản 8.0.27 (10–11/12/2026): AI tạo ảnh học liệu (nháp → duyệt, không ghi đè, giới hạn chi phí, hết lượt, bị chặn),
+// Kiểm thử bản 8.0.27–8.0.28 (10–11/12/2026): học viên không thấy mục Dành cho GV (bản 28); AI tạo ảnh học liệu (nháp → duyệt, không ghi đè, giới hạn chi phí, hết lượt, bị chặn),
 // kiểm duyệt âm thanh, chống gửi bài trùng, biểu đồ tiến độ, phân quyền, đường dẫn ảnh/âm thanh, âm thanh ngoại tuyến, lỗi JS, số phiên bản.
 // KHÔNG gọi Gemini thật: chạy máy chủ Gemini GIẢ (GEMINI_URL). CSDL và dữ liệu nằm trong thư mục tạm, không đụng dữ liệu thật.
 // Chạy: MK_ADMIN=... MK_GIAOVIEN=... MK_HOCVIEN=... [PW=/đường/dẫn/playwright] [SHOT=thư-mục-ảnh] node kiem-thu/kiem-thu-v27.js
@@ -160,6 +160,10 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   const AM = r.j;
   rec('Danh mục âm thanh: 1.290 tệp MP3 có thật, không thiếu mục nhóm B (mẫu đọc)', AM.tong.co_tep === 1290 && AM.tong.thieu_b === 0, JSON.stringify(AM.tong));
   const amThieu = AM.am.find(a => !a.co_tep), amCo = AM.am.find(a => a.co_tep && a.loai === 'B');
+  /* bản 28: tệp máy đã nghe kiểm tra khớp lời → mặc định Đã duyệt; tệp một tiếng / tên dấu → chờ thầy cô nghe */
+  const dmMay = AM.am.filter(a => a.duyet && a.duyet.trang_thai === 'da-duyet'), choNghe = AM.am.filter(a => a.co_tep && !a.duyet);
+  rec('Âm thanh máy đã kiểm tra khớp lời: 1.177 tệp mặc định "Đã duyệt"; 113 tệp một tiếng / tên dấu vẫn chờ thầy cô nghe', AM.tong.da_duyet === 1177 && dmMay.length === 1177 && choNghe.length === 113
+    && choNghe.every(a => /^(am|tg|so|tieng|chu|dau)-/.test(a.id) || a.loi_doc.trim().split(/\s+/).length <= 1) && dmMay.every(a => a.co_tep) && AM.am.find(a => a.id === 'chao-mung').duyet.trang_thai === 'da-duyet', `${AM.tong.da_duyet} / chờ ${choNghe.length}: ${choNghe.slice(0, 5).map(a => a.id).join(' ')}`);
   r = await ad.f('PUT', '/api/qt/am-thanh/' + amThieu.id, { trang_thai: 'da-duyet' });
   rec('Không duyệt được mục chưa có tệp ghi âm', r.s === 400);
   r = await ad.f('PUT', '/api/qt/am-thanh/' + amCo.id, { trang_thai: 'can-thu-lai' });
@@ -167,7 +171,7 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   const d1 = await ad.f('PUT', '/api/qt/am-thanh/' + amCo.id, { trang_thai: 'can-thu-lai', ghi_chu: 'Có tiếng ồn' });
   const d2 = await ad.f('PUT', '/api/qt/am-thanh/' + AM.am.filter(a => a.co_tep)[1].id, { trang_thai: 'da-duyet' });
   r = await ad.f('GET', '/api/qt/am-thanh');
-  rec('Admin đánh dấu "Đã nghe duyệt" / "Cần thu lại" kèm ghi chú', d1.s === 200 && d2.s === 200 && r.j.tong.da_duyet === 1 && r.j.tong.can_thu_lai === 1);
+  rec('Admin đánh dấu "Đã nghe duyệt" / "Cần thu lại" kèm ghi chú (ghi đè kết quả máy)', d1.s === 200 && d2.s === 200 && r.j.tong.can_thu_lai === 1 && r.j.am.find(a => a.id === amCo.id).duyet.trang_thai === 'can-thu-lai', JSON.stringify(r.j.tong));
   rec('Học viên không sửa được kiểm duyệt âm thanh', (await hv.f('PUT', '/api/qt/am-thanh/' + amCo.id, { trang_thai: 'da-duyet' })).s === 403);
   r = await ad.f('GET', '/api/qt/am-thanh/danh-sach.csv');
   rec('Tải danh sách âm thanh (Excel): đủ 1.861 mục, có cột kiểm duyệt', r.buf.toString().trim().split('\r\n').length === 1862 && r.buf.toString().includes('Cần thu lại'));
@@ -207,16 +211,16 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   const br = await chromium.launch();
   const loiTrang = [];
   const moi = async (o) => { const c = await br.newContext(Object.assign({ locale: 'vi-VN' }, o)); const p = await c.newPage(); p.on('pageerror', e => loiTrang.push(e.message));
-    p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_INTERNET|ERR_NAME|net::ERR_FAILED|404|401|403|429/.test(m.text())) loiTrang.push(m.text()); }); return { c, p }; };
+    p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_INTERNET|ERR_NAME|net::ERR_FAILED|404|401|403|429|too many WebMediaPlayers/.test(m.text())) loiTrang.push(m.text()); }); return { c, p }; };
   const dangNhap = async (p, ten, mk) => { await p.goto(B + '/'); await p.fill('#ten', ten); await p.fill('#mk', mk); await Promise.all([p.waitForNavigation(), p.click('#nutDN')]); await p.waitForTimeout(600); };
   {
     const { c, p } = await moi({ viewport: { width: 1366, height: 900 } });
     await p.goto(B + '/dang-nhap.html');
-    rec('Trang đăng nhập hiện số phiên bản 8.0.27', /8\.0\.27/.test(await p.textContent('.tk-chan')));
+    rec('Trang đăng nhập hiện số phiên bản 8.0.28', /8\.0\.28/.test(await p.textContent('.tk-chan')));
     await dangNhap(p, 'admin', MK.admin);
     await p.waitForSelector('#bieuDoQT svg', { timeout: 5000 }).catch(() => {});
     rec('Tổng quan Admin có biểu đồ tiến độ (SVG) từ dữ liệu thật', await p.evaluate(() => document.querySelectorAll('#bieuDoQT figure svg').length >= 2));
-    rec('Trang Quản trị hiện số phiên bản 8.0.27', /8\.0\.27/.test(await p.textContent('.tk-ban')));
+    rec('Trang Quản trị hiện số phiên bản 8.0.28', /8\.0\.28/.test(await p.textContent('.tk-ban')));
     await p.screenshot({ path: path.join(SHOT, 'v27-tong-quan-bieu-do.jpg'), type: 'jpeg', quality: 60, fullPage: true });
     await ad.f('PUT', '/api/qt/anh/cai-dat', { gioi_han_ngay: 20 });
     await p.click('[data-tab="anh-hl"]'); await p.waitForSelector('.ah-the');
@@ -237,8 +241,9 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
     await p.click('[data-tab="am-thanh"]'); await p.waitForSelector('[data-loc-am]');
     await p.click('[data-loc-am="chua-nghe"]'); await p.waitForSelector('[data-nghe]');
     const phat = await p.evaluate(async () => { const a = new Audio(document.querySelector('[data-nghe]').dataset.nghe); try { await a.play(); a.pause(); return true; } catch (e) { return e.name === 'NotAllowedError' || String(e); } });
+    const truocDat = (await ad.f('GET', '/api/qt/am-thanh')).j.tong.da_duyet;
     await p.click('[data-am-id] [data-dat="da-duyet"]'); await p.waitForTimeout(600);
-    rec('Mục "Âm thanh": lọc, nghe thử được tệp, bấm Đạt thì cập nhật', phat === true && (await ad.f('GET', '/api/qt/am-thanh')).j.tong.da_duyet === 2, String(phat));
+    rec('Mục "Âm thanh": lọc, nghe thử được tệp, bấm Đạt thì cập nhật', phat === true && (await ad.f('GET', '/api/qt/am-thanh')).j.tong.da_duyet === truocDat + 1, String(phat));
     await p.screenshot({ path: path.join(SHOT, 'v27-am-thanh.jpg'), type: 'jpeg', quality: 60 });
     await c.close();
   }
@@ -252,7 +257,7 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
   {
     const { c, p } = await moi({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
     await dangNhap(p, 'user', MK.user);
-    rec('Ứng dụng học viên hiện số phiên bản 8.0.27 ở chân trang', /8\.0\.27/.test(await p.textContent('footer')));
+    rec('Ứng dụng học viên hiện số phiên bản 8.0.28 ở chân trang', /8\.0\.28/.test(await p.textContent('footer')));
     await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(1200);
     const mp3 = 'assets/audio/' + (AM.am.find(a => a.co_tep && a.loai === 'B').duong.replace(/^assets\/audio\//, ''));
     const lan1 = await p.evaluate(async u => (await fetch(u)).status, mp3);
@@ -265,6 +270,39 @@ const doiViec = async ad => { for (let i = 0; i < 150; i++) { const v = (await a
     rec('Học viên tải được ảnh AI đã duyệt khi có mạng', anhAI2 === 200, `${anhAI} → ${anhAI2}`);
     const ngoai = await p.evaluate(() => (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => !/^vi/i.test(v.lang)).length);
     void ngoai;
+    await c.close();
+  }
+  /* bản 28: mục "Dành cho GV" chỉ giáo viên và Admin thấy */
+  const xemGV = async (ten, mk, dt) => {
+    const { c, p } = await moi(dt ? { viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
+    await dangNhap(p, ten, mk); await p.goto(B + '/index.html#trang-chu'); await p.waitForTimeout(900);
+    const kq = await p.evaluate(() => ({ nav: !!document.querySelector('a[data-r="danh-cho-gv"]') && getComputedStyle(document.querySelector('a[data-r="danh-cho-gv"]')).display !== 'none',
+      the: [...document.querySelectorAll('.qk')].some(x => /Dành cho giáo viên/.test(x.textContent) && x.offsetParent) }));
+    await p.goto(B + '/index.html#danh-cho-gv'); await p.waitForTimeout(800);
+    kq.trang = await p.evaluate(() => { const v = document.getElementById('v-danh-cho-gv'); return v.classList.contains('on') && !!v.offsetParent; });
+    kq.hash = await p.evaluate(() => location.hash);
+    await p.click('#moreBtn').catch(() => {}); await p.waitForTimeout(400);
+    kq.them = await p.evaluate(() => [...document.querySelectorAll('.morelist a')].some(a => /Dành cho GV/.test(a.textContent) && a.offsetParent));
+    await c.close(); return kq;
+  };
+  {
+    const k = await xemGV('user', MK.user);
+    rec('Học viên KHÔNG thấy mục "Dành cho GV" (thanh điều hướng, trang chủ, menu Thêm), mở thẳng link thì về trang chủ', !k.nav && !k.the && !k.trang && !k.them && k.hash === '#trang-chu', JSON.stringify(k));
+    const kd = await xemGV('user', MK.user, true);
+    rec('Học viên trên điện thoại: menu "Thêm" không có "Dành cho GV", mở thẳng link thì về trang chủ', !kd.the && !kd.trang && !kd.them && kd.hash === '#trang-chu', JSON.stringify(kd));
+    const gd = await xemGV('giaovien', MK.giaovien, true);
+    rec('Giáo viên trên điện thoại: menu "Thêm" vẫn có "Dành cho GV"', gd.them && gd.trang, JSON.stringify(gd));
+    const g = await xemGV('giaovien', MK.giaovien);
+    rec('Giáo viên vẫn thấy và mở được mục "Dành cho GV"', g.nav && g.the && g.trang, JSON.stringify(g));
+    const q = await xemGV('admin', MK.admin);
+    rec('Admin vẫn thấy và mở được mục "Dành cho GV"', q.nav && q.the && q.trang, JSON.stringify(q));
+  }
+  {
+    const { c, p } = await moi({ viewport: { width: 1280, height: 800 } });
+    await dangNhap(p, 'giaovien', MK.giaovien); await p.goto(B + '/index.html#danh-cho-gv'); await p.waitForTimeout(800);
+    await p.click('#medCheck').catch(() => {}); await p.waitForTimeout(15000);
+    const tt = await p.evaluate(() => { const r = {}; document.querySelectorAll('#atab tr').forEach(tr => { const id = tr.querySelector('b').textContent, t = tr.querySelector('[data-l="Tình trạng"]').textContent.trim(); r[id] = t; }); return r; });
+    rec('Trang Dành cho GV: "chao-mung", "huong-dan" hiện ĐÃ DUYỆT; tiếng một chữ (am-a) vẫn CHỜ DUYỆT', /ĐÃ DUYỆT/.test(tt['chao-mung'] || '') && /ĐÃ DUYỆT/.test(tt['huong-dan'] || '') && /CHỜ DUYỆT/.test(tt['am-a'] || ''), JSON.stringify([tt['chao-mung'], tt['huong-dan'], tt['am-a']]));
     await c.close();
   }
   rec('Không có lỗi JavaScript trên các trang đã mở', loiTrang.length === 0, loiTrang.slice(0, 3).join(' | '));

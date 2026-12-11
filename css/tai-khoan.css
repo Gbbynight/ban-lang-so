@@ -162,3 +162,5 @@ nav.main a{position:relative}
 .ah-thanh{height:14px;background:var(--soft);border-radius:8px;overflow:hidden;margin:8px 0}.ah-thanh i{display:block;height:100%;background:var(--g);transition:width .4s}
 .bd-khung{margin-top:16px}.bd-hinh{margin:14px 0}.bd-hinh figcaption{font-weight:700;margin-bottom:6px}.bd-hinh svg{width:100%;height:auto;max-height:260px}
 .bd-an{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* bản 28: học viên không thấy mục "Dành cho GV" */
+.la-hoc-vien .chi-gv{display:none!important}
