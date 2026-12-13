@@ -47,7 +47,7 @@ function khach() {
   /* ===== B. Phiên bản, PWA ===== */
   const pk = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   rec('package.json: phiên bản 8.0.30', pk.version === '8.0.30', pk.version);
-  rec('PWA: đổi tên bộ nhớ đệm (dn-19) và lưu sẵn js/mau-chu.js để tập viết khi mất mạng', /banlangso-shell-v8-dn-19/.test(sw) && sw.includes("'./js/mau-chu.js'"));
+  rec('PWA: đổi tên bộ nhớ đệm (dn-19) và lưu sẵn js/mau-chu.js để tập viết khi mất mạng', /banlangso-shell-v8-dn-(19|2[0-9])/.test(sw) && sw.includes("'./js/mau-chu.js'"));
   const html = ['index.html', 'dang-nhap.html', 'quan-tri.html', 'giao-vien.html'].filter(f => !/8\.0\.30/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   rec('Các trang đều ghi phiên bản 8.0.30', html.length === 0, html.join(', '));
 

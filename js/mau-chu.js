@@ -7,13 +7,16 @@
 (function () {
   'use strict';
   const KHUYET_TREN = 'M0,-1.6 C0.6,-3 1.1,-4.6 0.75,-5 C0.4,-5.25 0.35,-4.2 0.4,-3 L0.4,0';
+  const CONG_KIN = 'M1.36,-1.77 C1.03,-2.12 0.52,-2.07 0.24,-1.64 C-0.05,-1.22 0,-0.59 0.34,-0.23 C0.67,0.12 1.18,0.07 1.46,-0.36 C1.75,-0.78 1.7,-1.41 1.36,-1.77';
   const CHU = {
-    a: { w: 2.4, cx: 0.9, s: ['M1.6,-1.7 C1.3,-2.1 0.2,-2.1 0.1,-1 C0.05,-0.1 1.1,0.15 1.65,-0.6', 'M1.75,-2 L1.75,-0.4 C1.75,0 2.05,0.05 2.4,-0.2'] },
+    /* 13/12/2026: a, d, g theo cấu tạo chữ a trong Mẫu chữ viết trường tiểu học: nét cong kín (đặt bút dưới đường kẻ 2, viết ngược chiều kim đồng hồ, khép kín)
+       + nét móc ngược phải (từ đường kẻ 2 kéo thẳng xuống, cong lên bên phải, dừng bút ở khoảng 1/2 ô li). */
+    a: { w: 2.5, cx: 0.85, s: [CONG_KIN, 'M1.66,-2 L1.66,-0.4 C1.66,0.02 1.95,0.06 2.15,-0.05 C2.3,-0.13 2.4,-0.3 2.45,-0.5'] },
     b: { w: 2.1, cx: 1, s: ['M0,-1.6 C0.6,-3 1.1,-4.6 0.75,-5 C0.4,-5.25 0.35,-4.2 0.4,-3 L0.4,-0.3 C0.6,0.1 1.5,0.05 1.6,-0.9 C1.65,-1.8 1.05,-2 0.85,-1.55 C1.1,-1.7 1.65,-1.85 2.1,-1.75'] },
     c: { w: 1.8, cx: 0.9, s: ['M1.5,-1.6 C1.2,-2.1 0.2,-2 0.15,-1 C0.1,-0.1 1.1,0.1 1.7,-0.4'] },
-    d: { w: 2.4, cx: 0.9, s: ['M1.6,-1.7 C1.3,-2.1 0.2,-2.1 0.1,-1 C0.05,-0.1 1.1,0.15 1.65,-0.6', 'M1.75,-4 L1.75,-0.4 C1.75,0 2.05,0.05 2.4,-0.2'] },
+    d: { w: 2.5, cx: 0.85, s: [CONG_KIN, 'M1.66,-4 L1.66,-0.4 C1.66,0.02 1.95,0.06 2.15,-0.05 C2.3,-0.13 2.4,-0.3 2.45,-0.5'] },
     e: { w: 1.8, cx: 0.85, s: ['M0.2,-0.9 C0.8,-0.8 1.4,-1.2 1.25,-1.7 C1.05,-2.1 0.2,-1.95 0.15,-1 C0.1,-0.1 1.1,0.1 1.7,-0.45'] },
-    g: { w: 2.4, cx: 0.9, s: ['M1.6,-1.7 C1.3,-2.1 0.2,-2.1 0.1,-1 C0.05,-0.1 1.1,0.15 1.65,-0.6', 'M1.75,-2 L1.75,1.8 C1.75,2.9 0.95,3 0.85,2.4 C0.85,1.7 1.55,0.6 2.4,-0.1'] },
+    g: { w: 2.4, cx: 0.85, s: [CONG_KIN, 'M1.66,-2 L1.75,1.8 C1.75,2.9 0.95,3 0.85,2.4 C0.85,1.7 1.55,0.6 2.4,-0.1'] },
     h: { w: 2.3, cx: 1.1, s: [KHUYET_TREN, 'M0.4,-1 C0.6,-1.8 1,-2.05 1.3,-2 C1.6,-1.95 1.65,-1.6 1.65,-1.2 L1.65,-0.4 C1.65,0 1.95,0.05 2.3,-0.2'] },
     i: { w: 1.2, cx: 0.5, s: ['M0,-1.4 C0.2,-1.6 0.4,-1.9 0.5,-2 L0.5,-0.4 C0.5,0 0.8,0.05 1.15,-0.2', 'M0.5,-2.9 L0.52,-2.82'] },
     k: { w: 2.3, cx: 1.1, s: [KHUYET_TREN, 'M0.4,-1 C0.8,-1.9 1.7,-2.2 1.6,-1.6 C1.5,-1.2 1,-1.1 0.8,-1.1 C1.2,-1 1.5,-0.7 1.55,-0.3 C1.6,0 1.95,0.05 2.3,-0.2'] },
@@ -39,6 +42,7 @@
   /* dấu phụ và dấu thanh, đặt theo tâm cx của chữ; dấu thanh viết sau cùng */
   const MU = c => `M${c - 0.4},-2.45 L${c},-2.95 L${c + 0.4},-2.45`;
   const MOC = () => 'M1.65,-1.85 C1.95,-2.05 2.15,-2.3 2.05,-2.65';
+  const TRANG = c => `M${c - 0.4},-2.75 C${c - 0.25},-2.3 ${c + 0.25},-2.3 ${c + 0.4},-2.75`;   /* dấu trăng (ă) */
   const GACH = () => 'M1.25,-3 L2.25,-3';
   const THANH = {
     '̀': (c, t) => `M${c - 0.25},${t - 0.6} L${c + 0.15},${t}`,                                   /* huyền */
@@ -60,7 +64,8 @@
       if (ch === 'đ') s.push(GACH());
       if (dau.includes('̂')) s.push(MU(g.cx));
       if (dau.includes('̛')) s.push(MOC());
-      const coMu = dau.includes('̂');
+      if (dau.includes('̆')) s.push(TRANG(g.cx));
+      const coMu = dau.includes('̂') || dau.includes('̆');
       for (const k of Object.keys(THANH)) if (dau.includes(k)) s.push(THANH[k](g.cx + (coMu ? 0.45 : 0), coMu ? -3.25 : -2.55));
       s.forEach(d => out.push({ d, x }));
       x += g.w;
@@ -81,5 +86,27 @@
     return { w: g.w, net: g.net.map(n => diem(n.d).map(([a, b]) => [a + n.x, b])) };
   }
   const co = text => !!nhom(text);
-  window.BLS_MAU_CHU = { co, dung, CHU, tenDau: ten };
+  /* lưới ô li như vở tập viết: kẻ liền mỗi 2 ô li, kẻ chấm mỗi 1 ô li (u = cỡ 1 ô li tính bằng điểm ảnh, y0 = đường chân chữ) */
+  function luoi(ctx, W, H, u, y0) {
+    ctx.save(); ctx.strokeStyle = '#2B7BB9';
+    const ke = (x1, y1, x2, y2, lien) => { ctx.beginPath(); ctx.setLineDash(lien ? [] : [4, 4]); ctx.globalAlpha = lien ? 0.75 : 0.5; ctx.lineWidth = lien ? 1.4 : 1; ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    for (let i = Math.floor(-y0 / u); y0 + i * u <= H; i++) { const y = y0 + i * u; if (y >= 0) ke(0, y, W, y, i % 2 === 0); }
+    const x0 = (W / 2) % (2 * u);
+    for (let i = 0; x0 + i * u <= W; i++) ke(x0 + i * u, 0, x0 + i * u, H, i % 2 === 0);
+    ctx.restore();
+  }
+  /* ảnh SVG tĩnh của chữ mẫu (trang chủ, thẻ chữ), có hoặc không có nền ô li */
+  function svg(text, o) {
+    o = o || {}; const g = nhom(text); if (!g) return '';
+    const mau = o.mau || '#D7261E', W = Math.max(4, Math.ceil(g.w + 1.2) + (Math.ceil(g.w + 1.2) % 2)), dx = (W - g.w) / 2;
+    const y1 = o.luoi === false ? -3.2 : -3, h = o.luoi === false ? 4 : 4;
+    let l = '';
+    if (o.luoi !== false) {
+      for (let y = -3; y <= 1; y++) l += `<path d="M0,${y}H${W}" stroke="#2B7BB9" stroke-width="${y % 2 ? 0.025 : 0.045}" ${y % 2 ? 'stroke-dasharray=".1 .08" opacity=".6"' : 'opacity=".8"'}/>`;
+      for (let x = 0; x <= W; x++) l += `<path d="M${x},-3V1" stroke="#2B7BB9" stroke-width="${x % 2 ? 0.025 : 0.045}" ${x % 2 ? 'stroke-dasharray=".1 .08" opacity=".6"' : 'opacity=".8"'}/>`;
+    }
+    const net = g.net.map(n => `<path d="${n.d}" transform="translate(${(n.x + dx).toFixed(2)},0)"/>`).join('');
+    return `<svg class="mauchu" viewBox="0 ${y1} ${W} ${h}" role="img" aria-label="${o.nhan || 'Chữ ' + text + ' viết thường'}">${l}<g fill="none" stroke="${mau}" stroke-width="${o.day || 0.2}" stroke-linecap="round" stroke-linejoin="round">${net}</g></svg>`;
+  }
+  window.BLS_MAU_CHU = { co, dung, CHU, tenDau: ten, luoi, svg };
 })();

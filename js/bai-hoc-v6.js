@@ -67,8 +67,11 @@ window.BLS_V6_PLAYER = function (A) {
       const d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       const W = r.width, H = r.height, u = H / 9;
       ctx.clearRect(0, 0, W, H);
+      if (window.BLS_MAU_CHU && window.BLS_MAU_CHU.luoi) window.BLS_MAU_CHU.luoi(ctx, W, H, u, 6 * u);   /* nền ô li vuông như vở tập viết */
+      else {
       for (let y = 1; y < 9; y++) { ctx.beginPath(); ctx.moveTo(0, y * u); ctx.lineTo(W, y * u); ctx.strokeStyle = y === 6 ? '#B98A2A' : '#E8D9AE'; ctx.lineWidth = y === 6 ? 2 : 1; ctx.stroke() }
       for (let x = u * 2; x < W; x += u * 2) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.strokeStyle = '#EFE3C1'; ctx.lineWidth = 1; ctx.stroke() }
+      }
       if (show && g) {
         ctx.save(); ctx.setLineDash([7, 7]); ctx.strokeStyle = 'rgba(22,92,67,.55)'; ctx.fillStyle = 'rgba(22,92,67,.10)';
         if (g.chu) {
